@@ -108,5 +108,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-04T18:33:05.357827+00:00"
+  },
+  {
+    "job_id": "20261204_210102_s4_ultra_5s_shatter_rings_moonlight_3rd",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.383333333333334,
+    "mode": "shatter_rings",
+    "song_id": "moonlight_3rd",
+    "song_title": "Moonlight Sonata (3rd Movement)",
+    "instrument": "neon_synth",
+    "theme_id": "synthwave_violet",
+    "title": "4 Neon Rings Playing Moonlight Sonata in 6s #Shorts",
+    "thumb_text": "ONLY 1% WATCH TO 0:00",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "DB9Lx6LgGW0",
+    "youtube_url": "https://youtube.com/shorts/DB9Lx6LgGW0",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-04T21:01:20.630775+00:00"
   }
 ]
