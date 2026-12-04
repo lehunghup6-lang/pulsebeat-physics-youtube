@@ -4,9 +4,8 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 on:
+  # Triggered daily @ 11:30 UTC (18:30 VN) by Cloudflare Cron Worker `pulsebeat-physics-cron`
   workflow_dispatch:
-  schedule:
-    - cron: "17 11 * * *"
 
 concurrency:
   group: pulse-physics-state-sync

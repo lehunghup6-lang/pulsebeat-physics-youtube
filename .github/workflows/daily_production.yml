@@ -4,13 +4,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 on:
-  schedule:
-    - cron: "0 13 * * *"   # Slot 1 (08:00 AM EST / 20:00 VN) - full_50s shatter_rings
-    - cron: "0 16 * * *"   # Slot 2 (11:00 AM EST / 23:00 VN) - ultra_5s color_race
-    - cron: "30 18 * * *"  # Slot 3 (01:30 PM EST / 01:30 VN) - full_50s growing_ball
-    - cron: "0 21 * * *"   # Slot 4 (04:00 PM EST / 04:00 VN) - ultra_5s shatter_rings
-    - cron: "0 0 * * *"    # Slot 5 (07:00 PM EST / 07:00 VN) - full_50s duplicating_balls
-    - cron: "0 3 * * *"    # Slot 6 (10:00 PM EST / 10:00 VN) - ultra_5s growing_ball
+  # Triggered on exact second 24/7 by Cloudflare Cron Worker `pulsebeat-physics-cron` (0,30 * * * *)
   workflow_dispatch:
     inputs:
       slot:
