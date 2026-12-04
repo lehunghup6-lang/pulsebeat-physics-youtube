@@ -1,0 +1,90 @@
+name: Daily 60fps Musical Physics Production (Alternating 50s & 5s)
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Slot 1..6 (Odd=50s Full, Even=6s Ultra-Short)"
+        required: true
+        default: "1"
+        type: choice
+        options: ["1", "2", "3", "4", "5", "6"]
+      backend:
+        description: "Upload backend"
+        required: true
+        default: "api"
+        type: choice
+        options: ["api", "dry-run"]
+      publish_mode:
+        description: "Visibility"
+        required: true
+        default: "public"
+        type: choice
+        options: ["public", "unlisted"]
+      ignore_warmup:
+        description: "Bypass warmup stage guard"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: pulse-physics-state-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg & Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Run 60fps Musical Physics Pipeline
+        env:
+          YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PULSE_WARMUP_STAGE: ${{ vars.PULSE_WARMUP_STAGE || 'warmup1' }}
+          PULSE_UPLOAD_SRT: ${{ vars.PULSE_UPLOAD_SRT || '0' }}
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.ignore_warmup }}" = "true" ]; then
+            EXTRA="--ignore-warmup"
+          fi
+          python -m scripts.run_pipeline \
+            --slot "${{ github.event.inputs.slot || '1' }}" \
+            --backend "${{ github.event.inputs.backend || 'api' }}" \
+            --publish-mode "${{ github.event.inputs.publish_mode || 'public' }}" \
+            $EXTRA
+
+      - name: Sync anti-dup registry state [skip ci]
+        run: |
+          git config user.name "pulsebeat-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -f state/registry_videos.json ] && git add state/registry_videos.json
+          [ -f state/playlist_cache.json ] && git add state/playlist_cache.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): sync registry after slot ${{ github.event.inputs.slot || '1' }} [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi

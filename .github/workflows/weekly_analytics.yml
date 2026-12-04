@@ -1,0 +1,46 @@
+name: Daily A/B Analytics Sync (5s vs 50s Performance)
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * *"
+
+concurrency:
+  group: pulse-physics-state-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Sync live YouTube stats & 5s vs 50s A/B leaderboard
+        env:
+          YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m scripts.analytics_ab_sync
+      - name: Commit insights [skip ci]
+        run: |
+          git config user.name "pulsebeat-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -f state/growth_insights.json ] && git add state/growth_insights.json
+          [ -f state/registry_videos.json ] && git add state/registry_videos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(analytics): update 5s vs 50s A/B insights [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi

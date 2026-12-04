@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+jobs/
+*.mp4
+*.wav
+*.log
+state/client_secrets.json
+state/yt_oauth_token.json
+state/yt_oauth_token.b64
+state/*.local.json
+.env
