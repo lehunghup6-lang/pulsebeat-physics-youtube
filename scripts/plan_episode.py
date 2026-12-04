@@ -199,7 +199,7 @@ def _build_compound_title_and_cover(
             f"{max_b}-Ball Storm: {s_title} on {inst_short} #Shorts",
             f"Multiplying Balls Play {s_title} #Shorts",
         ]
-        hook_line = f"It starts with 1 quiet bounce of {s_title}—then splits into {max_b} balls at once!"
+        hook_line = f"It's starting with 1 bounce of {s_title}—then splits into {max_b} balls at once!"
         ending_line = f"Pure {max_b}-ball musical chaos—rate this finale from 1 to 10 below!"
 
     # Pick first title fitting 28-72 chars & passing fuzzy anti-dup
