@@ -266,7 +266,7 @@ def _run_shatter_trial(
 
                     # STRICT 100% GENUINE GAP PHYSICS:
                     if diff < clear_half:
-                        if dist >= R + ball_r * 0.20:
+                        if dist >= R:
                             assert diff < math.radians(rs["gap_deg"] * 0.5), "Physics invariant violated!"
                             is_finale = active_ring == (n_rings - 1)
                             break_times.append(t)
@@ -568,6 +568,12 @@ def simulate_growing_ball(
                             est_left = max(1.0, time_rem / 0.24)
                             step_grow = max(grow_per_bounce * 0.5, min(grow_per_bounce * 2.0, (target_r - ball_r) / est_left))
                             ball_r = min(target_r * 0.98, ball_r + step_grow)
+                            # Re-clamp immediately after growing so the bigger ball NEVER pokes past the ring wall!
+                            max_dist_new = max(0.0, arena_r - ball_r - 0.8)
+                            cur_d = math.hypot(bx - CX, by - CY)
+                            if cur_d > max_dist_new and cur_d > 1e-6:
+                                bx = CX + (bx - CX) / cur_d * max_dist_new
+                                by = CY + (by - CY) / cur_d * max_dist_new
                             note = notes[note_idx % len(notes)]
                             events.append({"t": t, "kind": "bounce", "ring": 0, "x": bx, "y": by, "note": note, "beat_accent": (note_idx % 4 == 0)})
                             note_idx += 1
@@ -650,6 +656,13 @@ def _run_race_trial(
     notes: list[int],
     record_full: bool = False,
 ) -> dict[str, Any]:
+    """SHARED-RING 100% GENUINE PHYSICS RACE:
+    All racers share the active inner ring. Whenever ANY racer flies cleanly through
+    the real open portal gap of `active_ring`, that ring IMMEDIATELY SHATTERS AND
+    DISAPPEARS (`active_ring += 1`), awarding that racer +1 break point!
+    Result: Every drawn ring is ALWAYS strictly outside ALL balls -> mathematically
+    IMPOSSIBLE for any ball to ever fly through a drawn ring wall!
+    """
     r_step = (r_max - r_min) / max(1, n_rings - 1)
     rings = []
     for i in range(n_rings):
@@ -657,7 +670,7 @@ def _run_race_trial(
             {
                 "r": r_min + i * r_step,
                 "color": _pick_color(palette, i, n_rings),
-                "gap_deg": max(26.0, gap_start_deg - i * gap_step_deg),
+                "gap_deg": max(20.0, gap_start_deg - i * gap_step_deg),
                 "rot_speed": (rot_base - i * 0.06) * (1 if i % 2 == 0 else -1),
                 "angle": init_angles[i],
             }
@@ -675,18 +688,19 @@ def _run_race_trial(
                 "y": float(CY + math.sin(ang0) * 44.0 - 22.0),
                 "vx": init_vels[i][0],
                 "vy": init_vels[i][1],
-                "ring": 0,
+                "breaks": 0,
                 "trail": [],
-                "finished": False,
             }
         )
 
+    active_ring = 0
     winner = None
     win_time = None
     note_idx = 0
     last_note_t = -1.0
     min_note_gap = 0.14 if is_long else 0.105
     ring_flash = [0.0] * n_rings
+    ring_recoil = [0.0] * n_rings
     shake = 0.0
 
     events: list[dict[str, Any]] = []
@@ -701,7 +715,7 @@ def _run_race_trial(
 
     max_frames = int(round(max_sim_sec * FPS))
     finale_end_frame = max_frames
-    sub_steps = 5
+    sub_steps = 6
     sub_dt = DT / sub_steps
 
     for fi in range(max_frames):
@@ -712,81 +726,13 @@ def _run_race_trial(
             rs["angle"] = (rs["angle"] + rs["rot_speed"] * DT) % (2.0 * math.pi)
 
         for _ in range(sub_steps):
+            # 1. Integrate gravity & velocity
             for b in racers:
                 b["vy"] += gravity * sub_dt
                 b["x"] += b["vx"] * sub_dt
                 b["y"] += b["vy"] * sub_dt
 
-                if b["ring"] < n_rings:
-                    ri = b["ring"]
-                    rs = rings[ri]
-                    R = rs["r"]
-                    dx, dy = b["x"] - CX, b["y"] - CY
-                    dist = math.hypot(dx, dy)
-                    if dist + ball_r >= R:
-                        ang = math.atan2(dy, dx) % (2.0 * math.pi)
-                        gap_c = rs["angle"] % (2.0 * math.pi)
-                        diff = _angle_diff(ang, gap_c)
-                        clear_half = _gap_clearance_rad(rs["gap_deg"], ball_r, R)
-
-                        # STRICT 100% REAL-GAP PASS ONLY!
-                        if diff < clear_half:
-                            if dist >= R + ball_r * 0.18:
-                                assert diff < math.radians(rs["gap_deg"] * 0.5), "Race wall-clip invariant violated!"
-                                b["ring"] += 1
-                                if b["ring"] >= n_rings and not b["finished"]:
-                                    b["finished"] = True
-                                    if winner is None:
-                                        winner = b
-                                        win_time = t
-                                        extra_s = 2.2 if is_long else 0.95
-                                        finale_end_frame = min(max_frames, fi + int(round(extra_s * FPS)))
-                                        if record_full:
-                                            note = notes[note_idx % len(notes)]
-                                            events.append({"t": t, "kind": "win", "ring": ri, "x": b["x"], "y": b["y"], "note": note, "finale": True})
-                                            _spawn_ring_shatter(shards, particles, ripples, rays, R, gap_c, rs["gap_deg"], b["x"], b["y"], b["col"], rng, is_finale=True, palette=palette)
-                                            shake = 0.95
-                                            bg_pulse_life = 1.0
-                                            bg_pulse_col = b["col"]
-                                        note_idx += 1
-                                        last_note_t = t
-                                else:
-                                    b["vx"], b["vy"] = _regulate_musical_speed(b["vx"], b["vy"], rings[b["ring"]]["r"], is_long)
-                                    if record_full:
-                                        _spawn_ring_shatter(shards, particles, ripples, rays, R, gap_c, rs["gap_deg"], b["x"], b["y"], b["col"], rng, is_finale=False, palette=palette)
-                                        bg_pulse_life = 0.65
-                                        bg_pulse_col = b["col"]
-                                        if t - last_note_t >= min_note_gap * 0.75:
-                                            note = notes[note_idx % len(notes)]
-                                            events.append({"t": t, "kind": "shatter", "ring": ri, "x": b["x"], "y": b["y"], "note": note, "finale": False})
-                                            note_idx += 1
-                                            last_note_t = t
-                        else:
-                            # SOLID WALL BOUNCE — ZERO PASS-THROUGH!
-                            nx, ny = dx / max(dist, 1e-6), dy / max(dist, 1e-6)
-                            b["x"] = CX + nx * (R - ball_r - 0.8)
-                            b["y"] = CY + ny * (R - ball_r - 0.8)
-                            dot = b["vx"] * nx + b["vy"] * ny
-                            if dot > 0:
-                                b["vx"] = b["vx"] - 2.0 * dot * nx + (-ny) * rs["rot_speed"] * 42.0
-                                b["vy"] = b["vy"] - 2.0 * dot * ny + nx * rs["rot_speed"] * 42.0
-                            b["vx"], b["vy"] = _regulate_musical_speed(b["vx"], b["vy"], R, is_long)
-                            if t - last_note_t >= min_note_gap:
-                                if record_full:
-                                    note = notes[note_idx % len(notes)]
-                                    events.append({"t": t, "kind": "bounce", "ring": ri, "x": b["x"], "y": b["y"], "note": note, "beat_accent": (note_idx % 4 == 0)})
-                                note_idx += 1
-                                last_note_t = t
-                                ring_flash[ri] = 0.85
-                else:
-                    if b["x"] < 70 or b["x"] > W - 70:
-                        b["vx"] = -b["vx"] * 0.85
-                        b["x"] = max(70.0, min(W - 70.0, b["x"]))
-                    if b["y"] > 1420:
-                        b["vy"] = -abs(b["vy"]) * 0.82
-                        b["y"] = 1420.0
-
-            # Elastic ball-to-ball collisions
+            # 2. Elastic ball-to-ball collisions FIRST (so balls NEVER push each other outside the active ring wall!)
             for i in range(n_racers):
                 for j in range(i + 1, n_racers):
                     bi, bj = racers[i], racers[j]
@@ -808,6 +754,100 @@ def _run_race_trial(
                             bj["vx"] -= vn * nx
                             bj["vy"] -= vn * ny
 
+            # 3. Collide ALL racers strictly against the SINGLE shared active_ring!
+            if active_ring < n_rings:
+                rs = rings[active_ring]
+                R = rs["r"]
+                gap_c = rs["angle"] % (2.0 * math.pi)
+                clear_half = _gap_clearance_rad(rs["gap_deg"], ball_r, R)
+                ring_broken_this_step = False
+
+                for b in racers:
+                    dx, dy = b["x"] - CX, b["y"] - CY
+                    dist = math.hypot(dx, dy)
+                    if dist + ball_r >= R:
+                        ang = math.atan2(dy, dx) % (2.0 * math.pi)
+                        diff = _angle_diff(ang, gap_c)
+
+                        # STRICT 100% REAL-GAP ESCAPE ONLY!
+                        if (not ring_broken_this_step) and diff < clear_half:
+                            if dist >= R:
+                                assert diff < math.radians(rs["gap_deg"] * 0.5), "Race wall-clip invariant violated!"
+                                ring_broken_this_step = True
+                                b["breaks"] += 1
+                                is_finale = active_ring == (n_rings - 1)
+                                if record_full:
+                                    note = notes[note_idx % len(notes)]
+                                    kind_ev = "win" if is_finale else "shatter"
+                                    events.append({"t": t, "kind": kind_ev, "ring": active_ring, "x": b["x"], "y": b["y"], "note": note, "finale": is_finale})
+                                    _spawn_ring_shatter(shards, particles, ripples, rays, R, gap_c, rs["gap_deg"], b["x"], b["y"], b["col"], rng, is_finale=is_finale, palette=palette)
+                                    shake = 1.0 if is_finale else 0.65
+                                    bg_pulse_life = 1.0 if is_finale else 0.75
+                                    bg_pulse_col = b["col"]
+                                note_idx += 1
+                                last_note_t = t
+                                active_ring += 1
+                                if is_finale:
+                                    winner = b
+                                    win_time = t
+                                    extra_s = 2.2 if is_long else 0.95
+                                    finale_end_frame = min(max_frames, fi + int(round(extra_s * FPS)))
+                                else:
+                                    # Regulate all racers cleanly for the newly opened outer ring!
+                                    next_r = rings[active_ring]["r"]
+                                    for rb in racers:
+                                        rb["vx"], rb["vy"] = _regulate_musical_speed(rb["vx"], rb["vy"], next_r, is_long)
+                                break
+                        else:
+                            # SOLID WALL BOUNCE — ZERO PASS-THROUGH!
+                            nx, ny = dx / max(dist, 1e-6), dy / max(dist, 1e-6)
+                            b["x"] = CX + nx * (R - ball_r - 0.8)
+                            b["y"] = CY + ny * (R - ball_r - 0.8)
+                            dot = b["vx"] * nx + b["vy"] * ny
+                            if dot > 0:
+                                b["vx"] = b["vx"] - 2.0 * dot * nx + (-ny) * rs["rot_speed"] * 42.0
+                                b["vy"] = b["vy"] - 2.0 * dot * ny + nx * rs["rot_speed"] * 42.0
+                            b["vx"], b["vy"] = _regulate_musical_speed(b["vx"], b["vy"], R, is_long)
+                            if t - last_note_t >= min_note_gap:
+                                if record_full:
+                                    note = notes[note_idx % len(notes)]
+                                    events.append({"t": t, "kind": "bounce", "ring": active_ring, "x": b["x"], "y": b["y"], "note": note, "beat_accent": (note_idx % 4 == 0)})
+                                note_idx += 1
+                                last_note_t = t
+                                ring_flash[active_ring] = 0.85
+                                ring_recoil[active_ring] = 0.85
+                                if record_full and len(particles) < 200:
+                                    bc = b["col"]
+                                    for _ in range(5):
+                                        pa = math.atan2(-ny, -nx) + float(rng.uniform(-0.9, 0.9))
+                                        sp = float(rng.uniform(130, 320))
+                                        particles.append([b["x"] + nx * ball_r, b["y"] + ny * ball_r, math.cos(pa) * sp, math.sin(pa) * sp, 0.65, float(rng.uniform(2.8, 4.8)), bc[0], bc[1], bc[2], 0.0])
+            else:
+                # Finale: ZERO rings remain on screen -> balls bounce freely inside viewport!
+                for b in racers:
+                    if b["x"] < 70 or b["x"] > W - 70:
+                        b["vx"] = -b["vx"] * 0.85
+                        b["x"] = max(70.0, min(W - 70.0, b["x"]))
+                    if b["y"] > 1420:
+                        b["vy"] = -abs(b["vy"]) * 0.82
+                        b["y"] = 1420.0
+
+        # STRICT FRAME INVARIANT: NO BALL MAY EVER BE OUTSIDE ANY DRAWN SOLID RING WALL!
+        if active_ring < n_rings:
+            rs_chk = rings[active_ring]
+            R_chk = rs_chk["r"]
+            gap_c_chk = rs_chk["angle"] % (2.0 * math.pi)
+            gap_half_chk = math.radians(rs_chk["gap_deg"] * 0.5)
+            for b in racers:
+                dx, dy = b["x"] - CX, b["y"] - CY
+                dist = math.hypot(dx, dy)
+                if dist + ball_r > R_chk + 1.5:
+                    ang = math.atan2(dy, dx) % (2.0 * math.pi)
+                    if _angle_diff(ang, gap_c_chk) >= gap_half_chk:
+                        nx, ny = dx / max(dist, 1e-6), dy / max(dist, 1e-6)
+                        b["x"] = CX + nx * (R_chk - ball_r - 0.8)
+                        b["y"] = CY + ny * (R_chk - ball_r - 0.8)
+
         if record_full:
             for b in racers:
                 b["trail"].append((b["x"], b["y"], b["col"]))
@@ -816,19 +856,20 @@ def _run_race_trial(
             for i in range(n_rings):
                 if ring_flash[i] > 0:
                     ring_flash[i] = max(0.0, ring_flash[i] - DT * 7.0)
+                if ring_recoil[i] > 0:
+                    ring_recoil[i] = max(0.0, ring_recoil[i] - DT * 8.0)
             shake = max(0.0, shake - DT * 5.0)
             bg_pulse_life = max(0.0, bg_pulse_life - DT * 2.8)
             particles, shards, ripples, rays = _update_fx(particles, shards, ripples, rays, DT)
 
-            min_ring = min(b["ring"] for b in racers)
-            lead_b = max(racers, key=lambda r: (r["ring"], math.hypot(r["x"] - CX, r["y"] - CY)))
-            hud = f"{winner['name']} WINS THE RACE!" if winner else f"LEADER: {lead_b['name']}   |   RING {min(lead_b['ring'] + 1, n_rings)} / {n_rings}"
+            lead_b = max(racers, key=lambda r: (r["breaks"], math.hypot(r["x"] - CX, r["y"] - CY)))
+            hud = f"{winner['name']} WINS THE RACE!" if winner else f"RING {min(active_ring + 1, n_rings)} / {n_rings}   |   LEADER: {lead_b['name']}"
             frames.append(
                 {
                     "balls": [(b["x"], b["y"], ball_r, b["col"], list(b["trail"])) for b in racers],
                     "rings": [
-                        (rings[i]["r"], rings[i]["angle"], rings[i]["gap_deg"], rings[i]["color"], ring_flash[i], i == lead_b["ring"])
-                        for i in range(min_ring, n_rings)
+                        (rings[i]["r"] + ring_recoil[i] * 6.0, rings[i]["angle"], rings[i]["gap_deg"], rings[i]["color"], ring_flash[i], i == active_ring)
+                        for i in range(active_ring, n_rings)
                     ],
                     "particles": [p.copy() for p in particles],
                     "shards": [s.copy() for s in shards],
@@ -837,8 +878,8 @@ def _run_race_trial(
                     "bg_pulse": (bg_pulse_life, bg_pulse_col),
                     "shake": shake,
                     "done": winner is not None,
-                    "progress_num": min(7, int((lead_b["ring"] / n_rings) * 7)),
-                    "progress_den": 7,
+                    "progress_num": active_ring,
+                    "progress_den": n_rings,
                     "hud_text": hud,
                 }
             )
@@ -860,18 +901,18 @@ def simulate_color_race(
     seed: int = 303,
 ) -> dict[str, Any]:
     is_long = duration_tier == "full_50s"
-    # Long 50s: 6 narrow-gap hard rings, 3 balls (CYAN, GOLD, CORAL)
-    # Short 6s: 3 wide-gap easy rings, 2 balls (CYAN vs CORAL)
-    n_rings = 6 if is_long else 3
+    # Long 50s: 9 tight shared rings, 3 balls (CYAN, GOLD, CORAL)
+    # Short 6s: 3 medium-wide shared rings, 2 balls (CYAN vs CORAL)
+    n_rings = 9 if is_long else 3
     racers_spec = (
         [{"name": "CYAN", "col": (34, 211, 238)}, {"name": "GOLD", "col": (250, 204, 21)}, {"name": "CORAL", "col": (251, 113, 133)}]
         if is_long
         else [{"name": "CYAN", "col": (34, 211, 238)}, {"name": "CORAL", "col": (251, 113, 133)}]
     )
-    r_min = 165.0 if is_long else 192.0
-    r_max = 450.0 if is_long else 440.0
-    gap_start = 34.0 if is_long else 78.0
-    gap_step = 0.8 if is_long else 2.5
+    r_min = 155.0 if is_long else 192.0
+    r_max = 452.0 if is_long else 440.0
+    gap_start = 24.5 if is_long else 60.0
+    gap_step = 0.0 if is_long else 4.0
     rot_base = 1.65 if is_long else 1.18
     ball_r = 21.0 if is_long else 25.0
     gravity = 1440.0 if is_long else 1780.0
@@ -1102,6 +1143,31 @@ def simulate_duplicating_balls(
     }
 
 
+def verify_no_wall_clip(sim: dict[str, Any]) -> int:
+    """Audit EVERY single rendered frame to guarantee 0 balls ever pass through a solid ring wall."""
+    violations = 0
+    for fi, st in enumerate(sim.get("frames", [])):
+        rings = st.get("rings", [])
+        if not rings:
+            continue
+        # Every drawn ring is concentric; innermost ring is rings[0]
+        for bx, by, br, _col, _tr in st.get("balls", []):
+            dx, dy = bx - CX, by - CY
+            dist = math.hypot(dx, dy)
+            ang = math.atan2(dy, dx) % (2.0 * math.pi)
+            for ri_idx, (R_draw, r_ang, gap_deg, _rc, _fl, _is_act) in enumerate(rings):
+                # Allow 9px tolerance for active ring recoil visual bounce
+                if dist + br > R_draw + 9.0:
+                    if ri_idx > 0 or gap_deg <= 0.5:
+                        violations += 1
+                    else:
+                        if _angle_diff(ang, r_ang % (2.0 * math.pi)) >= math.radians(gap_deg * 0.5):
+                            violations += 1
+    if violations > 0:
+        raise AssertionError(f"Physics wall-clip audit FAILED on mode={sim.get('mode')}: {violations} frame violations!")
+    return 0
+
+
 def run_simulation(
     mode: str,
     song: dict[str, Any],
@@ -1110,9 +1176,12 @@ def run_simulation(
     seed: int = 101,
 ) -> dict[str, Any]:
     if mode == "growing_ball":
-        return simulate_growing_ball(song, palette, duration_tier, seed=seed)
-    if mode == "color_race":
-        return simulate_color_race(song, palette, duration_tier, seed=seed)
-    if mode == "duplicating_balls":
-        return simulate_duplicating_balls(song, palette, duration_tier, seed=seed)
-    return simulate_shatter_rings(song, palette, duration_tier, seed=seed)
+        sim = simulate_growing_ball(song, palette, duration_tier, seed=seed)
+    elif mode == "color_race":
+        sim = simulate_color_race(song, palette, duration_tier, seed=seed)
+    elif mode == "duplicating_balls":
+        sim = simulate_duplicating_balls(song, palette, duration_tier, seed=seed)
+    else:
+        sim = simulate_shatter_rings(song, palette, duration_tier, seed=seed)
+    verify_no_wall_clip(sim)
+    return sim
