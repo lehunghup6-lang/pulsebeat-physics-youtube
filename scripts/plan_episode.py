@@ -180,7 +180,7 @@ def _build_compound_title_and_cover(
                 f"Cyan vs Gold vs Coral: {s_title} Hard Race #Shorts",
                 f"Which Color Escapes {s_title} First? #Shorts",
             ]
-            hook_line = f"Pick Cyan, Gold, or Coral right now—don't blink, 90% pick wrong in this high-stakes race to {s_title}!"
+            hook_line = f"Pick Cyan, Gold, or Coral—don't blink, 90% pick wrong in {s_title}!"
             ending_line = "The final gate just shattered—comment your color if you won the bet!"
         else:
             cover_text = "90% PICK THE WRONG BALL"
@@ -189,7 +189,7 @@ def _build_compound_title_and_cover(
                 f"Fastest 1v1 Physics Duel: {s_title} #Shorts",
                 f"Who Escapes First? {s_title} 6s Race #Shorts",
             ]
-            hook_line = f"Pick Cyan or Coral right now—don't blink, 90% pick wrong in this 6-second 1v1 duel to {s_title}!"
+            hook_line = f"Pick Cyan or Coral—don't blink, 90% lose this 6s race to {s_title}!"
             ending_line = "Instant finish! Comment Cyan or Coral if your ball won the bet!"
     else:
         max_b = 12 if is_long else 5
