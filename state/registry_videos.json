@@ -42,5 +42,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-04T06:54:47.138413+00:00"
+  },
+  {
+    "job_id": "20261204_174250_s1_full_50s_shatter_rings_carol_of_the_bells",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.45,
+    "mode": "shatter_rings",
+    "song_id": "carol_of_the_bells",
+    "song_title": "Carol of the Bells (Shchedryk)",
+    "instrument": "crystal_kalimba",
+    "theme_id": "arctic_aurora",
+    "title": "8 Hard Neon Rings Playing Carol of the Bells #Shorts",
+    "thumb_text": "CAN IT BEAT THE CLOCK?",
+    "qc_score": 100,
+    "lufs": -13.7,
+    "youtube_video_id": "taC2B8xVPo8",
+    "youtube_url": "https://youtube.com/shorts/taC2B8xVPo8",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-04T17:44:51.085790+00:00"
   }
 ]
