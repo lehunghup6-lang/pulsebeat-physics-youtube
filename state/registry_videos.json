@@ -20,5 +20,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-04T05:02:21.588469+00:00"
+  },
+  {
+    "job_id": "20261204_050822_s2_ultra_5s_color_race_turkish_march",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.383333333333334,
+    "mode": "color_race",
+    "song_id": "turkish_march",
+    "song_title": "Turkish March (Rondo Alla Turca)",
+    "instrument": "woody_marimba",
+    "theme_id": "midnight_gold",
+    "title": "2-Ball 6s Escape Race to Turkish March #Shorts",
+    "thumb_text": "CYAN VS CORAL!",
+    "qc_score": 100,
+    "lufs": -13.4,
+    "youtube_video_id": "mX6YfM2ldm4",
+    "youtube_url": "https://youtube.com/shorts/mX6YfM2ldm4",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-04T05:08:40.651793+00:00"
   }
 ]
