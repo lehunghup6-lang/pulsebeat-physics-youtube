@@ -4,6 +4,13 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 on:
+  schedule:
+    - cron: "30 12 * * *"  # Slot 1 (19:30 VN) - full_50s shatter_rings
+    - cron: "30 15 * * *"  # Slot 2 (22:30 VN) - ultra_5s color_race
+    - cron: "30 18 * * *"  # Slot 3 (01:30 VN) - full_50s growing_ball
+    - cron: "0 21 * * *"   # Slot 4 (04:00 VN) - ultra_5s shatter_rings
+    - cron: "30 23 * * *"  # Slot 5 (06:30 VN) - full_50s duplicating_balls
+    - cron: "0 2 * * *"    # Slot 6 (09:00 VN) - ultra_5s growing_ball
   workflow_dispatch:
     inputs:
       slot:
@@ -60,6 +67,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run 60fps Musical Physics Pipeline
+        id: run_pipe
         env:
           YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -67,14 +75,33 @@ jobs:
           PULSE_WARMUP_STAGE: ${{ vars.PULSE_WARMUP_STAGE || 'warmup1' }}
           PULSE_UPLOAD_SRT: ${{ vars.PULSE_UPLOAD_SRT || '0' }}
         run: |
-          EXTRA=""
-          if [ "${{ github.event.inputs.ignore_warmup }}" = "true" ]; then
-            EXTRA="--ignore-warmup"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            case "${{ github.event.schedule }}" in
+              "30 12 * * *") SLOT="1" ;;
+              "30 15 * * *") SLOT="2" ;;
+              "30 18 * * *") SLOT="3" ;;
+              "0 21 * * *")  SLOT="4" ;;
+              "30 23 * * *") SLOT="5" ;;
+              "0 2 * * *")   SLOT="6" ;;
+              *) SLOT="1" ;;
+            esac
+            BACKEND="api"
+            PUB_MODE="public"
+            EXTRA=""
+          else
+            SLOT="${{ github.event.inputs.slot || '1' }}"
+            BACKEND="${{ github.event.inputs.backend || 'api' }}"
+            PUB_MODE="${{ github.event.inputs.publish_mode || 'public' }}"
+            EXTRA=""
+            if [ "${{ github.event.inputs.ignore_warmup }}" = "true" ]; then
+              EXTRA="--ignore-warmup"
+            fi
           fi
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
           python -m scripts.run_pipeline \
-            --slot "${{ github.event.inputs.slot || '1' }}" \
-            --backend "${{ github.event.inputs.backend || 'api' }}" \
-            --publish-mode "${{ github.event.inputs.publish_mode || 'public' }}" \
+            --slot "$SLOT" \
+            --backend "$BACKEND" \
+            --publish-mode "$PUB_MODE" \
             $EXTRA
 
       - name: Sync anti-dup registry state [skip ci]
@@ -84,7 +111,7 @@ jobs:
           [ -f state/registry_videos.json ] && git add state/registry_videos.json
           [ -f state/playlist_cache.json ] && git add state/playlist_cache.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(state): sync registry after slot ${{ github.event.inputs.slot || '1' }} [skip ci]"
+            git commit -m "chore(state): sync registry after slot ${{ steps.run_pipe.outputs.slot || '1' }} [skip ci]"
             git pull --rebase origin main || true
             git push origin HEAD:main
           fi
