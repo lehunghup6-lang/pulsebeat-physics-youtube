@@ -5,12 +5,12 @@ env:
 
 on:
   schedule:
-    - cron: "30 12 * * *"  # Slot 1 (19:30 VN) - full_50s shatter_rings
-    - cron: "30 15 * * *"  # Slot 2 (22:30 VN) - ultra_5s color_race
-    - cron: "30 18 * * *"  # Slot 3 (01:30 VN) - full_50s growing_ball
-    - cron: "0 21 * * *"   # Slot 4 (04:00 VN) - ultra_5s shatter_rings
-    - cron: "30 23 * * *"  # Slot 5 (06:30 VN) - full_50s duplicating_balls
-    - cron: "0 2 * * *"    # Slot 6 (09:00 VN) - ultra_5s growing_ball
+    - cron: "0 13 * * *"   # Slot 1 (08:00 AM EST / 20:00 VN) - full_50s shatter_rings
+    - cron: "0 16 * * *"   # Slot 2 (11:00 AM EST / 23:00 VN) - ultra_5s color_race
+    - cron: "30 18 * * *"  # Slot 3 (01:30 PM EST / 01:30 VN) - full_50s growing_ball
+    - cron: "0 21 * * *"   # Slot 4 (04:00 PM EST / 04:00 VN) - ultra_5s shatter_rings
+    - cron: "0 0 * * *"    # Slot 5 (07:00 PM EST / 07:00 VN) - full_50s duplicating_balls
+    - cron: "0 3 * * *"    # Slot 6 (10:00 PM EST / 10:00 VN) - ultra_5s growing_ball
   workflow_dispatch:
     inputs:
       slot:
@@ -72,17 +72,17 @@ jobs:
           YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PULSE_WARMUP_STAGE: ${{ vars.PULSE_WARMUP_STAGE || 'warmup1' }}
+          PULSE_WARMUP_STAGE: ${{ vars.PULSE_WARMUP_STAGE || 'full' }}
           PULSE_UPLOAD_SRT: ${{ vars.PULSE_UPLOAD_SRT || '0' }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
-              "30 12 * * *") SLOT="1" ;;
-              "30 15 * * *") SLOT="2" ;;
+              "0 13 * * *")  SLOT="1" ;;
+              "0 16 * * *")  SLOT="2" ;;
               "30 18 * * *") SLOT="3" ;;
               "0 21 * * *")  SLOT="4" ;;
-              "30 23 * * *") SLOT="5" ;;
-              "0 2 * * *")   SLOT="6" ;;
+              "0 0 * * *")   SLOT="5" ;;
+              "0 3 * * *")   SLOT="6" ;;
               *) SLOT="1" ;;
             esac
             BACKEND="api"
