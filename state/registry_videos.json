@@ -1,1 +1,24 @@
-﻿[]
+[
+  {
+    "job_id": "20261204_050123_s1_full_50s_shatter_rings_mountain_king",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.083333333333336,
+    "mode": "shatter_rings",
+    "song_id": "mountain_king",
+    "song_title": "In the Hall of the Mountain King",
+    "instrument": "grand_piano",
+    "theme_id": "solar_inferno",
+    "title": "8 Hard Neon Rings Playing In the Hall of the Mountain King #Shorts",
+    "thumb_text": "WAIT FOR RING #8",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "NapAfjnuu78",
+    "youtube_url": "https://youtube.com/shorts/NapAfjnuu78",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-04T05:02:21.588469+00:00"
+  }
+]
