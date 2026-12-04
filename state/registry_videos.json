@@ -86,5 +86,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-04T17:46:40.712000+00:00"
+  },
+  {
+    "job_id": "20261204_183141_s3_full_50s_growing_ball_vivaldi_winter",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.0,
+    "mode": "growing_ball",
+    "song_id": "vivaldi_winter",
+    "song_title": "Four Seasons: Winter (Allegro)",
+    "instrument": "grand_piano",
+    "theme_id": "cyber_rainbow",
+    "title": "Ball Grows Every Hit: Four Seasons: Winter (50s) #Shorts",
+    "thumb_text": "100% OVERLOAD BEFORE 0:00?",
+    "qc_score": 100,
+    "lufs": -13.2,
+    "youtube_video_id": "Dgwk-3kDo20",
+    "youtube_url": "https://youtube.com/shorts/Dgwk-3kDo20",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-04T18:33:05.357827+00:00"
   }
 ]
