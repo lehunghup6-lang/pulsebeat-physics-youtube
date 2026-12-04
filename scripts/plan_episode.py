@@ -155,45 +155,45 @@ def _build_compound_title_and_cover(
 
     if mode == "shatter_rings":
         n_r = 8 if is_long else 4
-        cover_text = f"WAIT FOR RING #{n_r}"
+        cover_text = "CAN IT BEAT THE CLOCK?" if is_long else "ONLY 1% WATCH TO 0:00"
         title_opts = [
             f"{n_r} Hard Neon Rings Playing {s_title} #Shorts" if is_long else f"{n_r} Neon Rings Playing {s_title} in 6s #Shorts",
             f"Can 1 Ball Escape {n_r} Narrow Rings to {s_title}? #Shorts" if is_long else f"Can 1 Ball Blast {n_r} Rings to {s_title}? #Shorts",
             f"Every Bounce Plays {s_title} ({'50s' if is_long else '6s'}) #Shorts",
         ]
-        hook_line = f"Every bounce plays {s_title}—watch it fight through {n_r} rotating rings before it's over!"
-        ending_line = f"All {n_r} laser rings finally shattered—which classic melody should we run next?"
+        hook_line = f"Every bounce plays {s_title}—don't blink, it's racing the countdown through {n_r} rotating rings!"
+        ending_line = f"Escaped with 0.1s left as all {n_r} rings shattered—did you guess the song before the reveal?"
     elif mode == "growing_ball":
-        cover_text = "EACH BOUNCE = BIGGER!"
+        cover_text = "100% OVERLOAD BEFORE 0:00?"
         title_opts = [
             f"Ball Grows Every Hit: {s_title} ({'50s' if is_long else '6s'}) #Shorts",
             f"{s_title} Until This Neon Ball Hits 100% #Shorts",
             f"100% Overload: {s_title} on {inst_short} #Shorts",
         ]
-        hook_line = f"Watch this neon sphere expand on every hit of {s_title}—it's unstoppable until 100% overload!"
-        ending_line = "Full 100% arena supernova—did you stay until the very last second?"
+        hook_line = f"Watch this neon sphere expand on every hit of {s_title}—it's racing to 100% before 0:00!"
+        ending_line = "Full 100% arena supernova—did you name the classic melody before the final reveal?"
     elif mode == "color_race":
         if is_long:
-            cover_text = "PICK YOUR COLOR!"
+            cover_text = "PICK 1 COLOR — 90% LOSE"
             title_opts = [
                 f"3-Color Narrow-Gap Race: {s_title} (50s) #Shorts",
                 f"Cyan vs Gold vs Coral: {s_title} Hard Race #Shorts",
                 f"Which Color Escapes {s_title} First? #Shorts",
             ]
-            hook_line = f"Pick Cyan, Gold, or Coral now—don't blink, only 1 ball threads all 6 narrow gates to {s_title}!"
-            ending_line = "The final gate just shattered—comment your color if you backed the winner!"
+            hook_line = f"Pick Cyan, Gold, or Coral right now—don't blink, 90% pick wrong in this high-stakes race to {s_title}!"
+            ending_line = "The final gate just shattered—comment your color if you won the bet!"
         else:
-            cover_text = "CYAN VS CORAL!"
+            cover_text = "90% PICK THE WRONG BALL"
             title_opts = [
                 f"2-Ball 6s Escape Race to {s_title} #Shorts",
                 f"Fastest 1v1 Physics Duel: {s_title} #Shorts",
                 f"Who Escapes First? {s_title} 6s Race #Shorts",
             ]
-            hook_line = f"Pick Cyan or Coral right now—don't blink, 1v1 speed duel to {s_title} in 6 seconds!"
-            ending_line = "Instant finish! Comment Cyan or Coral if you guessed right!"
+            hook_line = f"Pick Cyan or Coral right now—don't blink, 90% pick wrong in this 6-second 1v1 duel to {s_title}!"
+            ending_line = "Instant finish! Comment Cyan or Coral if your ball won the bet!"
     else:
         max_b = 12 if is_long else 5
-        cover_text = f"1 BALL -> {max_b} CHAOS!"
+        cover_text = f"WAIT FOR {max_b} BALLS CHAOS!" if is_long else f"1 BALL -> {max_b} BALLS IN 6S!"
         title_opts = [
             f"1 Ball -> {max_b} Balls Playing {s_title} #Shorts",
             f"{max_b}-Ball Storm: {s_title} on {inst_short} #Shorts",

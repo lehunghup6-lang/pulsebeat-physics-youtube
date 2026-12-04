@@ -213,8 +213,17 @@ def _run_shatter_trial(
             }
         )
 
-    bx, by = float(CX) + 18.0, float(CY) - 38.0
-    vx, vy = vx0, vy0
+    # V6 INSTANT 0.02s IMPACT SPAWN: Place ball 5px from Ring #0's solid wall (opposite the open gap)
+    # moving outward fast so Frame 1-2 IMMEDIATELY slams the wall, sprays rainbow sparks, & plays Note #1!
+    spawn_ang = (init_angles[0] + math.pi) % (2.0 * math.pi)
+    spawn_r = max(12.0, r_min - ball_r - 5.0)
+    bx = float(CX + math.cos(spawn_ang) * spawn_r)
+    by = float(CY + math.sin(spawn_ang) * spawn_r)
+    spd0 = math.hypot(vx0, vy0)
+    # Aim outward at the wall with slight tangential kick from (vx0, vy0) so seed diversity stays high!
+    tang_kick = 0.35 if vx0 >= 0 else -0.35
+    aim_ang = spawn_ang + tang_kick
+    vx, vy = math.cos(aim_ang) * spd0, math.sin(aim_ang) * spd0
     active_ring = 0
     note_idx = 0
     last_note_t = -1.0
@@ -465,13 +474,28 @@ def simulate_shatter_rings(
         n_rings, r_min, r_max, gap_profile, rot_base, ball_r, gravity, max_sim + 6.0,
         is_long, vx0, vy0, angs, palette, song["notes"], record_full=True,
     )
+    # Post-pass: Live high-tension millisecond countdown clock hitting 0.1s right at final shatter!
+    t_fin_clock = (full["break_times"][-1] if full["break_times"] else full["duration"]) + 0.1
+    for fi, st in enumerate(full["frames"]):
+        t_cur = fi * DT
+        if st["done"]:
+            st["hud_text"] = f"ESCAPED WITH 0.1s LEFT!   |   {full['notes_total']} NOTES"
+            st["hud_urgency"] = "gold"
+        else:
+            t_rem = max(0.1, t_fin_clock - t_cur)
+            ring_cur = min(st["progress_num"] + 1, n_rings)
+            st["hud_text"] = f"TIME LEFT: {t_rem:04.1f}s   |   RING {ring_cur} / {n_rings}"
+            st["hud_urgency"] = "red" if t_rem <= 5.0 else ("gold" if t_rem <= 10.0 else "normal")
+
     print(f"  [Physics shatter_rings] 100% genuine escapes={full['broken']}/{n_rings}, dur={full['duration']:.2f}s, breaks={[round(x, 2) for x in full['break_times']]}")
     return {
         "mode": "shatter_rings",
         "duration": full["duration"],
-        "headline": f"WAIT FOR RING #{n_rings}",
-        "headline_done": f"ALL {n_rings} RINGS SHATTERED!",
-        "cta_done": "WHICH SONG NEXT? COMMENT!",
+        "subtitle_active": "GUESS THIS SONG: ???  •  SOUND ON",
+        "subtitle_done": f"ANSWER: {song['short_label']}",
+        "headline": "CAN IT BEAT THE CLOCK?" if is_long else "ONLY 1% WATCH TO 0:00",
+        "headline_done": "ESCAPED WITH 0.1s LEFT!",
+        "cta_done": "DID YOU GUESS THE SONG? COMMENT!",
         "events": full["events"],
         "frames": full["frames"],
         "notes_total": full["notes_total"],
@@ -499,8 +523,13 @@ def simulate_growing_ball(
     finale_t = duration - (2.2 if is_long else 0.9)
     gravity = 1480.0 if is_long else 1850.0
 
-    bx, by = float(CX) + 55.0, float(CY) - 110.0
-    vx, vy = float(rng.choice([-1, 1]) * rng.uniform(520, 640)), float(rng.uniform(-420, -200))
+    # V6 INSTANT 0.02s IMPACT SPAWN: 5px from outer wall heading outward -> plays Note #1 at Frame 1!
+    sp_ang = float(rng.uniform(0.35, 0.95))
+    sp_r = arena_r - ball_r - 5.0
+    bx = float(CX + math.cos(sp_ang) * sp_r)
+    by = float(CY + math.sin(sp_ang) * sp_r)
+    vx = float(math.cos(sp_ang + 0.25) * 680.0)
+    vy = float(math.sin(sp_ang + 0.25) * 680.0)
 
     expected_bounces = 155 if is_long else 24
     grow_per_bounce = (target_r - ball_r) / expected_bounces
@@ -606,6 +635,9 @@ def simulate_growing_ball(
             rings_draw.append((arena_r + ring_recoil * 8.0, ring_angle, 0.0, cur_col, ring_flash, True))
 
         balls_draw = [(bx, by, ball_r, cur_col, list(trail))] if ball_r > 4.0 else []
+        t_rem = max(0.1, (finale_t + 0.1) - t)
+        hud_urg = "gold" if shattered else ("red" if t_rem <= 5.0 else ("gold" if t_rem <= 10.0 else "normal"))
+        hud_str = f"100% OVERLOAD!   |   {note_idx:03d} NOTES" if shattered else f"TIME: {t_rem:04.1f}s   |   SIZE: {fill_pct:02d}% FULL"
         frames.append(
             {
                 "balls": balls_draw,
@@ -619,16 +651,19 @@ def simulate_growing_ball(
                 "done": shattered,
                 "progress_num": min(7, int((fill_pct / 100.0) * 7)),
                 "progress_den": 7,
-                "hud_text": f"SIZE: {100 if shattered else fill_pct:02d}% FULL   |   NOTES: {note_idx:03d}",
+                "hud_text": hud_str,
+                "hud_urgency": hud_urg,
             }
         )
 
     return {
         "mode": "growing_ball",
         "duration": duration,
-        "headline": "EACH BOUNCE = BIGGER!",
+        "subtitle_active": "GUESS THIS SONG: ???  •  SOUND ON",
+        "subtitle_done": f"ANSWER: {song['short_label']}",
+        "headline": "100% OVERLOAD BEFORE 0:00?",
         "headline_done": "100% OVERLOAD EXPLOSION!",
-        "cta_done": "DID YOU WATCH TO 100%? COMMENT!",
+        "cta_done": "NAME THIS SONG IN COMMENTS!",
         "events": events,
         "frames": frames,
         "notes_total": note_idx,
@@ -676,18 +711,25 @@ def _run_race_trial(
             }
         )
 
+    # V6 INSTANT 0.02s DOUBLE-IMPACT SPAWN: Place racers near Ring #0's solid wall (opposite open gap!)
+    # heading outward fast so Frame 1-2 IMMEDIATELY fires symmetrical neon impacts & Note #1!
     n_racers = len(racers_spec)
     racers = []
+    base_wall_ang = (init_angles[0] + math.pi) % (2.0 * math.pi)
+    r_sp = max(25.0, r_min - ball_r - 6.0)
+    offsets = [-0.55, 0.55] if n_racers == 2 else [-0.72, 0.0, 0.72]
     for i, sp in enumerate(racers_spec):
-        ang0 = (2.0 * math.pi * i) / n_racers + 0.5
+        ang0 = (base_wall_ang + offsets[i % len(offsets)]) % (2.0 * math.pi)
+        spd_i = max(560.0, math.hypot(init_vels[i][0], init_vels[i][1]))
+        kick = 0.28 if init_vels[i][0] >= 0 else -0.28
         racers.append(
             {
                 "name": sp["name"],
                 "col": sp["col"],
-                "x": float(CX + math.cos(ang0) * 52.0),
-                "y": float(CY + math.sin(ang0) * 44.0 - 22.0),
-                "vx": init_vels[i][0],
-                "vy": init_vels[i][1],
+                "x": float(CX + math.cos(ang0) * r_sp),
+                "y": float(CY + math.sin(ang0) * r_sp),
+                "vx": math.cos(ang0 + kick) * spd_i,
+                "vy": math.sin(ang0 + kick) * spd_i,
                 "breaks": 0,
                 "trail": [],
             }
@@ -862,8 +904,15 @@ def _run_race_trial(
             bg_pulse_life = max(0.0, bg_pulse_life - DT * 2.8)
             particles, shards, ripples, rays = _update_fx(particles, shards, ripples, rays, DT)
 
-            lead_b = max(racers, key=lambda r: (r["breaks"], math.hypot(r["x"] - CX, r["y"] - CY)))
-            hud = f"{winner['name']} WINS THE RACE!" if winner else f"RING {min(active_ring + 1, n_rings)} / {n_rings}   |   LEADER: {lead_b['name']}"
+            if winner:
+                hud = f"{winner['name']} WINS THE BET!"
+                hud_urg = "gold"
+            elif n_racers == 2:
+                hud = f"CYAN {racers[0]['breaks']}  -  {racers[1]['breaks']} CORAL   |   RING {min(active_ring + 1, n_rings)} / {n_rings}"
+                hud_urg = "normal" if active_ring < (n_rings - 1) else "red"
+            else:
+                hud = f"C:{racers[0]['breaks']}  G:{racers[1]['breaks']}  R:{racers[2]['breaks']}   |   RING {min(active_ring + 1, n_rings)} / {n_rings}"
+                hud_urg = "normal" if active_ring < (n_rings - 2) else "gold"
             frames.append(
                 {
                     "balls": [(b["x"], b["y"], ball_r, b["col"], list(b["trail"])) for b in racers],
@@ -881,6 +930,7 @@ def _run_race_trial(
                     "progress_num": active_ring,
                     "progress_den": n_rings,
                     "hud_text": hud,
+                    "hud_urgency": hud_urg,
                 }
             )
 
@@ -971,9 +1021,11 @@ def simulate_color_race(
     return {
         "mode": "color_race",
         "duration": full["duration"],
-        "headline": "PICK YOUR COLOR!" if is_long else "CYAN VS CORAL!",
-        "headline_done": f"{win_name} WINS!",
-        "cta_done": "DID YOUR COLOR WIN? COMMENT!",
+        "subtitle_active": "CYAN  •  GOLD  •  CORAL  •  BET" if is_long else "CYAN  VS  CORAL  •  1V1 BET",
+        "subtitle_done": f"SONG: {song['short_label']}",
+        "headline": "PICK 1 COLOR — 90% LOSE" if is_long else "90% PICK THE WRONG BALL",
+        "headline_done": f"{win_name} WINS THE BET!",
+        "cta_done": "DID YOUR BALL WIN? COMMENT!",
         "events": full["events"],
         "frames": full["frames"],
         "notes_total": full["notes_total"],
@@ -1002,7 +1054,17 @@ def simulate_duplicating_balls(
     max_balls = 12 if is_long else 5
     finale_t = duration - (2.2 if is_long else 0.9)
 
-    balls = [{"x": float(CX) + 30.0, "y": float(CY) - 60.0, "vx": 520.0, "vy": -320.0, "col": palette[0], "trail": []}]
+    # V6 INSTANT 0.02s IMPACT SPAWN: 5px from outer wall heading outward -> plays Note #1 at Frame 1!
+    sp_ang_d = float(rng.uniform(0.3, 0.9))
+    sp_r_d = arena_r - ball_r - 5.0
+    balls = [{
+        "x": float(CX + math.cos(sp_ang_d) * sp_r_d),
+        "y": float(CY + math.sin(sp_ang_d) * sp_r_d),
+        "vx": float(math.cos(sp_ang_d + 0.25) * 650.0),
+        "vy": float(math.sin(sp_ang_d + 0.25) * 650.0),
+        "col": palette[0],
+        "trail": [],
+    }]
     split_interval = (finale_t - 2.0) / max(1, max_balls - 1)
     next_split_t = 2.0 if is_long else 0.65
 
@@ -1114,6 +1176,9 @@ def simulate_duplicating_balls(
         if not shattered:
             rings_draw.append((arena_r + ring_recoil * 8.0, ring_angle, 0.0, cur_col, ring_flash, True))
 
+        t_rem_d = max(0.1, (finale_t + 0.1) - t)
+        hud_urg_d = "gold" if shattered else ("red" if t_rem_d <= 5.0 else ("gold" if t_rem_d <= 10.0 else "normal"))
+        hud_str_d = f"{max_balls}-BALL OVERLOAD!   |   {note_idx:03d} NOTES" if shattered else f"TIME: {t_rem_d:04.1f}s   |   BALLS: {len(balls):02d} / {max_balls}"
         frames.append(
             {
                 "balls": [(b["x"], b["y"], max(16.0, ball_r - len(balls) * 0.25), b["col"], list(b["trail"])) for b in balls],
@@ -1127,16 +1192,19 @@ def simulate_duplicating_balls(
                 "done": shattered,
                 "progress_num": min(7, int((len(balls) / max_balls) * 7)),
                 "progress_den": 7,
-                "hud_text": f"BALLS: {len(balls):02d} / {max_balls}   |   NOTES: {note_idx:03d}",
+                "hud_text": hud_str_d,
+                "hud_urgency": hud_urg_d,
             }
         )
 
     return {
         "mode": "duplicating_balls",
         "duration": duration,
-        "headline": f"1 BALL -> {max_balls} BALLS CHAOS!",
-        "headline_done": f"{max_balls}-BALL OVERLOAD SHATTER!",
-        "cta_done": "RATE THE CHAOS 1-10!",
+        "subtitle_active": "GUESS THIS SONG: ???  •  SOUND ON",
+        "subtitle_done": f"ANSWER: {song['short_label']}",
+        "headline": f"WAIT FOR {max_balls} BALLS CHAOS!" if is_long else f"1 BALL -> {max_balls} BALLS IN 6S!",
+        "headline_done": f"{max_balls}-BALL ARENA SHATTER!",
+        "cta_done": "GUESS THE SONG & RATE 1-10!",
         "events": events,
         "frames": frames,
         "notes_total": note_idx,

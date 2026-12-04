@@ -90,8 +90,14 @@ def _prerender_footer(text: str, color: tuple[int, int, int], bold_cta: bool = F
     return np.array(im)
 
 
-def _render_hud_strip(hud_text: str, prog_num: int, prog_den: int, palette: list[tuple[int, int, int]]) -> np.ndarray:
-    """Render dynamic progress dots + counter strip (Y = 308..404 -> 96px tall)."""
+def _render_hud_strip(
+    hud_text: str,
+    prog_num: int,
+    prog_den: int,
+    palette: list[tuple[int, int, int]],
+    urgency: str = "normal",
+) -> np.ndarray:
+    """Render dynamic progress dots + high-contrast countdown/scoreboard strip (Y = 308..404 -> 96px tall)."""
     bh = 96
     im = Image.new("RGBA", (W, bh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -109,8 +115,9 @@ def _render_hud_strip(hud_text: str, prog_num: int, prog_den: int, palette: list
             d.ellipse([px - 13, 8, px + 13, 34], fill=(255, 255, 255, 255), outline=c_d + (255,), width=4)
         else:
             d.ellipse([px - 9, 12, px + 9, 30], fill=(24, 32, 52, 220), outline=(71, 85, 105, 220), width=2)
-    f_hud = _fit_font(d, hud_text, "JetBrainsMono-Bold.ttf", 880, 34, 22)
-    _draw_centered(d, hud_text, W // 2, 66, f_hud, (165, 182, 206, 255))
+    hud_col = (255, 86, 108, 255) if urgency == "red" else ((250, 214, 38, 255) if urgency == "gold" else (212, 228, 248, 255))
+    f_hud = _fit_font(d, hud_text, "JetBrainsMono-Bold.ttf", 900, 36, 22, sw=3)
+    _draw_centered(d, hud_text, W // 2, 66, f_hud, hud_col, sw=3, sf=(0, 0, 0, 240))
     return np.array(im)
 
 
@@ -157,12 +164,14 @@ def render_episode_video(
         for gx in range(54, W, 96):
             cv2.circle(base_bg, (gx, gy), 1, (40, 50, 78), -1)
 
-    # 3. Pre-render Header / Footer Overlays (ONLY 4 PIL CALLS TOTAL!)
-    hdr_active = _split_overlay(_prerender_header(song["short_label"], sim["headline"], (255, 255, 255), theme["accent"]))
-    hdr_done = _split_overlay(_prerender_header(song["short_label"], sim["headline_done"], (250, 204, 21), theme["accent"]))
-    ftr_active = _split_overlay(_prerender_footer(f"SOUND ON  •  60FPS  •  {instrument.replace('_', ' ').upper()}", (135, 152, 182), bold_cta=False))
-    ftr_done = _split_overlay(_prerender_footer(sim["cta_done"], (250, 204, 21), bold_cta=True))
-    hud_cache: dict[tuple[str, int], tuple[np.ndarray, np.ndarray]] = {}
+    # 3. Pre-render Header / Footer Overlays (ONLY 4 PIL CALLS TOTAL — Mystery Song Reveal on Finale!)
+    sub_active = sim.get("subtitle_active", song["short_label"])
+    sub_done = sim.get("subtitle_done", song["short_label"])
+    hdr_active = _split_overlay(_prerender_header(sub_active, sim["headline"], (255, 255, 255), theme["accent"]))
+    hdr_done = _split_overlay(_prerender_header(sub_done, sim["headline_done"], (250, 214, 38), (250, 214, 38)))
+    ftr_active = _split_overlay(_prerender_footer(f"SOUND ON  •  60FPS  •  {instrument.replace('_', ' ').upper()}", (155, 174, 204), bold_cta=False))
+    ftr_done = _split_overlay(_prerender_footer(sim["cta_done"], (250, 214, 38), bold_cta=True))
+    hud_cache: dict[tuple[str, int, str], tuple[np.ndarray, np.ndarray]] = {}
 
     # Precompute 36 EQ bar colors
     eq_bars = 36
@@ -359,9 +368,10 @@ def render_episode_video(
             # Blit Cached Header, HUD & Footer Strips (Ultra-Fast Integer ROI Blend!)
             h_rgb, h_a = hdr_done if st["done"] else hdr_active
             _blend_rgba_strip(out, h_rgb, h_a, 115)
-            hkey = (st["hud_text"], st["progress_num"])
+            urg = st.get("hud_urgency", "normal")
+            hkey = (st["hud_text"], st["progress_num"], urg)
             if hkey not in hud_cache:
-                hud_cache[hkey] = _split_overlay(_render_hud_strip(st["hud_text"], st["progress_num"], st["progress_den"], palette))
+                hud_cache[hkey] = _split_overlay(_render_hud_strip(st["hud_text"], st["progress_num"], st["progress_den"], palette, urgency=urg))
             _blend_rgba_strip(out, hud_cache[hkey][0], hud_cache[hkey][1], 308)
             f_rgb, f_a = ftr_done if st["done"] else ftr_active
             _blend_rgba_strip(out, f_rgb, f_a, 1638)
