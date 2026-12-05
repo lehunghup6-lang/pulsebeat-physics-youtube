@@ -152,5 +152,27 @@
     "likes": 5,
     "comments": 0,
     "created_utc": "2026-12-05T03:06:19.500697+00:00"
+  },
+  {
+    "job_id": "20261205_130124_s1_full_50s_shatter_rings_toccata_dm",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 47.13333333333333,
+    "mode": "shatter_rings",
+    "song_id": "toccata_dm",
+    "song_title": "Toccata and Fugue in D Minor",
+    "instrument": "crystal_kalimba",
+    "theme_id": "solar_inferno",
+    "title": "Toccata and Fugue in D Minor Played Purely by Bouncing Physics #Shorts",
+    "thumb_text": "CAN IT BEAT THE CLOCK?",
+    "qc_score": 100,
+    "lufs": -14.8,
+    "youtube_video_id": "JkMc3XgE_D0",
+    "youtube_url": "https://youtube.com/shorts/JkMc3XgE_D0",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-05T13:02:52.135450+00:00"
   }
 ]
