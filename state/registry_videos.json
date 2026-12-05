@@ -130,5 +130,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-04T21:01:20.630775+00:00"
+  },
+  {
+    "job_id": "20261205_030558_s6_ultra_5s_growing_ball_ode_to_joy",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.2,
+    "mode": "growing_ball",
+    "song_id": "ode_to_joy",
+    "song_title": "Ode to Joy (Symphony No. 9)",
+    "instrument": "woody_marimba",
+    "theme_id": "midnight_gold",
+    "title": "How Big Does It Get During Ode to Joy? #Shorts",
+    "thumb_text": "100% OVERLOAD BEFORE 0:00?",
+    "qc_score": 100,
+    "lufs": -11.8,
+    "youtube_video_id": "gVXSIPIi3Ng",
+    "youtube_url": "https://youtube.com/shorts/gVXSIPIi3Ng",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-05T03:06:19.500697+00:00"
   }
 ]
