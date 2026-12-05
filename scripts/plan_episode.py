@@ -158,7 +158,7 @@ def _build_compound_title_and_cover(
     ZERO repetitive title prefixes across consecutive videos, and ZERO < or > chars!"""
     is_long = duration_tier == "full_50s"
     s_title = song["title"].split("(")[0].strip()
-    composer_last = song["composer"].split()[-1].strip("()")
+    composer_last = song["composer"].split("(")[0].strip().split()[-1]
     inst_short = INSTRUMENT_LABELS[instrument].split()[-1]  # Piano / Marimba / Kalimba / Harp / Pluck
 
     if mode == "shatter_rings":
