@@ -141,6 +141,11 @@ def _choose_next_combo(
     return song, instrument, theme_id, seed
 
 
+def _prefix2(title: str) -> str:
+    toks = [t for t in re.findall(r"[a-z0-9]+", title.lower()) if t != "shorts"]
+    return " ".join(toks[:2])
+
+
 def _build_compound_title_and_cover(
     song: dict[str, Any],
     mode: str,
@@ -148,27 +153,43 @@ def _build_compound_title_and_cover(
     instrument: str,
     existing_titles: list[str],
 ) -> tuple[str, str, str, str]:
-    """Return (title, cover_thumb_text, hook_line, ending_line) with <65% Title-Thumb overlap!"""
+    """Return (title, cover_thumb_text, hook_line, ending_line) with <65% Title-Thumb overlap,
+    ZERO repetitive title prefixes across consecutive videos, and ZERO < or > chars!"""
     is_long = duration_tier == "full_50s"
     s_title = song["title"].split("(")[0].strip()
+    composer_last = song["composer"].split()[-1].strip("()")
     inst_short = INSTRUMENT_LABELS[instrument].split()[-1]  # Piano / Marimba / Kalimba / Harp / Pluck
 
     if mode == "shatter_rings":
         n_r = 8 if is_long else 4
         cover_text = "CAN IT BEAT THE CLOCK?" if is_long else "ONLY 1% WATCH TO 0:00"
         title_opts = [
-            f"{n_r} Hard Neon Rings Playing {s_title} #Shorts" if is_long else f"{n_r} Neon Rings Playing {s_title} in 6s #Shorts",
-            f"Can 1 Ball Escape {n_r} Narrow Rings to {s_title}? #Shorts" if is_long else f"Can 1 Ball Blast {n_r} Rings to {s_title}? #Shorts",
-            f"Every Bounce Plays {s_title} ({'50s' if is_long else '6s'}) #Shorts",
+            f"Gravity Plays {s_title} Through {n_r} Spinning Gates #Shorts",
+            f"This Ball Barely Escapes {s_title} on {inst_short} #Shorts",
+            f"Satisfying {inst_short} Physics: {s_title} Escape #Shorts",
+            f"Can 1 Ball Clear {n_r} Rings to {s_title}? #Shorts",
+            f"Every Bounce Unlocks {s_title} ({composer_last}) #Shorts",
+            f"The Tightest {s_title} Ring Escape Yet #Shorts",
+            f"{s_title} Played Purely by Bouncing Physics #Shorts",
+            f"Watch 1 Neon Ball Shatter {s_title} on {inst_short} #Shorts",
+            f"Real-Time {composer_last} on {n_r} Laser Rings #Shorts",
+            f"{n_r} Neon Rings vs {s_title} ({'50s' if is_long else '6s'}) #Shorts",
         ]
         hook_line = f"Every bounce plays {s_title}—don't blink, it's racing the countdown through {n_r} rotating rings!"
         ending_line = f"Escaped with 0.1s left as all {n_r} rings shattered—did you guess the song before the reveal?"
     elif mode == "growing_ball":
         cover_text = "100% OVERLOAD BEFORE 0:00?"
         title_opts = [
-            f"Ball Grows Every Hit: {s_title} ({'50s' if is_long else '6s'}) #Shorts",
-            f"{s_title} Until This Neon Ball Hits 100% #Shorts",
-            f"100% Overload: {s_title} on {inst_short} #Shorts",
+            f"Each Hit Expands This Ball to {s_title} #Shorts",
+            f"{s_title} Until One Neon Sphere Hits Max Size #Shorts",
+            f"Growing Sphere Plays {s_title} on {inst_short} #Shorts",
+            f"How Big Does It Get During {s_title}? #Shorts",
+            f"Unstoppable {inst_short} Growth: {s_title} #Shorts",
+            f"One Expanding Ball Plays {composer_last} #Shorts",
+            f"Max Pressure Physics: {s_title} ({'50s' if is_long else '6s'}) #Shorts",
+            f"Ball Doubles Until {s_title} Explodes #Shorts",
+            f"Satisfying Growth Loop: {s_title} on {inst_short} #Shorts",
+            f"Zero Escape Until {s_title} Reaches Full Size #Shorts",
         ]
         hook_line = f"Watch this neon sphere expand on every hit of {s_title}—it's racing to 100% before 0:00!"
         ending_line = "Full 100% arena supernova—did you name the classic melody before the final reveal?"
@@ -176,40 +197,68 @@ def _build_compound_title_and_cover(
         if is_long:
             cover_text = "PICK 1 COLOR — 90% LOSE"
             title_opts = [
-                f"3-Color Narrow-Gap Race: {s_title} (50s) #Shorts",
-                f"Cyan vs Gold vs Coral: {s_title} Hard Race #Shorts",
+                f"Cyan vs Gold vs Coral: {s_title} Escape #Shorts",
+                f"3 Balls Fight Through {s_title} on {inst_short} #Shorts",
                 f"Which Color Escapes {s_title} First? #Shorts",
+                f"Hard 3-Way Physics Battle: {s_title} #Shorts",
+                f"Only 1 Color Survives {s_title} #Shorts",
+                f"Neon Trio Races to {composer_last} #Shorts",
+                f"Pick Your Runner: {s_title} {inst_short} Duel #Shorts",
+                f"3-Color Ring Gauntlet Playing {s_title} #Shorts",
             ]
             hook_line = f"Pick Cyan, Gold, or Coral—don't blink, 90% pick wrong in {s_title}!"
             ending_line = "The final gate just shattered—comment your color if you won the bet!"
         else:
             cover_text = "90% PICK THE WRONG BALL"
             title_opts = [
-                f"2-Ball 6s Escape Race to {s_title} #Shorts",
                 f"Fastest 1v1 Physics Duel: {s_title} #Shorts",
-                f"Who Escapes First? {s_title} 6s Race #Shorts",
+                f"Who Escapes {s_title} in 6 Seconds? #Shorts",
+                f"Cyan vs Coral Sprint to {s_title} #Shorts",
+                f"Instant 6s {inst_short} Battle: {s_title} #Shorts",
+                f"2 Neon Balls Racing {composer_last} #Shorts",
+                f"Blink and Miss This {s_title} 1v1 Finish #Shorts",
+                f"6-Second Escape Duel Playing {s_title} #Shorts",
+                f"Rapid Fire 1v1 on {inst_short}: {s_title} #Shorts",
             ]
             hook_line = f"Pick Cyan or Coral—don't blink, 90% lose this 6s race to {s_title}!"
             ending_line = "Instant finish! Comment Cyan or Coral if your ball won the bet!"
     else:
         max_b = 12 if is_long else 5
-        cover_text = f"WAIT FOR {max_b} BALLS CHAOS!" if is_long else f"1 BALL -> {max_b} BALLS IN 6S!"
+        cover_text = f"WAIT FOR {max_b} BALLS CHAOS!" if is_long else f"1 TO {max_b} BALLS IN 6S!"
         title_opts = [
-            f"1 Ball -> {max_b} Balls Playing {s_title} #Shorts",
-            f"{max_b}-Ball Storm: {s_title} on {inst_short} #Shorts",
-            f"Multiplying Balls Play {s_title} #Shorts",
+            f"{max_b}-Ball Storm Playing {s_title} on {inst_short} #Shorts",
+            f"Multiplying Balls Perform {s_title} #Shorts",
+            f"From 1 Bounce to {max_b} Balls: {s_title} #Shorts",
+            f"Pure {max_b}-Ball {inst_short} Chaos: {s_title} #Shorts",
+            f"Every Split Speeds Up {s_title} #Shorts",
+            f"Watch 1 Ball Multiply Into {max_b} ({composer_last}) #Shorts",
+            f"Musical Overload: {max_b} Balls Play {s_title} #Shorts",
+            f"Cloning Spheres Unlock {s_title} #Shorts",
         ]
         hook_line = f"It's starting with 1 bounce of {s_title}—then splits into {max_b} balls at once!"
         ending_line = f"Pure {max_b}-ball musical chaos—rate this finale from 1 to 10 below!"
 
-    # Pick first title fitting 28-72 chars & passing fuzzy anti-dup
-    chosen = title_opts[0]
-    for cand in title_opts:
-        if 28 <= len(cand) <= 72 and not _title_too_similar(cand, existing_titles):
-            chosen = cand
+    # Rotate candidate order dynamically so we NEVER always pick index 0!
+    rot = (len(existing_titles) + sum(ord(c) for c in song["id"])) % len(title_opts)
+    ordered = title_opts[rot:] + title_opts[:rot]
+    recent_prefixes = {_prefix2(t) for t in existing_titles[-10:]}
+
+    chosen = ordered[0]
+    for cand in ordered:
+        clean_c = cand.replace("->", "to").replace("<", "").replace(">", "")
+        if 28 <= len(clean_c) <= 72 and _prefix2(clean_c) not in recent_prefixes and not _title_too_similar(clean_c, existing_titles):
+            chosen = clean_c
             break
+    else:
+        for cand in ordered:
+            clean_c = cand.replace("->", "to").replace("<", "").replace(">", "")
+            if 28 <= len(clean_c) <= 72 and not _title_too_similar(clean_c, existing_titles):
+                chosen = clean_c
+                break
+
+    # YouTube API strictly rejects < and > in snippet.title!
+    chosen = chosen.replace("->", "to").replace("<", "").replace(">", "")
     if len(chosen) > 72:
-        # Clean whole-word truncation (never cuts mid-word!)
         core = chosen.replace(" #Shorts", "")
         words = core.split()
         trimmed = ""

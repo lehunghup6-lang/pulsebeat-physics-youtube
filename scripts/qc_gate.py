@@ -114,6 +114,8 @@ def audit_job(job_dir: Path) -> dict[str, Any]:
     bd["hook_strength"] = min(20, h_pts)
 
     # 2. Compound Title-Thumbnail Packaging (20)
+    if "<" in title or ">" in title:
+        blockers.append(f"YouTube API forbids '<' or '>' in title: {title!r}")
     p_pts = 0
     if 25 <= len(title) <= 72:
         p_pts += 7

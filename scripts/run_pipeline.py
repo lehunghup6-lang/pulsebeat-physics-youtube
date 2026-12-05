@@ -8,14 +8,37 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import os
 import sys
 
 from config.settings import WARMUP_ACTIVE_SLOTS
-from scripts.plan_episode import plan_episode
+from scripts.plan_episode import load_registry, plan_episode
 from scripts.render_video import render_job
 from scripts.qc_gate import audit_job
 from scripts.publish_youtube import publish_job
+
+MIN_UPLOAD_GAP_MINUTES = int(os.environ.get("PULSE_MIN_UPLOAD_GAP_MIN", "120"))
+
+
+def _check_anti_burst_cooldown() -> tuple[bool, float]:
+    """Hard lock: NEVER allow two live YouTube uploads within MIN_UPLOAD_GAP_MINUTES (default 120m)!"""
+    reg = load_registry()
+    uploaded = [r for r in reg if r.get("status") == "uploaded" and r.get("created_utc")]
+    if not uploaded:
+        return True, 9999.0
+    latest_dt = None
+    for r in uploaded:
+        try:
+            dt = datetime.fromisoformat(r["created_utc"].replace("Z", "+00:00"))
+            if latest_dt is None or dt > latest_dt:
+                latest_dt = dt
+        except Exception:
+            continue
+    if latest_dt is None:
+        return True, 9999.0
+    elapsed_min = (datetime.now(timezone.utc) - latest_dt).total_seconds() / 60.0
+    return (elapsed_min >= MIN_UPLOAD_GAP_MINUTES), elapsed_min
 
 
 def main() -> int:
@@ -37,6 +60,16 @@ def main() -> int:
     if not args.ignore_warmup and args.slot not in active_slots:
         print(f"[Warm-up Guard] Stage='{stage}' skips Slot #{args.slot} (active slots={active_slots}). Exiting cleanly.")
         return 0
+
+    # HARD ANTI-BURST LOCK: Never upload 2 videos back-to-back (< 2 hours apart)!
+    if args.backend == "api":
+        ok_gap, mins_ago = _check_anti_burst_cooldown()
+        if not ok_gap:
+            print(
+                f"[Anti-Burst Guard] Last live upload was only {mins_ago:.1f}m ago "
+                f"(< {MIN_UPLOAD_GAP_MINUTES}m minimum cooldown). Skipping upload to protect Shorts Feed reach!"
+            )
+            return 0
 
     job_dir = plan_episode(
         slot=args.slot,
