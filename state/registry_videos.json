@@ -196,5 +196,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-05T16:01:13.483529+00:00"
+  },
+  {
+    "job_id": "20261205_183051_s3_full_50s_marble_xylophone_swan_lake",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 46.709999999999965,
+    "mode": "marble_xylophone",
+    "song_id": "swan_lake",
+    "song_title": "Swan Lake Theme",
+    "instrument": "celestial_harp",
+    "theme_id": "arctic_aurora",
+    "title": "Every Step Hits Swan Lake Theme in Pure 60fps #Shorts",
+    "thumb_text": "WAIT FOR THE FINAL DROP!",
+    "qc_score": 100,
+    "lufs": -14.4,
+    "youtube_video_id": "GOrFqL3gNfs",
+    "youtube_url": "https://youtube.com/shorts/GOrFqL3gNfs",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-05T18:32:02.267454+00:00"
   }
 ]
