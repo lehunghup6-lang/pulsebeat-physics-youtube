@@ -207,7 +207,7 @@ def render_episode_video(
         "-preset", "fast",
         "-crf", "18",
         "-pix_fmt", "yuv420p",
-        "-af", "loudnorm=I=-14:TP=-1.5:LRA=9",
+        "-af", "loudnorm=I=-14.5:TP=-1.5:LRA=11",
         "-ar", "48000",
         "-ac", "2",
         "-c:a", "aac",

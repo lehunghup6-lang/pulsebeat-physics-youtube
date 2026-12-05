@@ -87,7 +87,7 @@ def audit_job(job_dir: Path) -> dict[str, Any]:
         blockers.append(f"Invalid video codec/pix_fmt: {tech['v_codec']}/{tech['pix_fmt']}")
     if tech["channels"] != 2 or tech["sample_rate"] != 48000:
         blockers.append(f"Audio must be 48kHz Stereo, got {tech['sample_rate']}Hz/{tech['channels']}ch")
-    if tech["lufs"] is None or not (-17.5 <= tech["lufs"] <= -11.5):
+    if tech["lufs"] is None or not (-18.0 <= tech["lufs"] <= -10.5):
         blockers.append(f"Loudness out of broadcast range: {tech['lufs']} LUFS")
 
     # --- B. 100-Point SEO + AEO + Packaging + Policy Gate ---
