@@ -174,5 +174,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-05T13:02:52.135450+00:00"
+  },
+  {
+    "job_id": "20261205_160054_s2_ultra_5s_plinko_race_paganini_24",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 7.8,
+    "mode": "plinko_race",
+    "song_id": "paganini_24",
+    "song_title": "Caprice No. 24",
+    "instrument": "neon_synth",
+    "theme_id": "synthwave_violet",
+    "title": "Watch 2 Marbles Battle Down Paganini #Shorts",
+    "thumb_text": "90% PICK THE WRONG DROP!",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "lv8xTfm24nQ",
+    "youtube_url": "https://youtube.com/shorts/lv8xTfm24nQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-05T16:01:13.483529+00:00"
   }
 ]
