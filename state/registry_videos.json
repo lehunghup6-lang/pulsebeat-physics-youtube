@@ -218,5 +218,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-05T18:32:02.267454+00:00"
+  },
+  {
+    "job_id": "20261205_210053_s4_ultra_5s_polygon_spiro_hungarian_dance_5",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.2,
+    "mode": "polygon_spiro",
+    "song_id": "hungarian_dance_5",
+    "song_title": "Hungarian Dance No. 5",
+    "instrument": "woody_marimba",
+    "theme_id": "solar_inferno",
+    "title": "Hypnotic Polygon Web on Marimba: Hungarian Dance No. 5 #Shorts",
+    "thumb_text": "WAIT FOR THE HEXAGON WEB!",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "_xZ0QD5XfZQ",
+    "youtube_url": "https://youtube.com/shorts/_xZ0QD5XfZQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-05T21:01:09.190455+00:00"
   }
 ]
