@@ -1243,6 +1243,10 @@ def run_simulation(
     duration_tier: str,
     seed: int = 101,
 ) -> dict[str, Any]:
+    from engine.visual_worlds import NEW_WORLD_MODES
+
+    if mode in NEW_WORLD_MODES:
+        return NEW_WORLD_MODES[mode](song, palette, duration_tier, seed=seed)
     if mode == "growing_ball":
         sim = simulate_growing_ball(song, palette, duration_tier, seed=seed)
     elif mode == "color_race":

@@ -45,8 +45,13 @@ INSTRUMENT_LABELS = {
 
 MODE_DESCRIPTIONS = {
     "shatter_rings": "concentric rotating neon rings that shatter into glowing shards as the ball escapes",
+    "plinko_race": "a vertical neon Plinko and pinball obstacle course with staggered glowing pegs, spinning bars, and a checkered finish line",
+    "marble_xylophone": "a minimalist glossy glass xylophone staircase where a tracking camera follows a falling marble bouncing note by note",
+    "polygon_spiro": "a rotating morphing neon polygon (Triangle to Octagon) that weaves a glowing rainbow laser string-art web on every hit",
+    "brick_breaker": "a full-screen neon arcade chamber packed with 3D crystal pixel-art bricks that shatter to the melody until zero remain",
+    "pendulum_wave": "16 rainbow crystal orbs swinging in a real harmonic pendulum wave across a glowing central trigger laser beam",
     "growing_ball": "a single luminous sphere that grows bigger and faster on every wall collision until it explodes the arena",
-    "color_race": "four neon balls (Cyan, Lime, Gold, Coral) racing through rotating portal rings with elastic ball-to-ball collisions",
+    "color_race": "neon balls racing through shared rotating portal rings with elastic ball-to-ball collisions",
     "duplicating_balls": "a chain-reaction chamber where collisions multiply balls until a full symphony storm shatters the outer ring",
 }
 
@@ -178,6 +183,76 @@ def _build_compound_title_and_cover(
         ]
         hook_line = f"Every bounce plays {s_title}—don't blink, it's racing the countdown through {n_r} rotating rings!"
         ending_line = f"Escaped with 0.1s left as all {n_r} rings shattered—did you guess the song before the reveal?"
+    elif mode == "plinko_race":
+        cover_text = "90% PICK THE WRONG DROP!" if not is_long else "WHO REACHES THE BOTTOM?"
+        title_opts = [
+            f"Pinball Plinko 1v1 Drop: {s_title} #Shorts",
+            f"Cyan vs Coral Obstacle Maze Playing {s_title} #Shorts",
+            f"Who Wins This {inst_short} Pinball Race? ({s_title}) #Shorts",
+            f"Neon Pegs & Spinners: {s_title} 1v1 Drop #Shorts",
+            f"Watch 2 Marbles Battle Down {composer_last} #Shorts",
+            f"Fastest Plinko Finish to {s_title} #Shorts",
+            f"Gravity Pinball Duel on {inst_short}: {s_title} #Shorts",
+            f"2 Balls Drop Through Spinning Bars: {s_title} #Shorts",
+        ]
+        hook_line = f"Pick Cyan or Coral—don't blink, 90% bet wrong on this {s_title} pinball drop!"
+        ending_line = "Checkered finish line smashed—comment Cyan or Coral if your ball won!"
+    elif mode == "marble_xylophone":
+        cover_text = "WAIT FOR THE FINAL DROP!"
+        title_opts = [
+            f"Glass Xylophone Marble Run Plays {s_title} #Shorts",
+            f"1 Marble Bouncing Down {s_title} on {inst_short} #Shorts",
+            f"Satisfying {composer_last} Staircase Marble Music #Shorts",
+            f"Minimalist Glass Tiles Playing {s_title} #Shorts",
+            f"Watch This Falling Marble Perform {s_title} #Shorts",
+            f"Glossy {inst_short} Marble Run: {s_title} #Shorts",
+            f"Every Step Hits {s_title} in Pure 60fps #Shorts",
+            f"Oddly Relaxing Marble Staircase: {s_title} #Shorts",
+        ]
+        hook_line = f"Every glass step plays {s_title}—don't blink, it's falling straight to the finale!"
+        ending_line = "Every crystal tile hit cleanly—did you recognize this classic melody before the end?"
+    elif mode == "polygon_spiro":
+        cover_text = "WAIT FOR THE HEXAGON WEB!" if not is_long else "TRIANGLE TO OCTAGON ART!"
+        title_opts = [
+            f"Sacred Laser Web Drawing {s_title} #Shorts",
+            f"Morphing Polygons Play {s_title} on {inst_short} #Shorts",
+            f"Triangle to Hexagon Art: {s_title} #Shorts",
+            f"Laser Spirograph Geometry Playing {composer_last} #Shorts",
+            f"Every Bounce Draws Neon Art ({s_title}) #Shorts",
+            f"Hypnotic Polygon Web on {inst_short}: {s_title} #Shorts",
+            f"Watch 1 Ball Weave {s_title} in Neon #Shorts",
+            f"Shape-Shifting Geometry Plays {s_title} #Shorts",
+        ]
+        hook_line = f"Every wall hit weaves neon laser art to {s_title}—it's morphing right now!"
+        ending_line = "Full rainbow laser web completed—rate this geometric pattern from 1 to 10!"
+    elif mode == "brick_breaker":
+        cover_text = "WAIT FOR THE LAST BRICK!"
+        title_opts = [
+            f"Neon Brick Breaker Plays {s_title} #Shorts",
+            f"Pixel Crystal Smash to {s_title} on {inst_short} #Shorts",
+            f"Satisfying Arcade Board Clear: {s_title} #Shorts",
+            f"Every Shattered Brick Plays {composer_last} #Shorts",
+            f"Watch Multiball Destroy {s_title} Pixel Art #Shorts",
+            f"Arcade {inst_short} Physics: {s_title} Clear #Shorts",
+            f"Zero Bricks Left: {s_title} 60fps #Shorts",
+            f"Crystal Grid Overload Playing {s_title} #Shorts",
+        ]
+        hook_line = f"Every brick smash plays {s_title}—don't miss the multiball twist halfway through!"
+        ending_line = "Every single crystal brick shattered—did you guess the song before the reveal?"
+    elif mode == "pendulum_wave":
+        cover_text = "WAIT FOR ALL 16 TO SYNC!"
+        title_opts = [
+            f"16-Orb Harmonic Pendulum Plays {s_title} #Shorts",
+            f"Hypnotic Rainbow Wave Performing {s_title} #Shorts",
+            f"Wait Till All 16 Orbs Align ({composer_last}) #Shorts",
+            f"Double-Helix Pendulum on {inst_short}: {s_title} #Shorts",
+            f"Laser Beam Pendulum Music: {s_title} #Shorts",
+            f"Oddly Hypnotic {s_title} Polyrhythm Wave #Shorts",
+            f"16 Crystal Orbs Sync to {s_title} #Shorts",
+            f"Pure Harmonic Physics Playing {s_title} #Shorts",
+        ]
+        hook_line = f"16 glowing orbs swing across a laser to {s_title}—wait till they're all synced!"
+        ending_line = "100% harmonic alignment hit on the final chord—how hypnotic was that from 1 to 10?"
     elif mode == "growing_ball":
         cover_text = "100% OVERLOAD BEFORE 0:00?"
         title_opts = [
@@ -372,6 +447,16 @@ def build_seo_aeo_description(
             pinned_comment = "Which color did you back through all 6 narrow gates—Cyan, Gold, or Coral? Drop your next classical song request below!"
         else:
             pinned_comment = "Team Cyan or Team Coral? Comment who you picked + the next classical melody you want in 60fps!"
+    elif mode == "plinko_race":
+        pinned_comment = "Team Cyan or Team Coral on the pinball drop? Comment who you backed + the next classical melody you want in 60fps!"
+    elif mode == "marble_xylophone":
+        pinned_comment = f"Could you recognize \"{song['title']}\" on the glass xylophone steps before the final drop? Request the next song below!"
+    elif mode == "polygon_spiro":
+        pinned_comment = f"Rate this rainbow laser web for \"{song['title']}\" from 1 to 10! Which classic piece should we weave next?"
+    elif mode == "brick_breaker":
+        pinned_comment = f"Did you catch the multiball twist halfway through \"{song['title']}\"? Comment the next pixel-art shape or melody!"
+    elif mode == "pendulum_wave":
+        pinned_comment = f"How hypnotic was that 16-orb alignment on \"{song['title']}\" from 1 to 10? Drop your next classical song request below!"
     elif mode == "growing_ball":
         pinned_comment = f"Did you watch all the way to 100% overload on \"{song['title']}\"? Comment which classic song we should simulate next!"
     else:

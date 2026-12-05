@@ -45,7 +45,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="PulseBeat Physics 60fps Automated Pipeline")
     ap.add_argument("--slot", type=int, default=1, choices=[1, 2, 3, 4, 5, 6])
     ap.add_argument("--duration", choices=["ultra_5s", "full_50s"], default=None)
-    ap.add_argument("--mode", choices=["shatter_rings", "growing_ball", "color_race", "duplicating_balls"], default=None)
+    ap.add_argument(
+        "--mode",
+        choices=[
+            "shatter_rings", "plinko_race", "marble_xylophone", "polygon_spiro",
+            "brick_breaker", "pendulum_wave", "growing_ball", "color_race", "duplicating_balls",
+        ],
+        default=None,
+    )
     ap.add_argument("--song", default=None, help="Song ID from engine/melodies.py")
     ap.add_argument("--instrument", default=None)
     ap.add_argument("--theme", default=None)

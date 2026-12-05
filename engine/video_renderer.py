@@ -62,31 +62,49 @@ def _split_overlay(rgba: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return np.ascontiguousarray(rgba[:, :, :3]), np.ascontiguousarray(rgba[:, :, 3:4])
 
 
-def _prerender_header(song_label: str, headline: str, headline_col: tuple[int, int, int], accent: tuple[int, int, int]) -> np.ndarray:
+def _prerender_header(
+    song_label: str,
+    headline: str,
+    headline_col: tuple[int, int, int],
+    accent: tuple[int, int, int],
+    light_ui: bool = False,
+) -> np.ndarray:
     """Pre-render 100% FRAMELESS top band (Y = 115..305 -> 190px tall) once as RGBA (no box/pill!)."""
     bh = 190
     im = Image.new("RGBA", (W, bh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
+    if light_ui:
+        tag_c = (48, 62, 92, 255)
+        bar_c = (232, 72, 118, 240)
+        hdr_c = (18, 24, 42, 255) if headline_col == (255, 255, 255) else (214, 92, 18, 255)
+        sf_c = (255, 255, 255, 245)
+        sh_c = (185, 192, 208, 170)
+    else:
+        tag_c = accent + (255,)
+        bar_c = accent + (240,)
+        hdr_c = headline_col + (255,)
+        sf_c = (0, 0, 0, 255)
+        sh_c = (0, 0, 0, 220)
     f_tag = _fit_font(d, song_label, "JetBrainsMono-Bold.ttf", 780, 32, 20, sw=3)
-    _draw_centered(d, song_label, W // 2, 34, f_tag, accent + (255,), sw=3, sf=(0, 0, 0, 255))
-    # Clean sleek neon accent underline bar (168x5px, frameless)
-    d.rounded_rectangle([W // 2 - 84, 60, W // 2 + 84, 65], radius=3, fill=accent + (240,))
+    _draw_centered(d, song_label, W // 2, 34, f_tag, tag_c, sw=3, sf=sf_c)
+    d.rounded_rectangle([W // 2 - 84, 60, W // 2 + 84, 65], radius=3, fill=bar_c)
 
-    f_hdr = _fit_font(d, headline, "BeVietnamPro-ExtraBold.ttf", 920, 74, 42, sw=9)
-    # 3D drop shadow + crisp headline
-    _draw_centered(d, headline, W // 2 + 5, 134, f_hdr, (0, 0, 0, 220), sw=9, sf=(0, 0, 0, 220))
-    _draw_centered(d, headline, W // 2, 128, f_hdr, headline_col + (255,), sw=9, sf=(0, 0, 0, 255))
+    f_hdr = _fit_font(d, headline, "BeVietnamPro-ExtraBold.ttf", 920, 74, 42, sw=7 if light_ui else 9)
+    _draw_centered(d, headline, W // 2 + 4, 134, f_hdr, sh_c, sw=7 if light_ui else 9, sf=sh_c)
+    _draw_centered(d, headline, W // 2, 128, f_hdr, hdr_c, sw=7 if light_ui else 9, sf=sf_c)
     return np.array(im)
 
 
-def _prerender_footer(text: str, color: tuple[int, int, int], bold_cta: bool = False) -> np.ndarray:
+def _prerender_footer(text: str, color: tuple[int, int, int], bold_cta: bool = False, light_ui: bool = False) -> np.ndarray:
     """Pre-render bottom band (Y = 1638..1738 -> 100px tall) once as RGBA."""
     bh = 100
     im = Image.new("RGBA", (W, bh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     fname = "BeVietnamPro-ExtraBold.ttf" if bold_cta else "JetBrainsMono-Bold.ttf"
     f_use = _fit_font(d, text, fname, 900, 44 if bold_cta else 32, 22, sw=5 if bold_cta else 0)
-    _draw_centered(d, text, W // 2, 48, f_use, color + (255,), sw=5 if bold_cta else 0, sf=(0, 0, 0, 255))
+    fill_c = ((214, 92, 18, 255) if bold_cta else (86, 98, 124, 255)) if light_ui else (color + (255,))
+    sf_c = (255, 255, 255, 245) if light_ui else (0, 0, 0, 255)
+    _draw_centered(d, text, W // 2, 48, f_use, fill_c, sw=5 if bold_cta else 0, sf=sf_c)
     return np.array(im)
 
 
@@ -96,12 +114,12 @@ def _render_hud_strip(
     prog_den: int,
     palette: list[tuple[int, int, int]],
     urgency: str = "normal",
+    light_ui: bool = False,
 ) -> np.ndarray:
     """Render dynamic progress dots + high-contrast countdown/scoreboard strip (Y = 308..404 -> 96px tall)."""
     bh = 96
     im = Image.new("RGBA", (W, bh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    # 7 normalized progress dots
     dots = 7
     filled = min(dots, int(round((prog_num / max(1, prog_den)) * dots)))
     spacing = 46
@@ -110,14 +128,19 @@ def _render_hud_strip(
         px = dx0 + di * spacing
         c_d = palette[min(di, len(palette) - 1)]
         if di < filled:
-            d.ellipse([px - 11, 10, px + 11, 32], fill=c_d + (255,), outline=(255, 255, 255, 255), width=2)
+            d.ellipse([px - 11, 10, px + 11, 32], fill=c_d + (255,), outline=((30, 38, 56, 255) if light_ui else (255, 255, 255, 255)), width=2)
         elif di == filled:
-            d.ellipse([px - 13, 8, px + 13, 34], fill=(255, 255, 255, 255), outline=c_d + (255,), width=4)
+            d.ellipse([px - 13, 8, px + 13, 34], fill=((24, 30, 48, 255) if light_ui else (255, 255, 255, 255)), outline=c_d + (255,), width=4)
         else:
-            d.ellipse([px - 9, 12, px + 9, 30], fill=(24, 32, 52, 220), outline=(71, 85, 105, 220), width=2)
-    hud_col = (255, 86, 108, 255) if urgency == "red" else ((250, 214, 38, 255) if urgency == "gold" else (212, 228, 248, 255))
+            d.ellipse([px - 9, 12, px + 9, 30], fill=((215, 222, 236, 230) if light_ui else (24, 32, 52, 220)), outline=((150, 162, 184, 220) if light_ui else (71, 85, 105, 220)), width=2)
+    if light_ui:
+        hud_col = (218, 42, 78, 255) if urgency == "red" else ((202, 114, 14, 255) if urgency == "gold" else (46, 58, 86, 255))
+        sf_c = (255, 255, 255, 240)
+    else:
+        hud_col = (255, 86, 108, 255) if urgency == "red" else ((250, 214, 38, 255) if urgency == "gold" else (212, 228, 248, 255))
+        sf_c = (0, 0, 0, 240)
     f_hud = _fit_font(d, hud_text, "JetBrainsMono-Bold.ttf", 900, 36, 22, sw=3)
-    _draw_centered(d, hud_text, W // 2, 66, f_hud, hud_col, sw=3, sf=(0, 0, 0, 240))
+    _draw_centered(d, hud_text, W // 2, 66, f_hud, hud_col, sw=3, sf=sf_c)
     return np.array(im)
 
 
@@ -154,23 +177,34 @@ def render_episode_video(
         wf.setframerate(SR)
         wf.writeframes(pcm.tobytes())
 
-    # 2. Precompute Cosmic Radial Background + Subtle Dot Grid
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    dist = np.clip(np.sqrt(((xx - CX) / (W * 0.72)) ** 2 + ((yy - CY) / (H * 0.50)) ** 2), 0.0, 1.0)
-    base_bg = np.zeros((H, W, 3), dtype=np.uint8)
-    for c in range(3):
-        base_bg[:, :, c] = np.clip(theme["bg_in"][c] * (1.0 - dist) + theme["bg_out"][c] * dist, 0, 255).astype(np.uint8)
-    for gy in range(80, H, 96):
-        for gx in range(54, W, 96):
-            cv2.circle(base_bg, (gx, gy), 1, (40, 50, 78), -1)
+    # 2. Precompute World-Specific Background (6 Distinct Visual Styles — ZERO Monotone Templates!)
+    from engine.visual_worlds import WORLD_RENDERERS, build_world_background
+
+    world_key = sim.get("world_renderer")
+    world_fn = WORLD_RENDERERS.get(world_key) if world_key else None
+    bg_style = sim.get("bg_style")
+    light_ui = bool(sim.get("light_ui", False))
+    show_eq = bool(sim.get("show_eq", True))
+
+    if bg_style:
+        base_bg = build_world_background(bg_style, theme)
+    else:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        dist = np.clip(np.sqrt(((xx - CX) / (W * 0.72)) ** 2 + ((yy - CY) / (H * 0.50)) ** 2), 0.0, 1.0)
+        base_bg = np.zeros((H, W, 3), dtype=np.uint8)
+        for c in range(3):
+            base_bg[:, :, c] = np.clip(theme["bg_in"][c] * (1.0 - dist) + theme["bg_out"][c] * dist, 0, 255).astype(np.uint8)
+        for gy in range(80, H, 96):
+            for gx in range(54, W, 96):
+                cv2.circle(base_bg, (gx, gy), 1, (40, 50, 78), -1)
 
     # 3. Pre-render Header / Footer Overlays (ONLY 4 PIL CALLS TOTAL — Mystery Song Reveal on Finale!)
     sub_active = sim.get("subtitle_active", song["short_label"])
     sub_done = sim.get("subtitle_done", song["short_label"])
-    hdr_active = _split_overlay(_prerender_header(sub_active, sim["headline"], (255, 255, 255), theme["accent"]))
-    hdr_done = _split_overlay(_prerender_header(sub_done, sim["headline_done"], (250, 214, 38), (250, 214, 38)))
-    ftr_active = _split_overlay(_prerender_footer(f"SOUND ON  •  60FPS  •  {instrument.replace('_', ' ').upper()}", (155, 174, 204), bold_cta=False))
-    ftr_done = _split_overlay(_prerender_footer(sim["cta_done"], (250, 214, 38), bold_cta=True))
+    hdr_active = _split_overlay(_prerender_header(sub_active, sim["headline"], (255, 255, 255), theme["accent"], light_ui=light_ui))
+    hdr_done = _split_overlay(_prerender_header(sub_done, sim["headline_done"], (250, 214, 38), (250, 214, 38), light_ui=light_ui))
+    ftr_active = _split_overlay(_prerender_footer(f"SOUND ON  •  60FPS  •  {instrument.replace('_', ' ').upper()}", (155, 174, 204), bold_cta=False, light_ui=light_ui))
+    ftr_done = _split_overlay(_prerender_footer(sim["cta_done"], (250, 214, 38), bold_cta=True, light_ui=light_ui))
     hud_cache: dict[tuple[str, int, str], tuple[np.ndarray, np.ndarray]] = {}
 
     # Precompute 36 EQ bar colors
@@ -239,131 +273,136 @@ def render_episode_video(
             np.copyto(canvas, base_bg)
             glow.fill(0)
 
-            # Subtle chromatic ambient pulse on ring shatter (tactile, zero glare!)
-            bg_life, bg_col = st.get("bg_pulse", (0.0, (0, 0, 0)))
-            if bg_life > 0.02:
-                pc = (int(bg_col[0] * bg_life * 0.22), int(bg_col[1] * bg_life * 0.22), int(bg_col[2] * bg_life * 0.22))
-                cv2.circle(glow, (cx_g, cy_g), int(125 * (1.3 - bg_life * 0.3)), pc, -1, cv2.LINE_AA)
+            if world_fn is not None:
+                world_fn(canvas, glow, st, ox, oy)
+            else:
+                # Subtle chromatic ambient pulse on ring shatter (tactile, zero glare!)
+                bg_life, bg_col = st.get("bg_pulse", (0.0, (0, 0, 0)))
+                if bg_life > 0.02:
+                    pc = (int(bg_col[0] * bg_life * 0.22), int(bg_col[1] * bg_life * 0.22), int(bg_col[2] * bg_life * 0.22))
+                    cv2.circle(glow, (cx_g, cy_g), int(125 * (1.3 - bg_life * 0.3)), pc, -1, cv2.LINE_AA)
 
-            # Twin Expanding Shockwave Ripples + Localized Portal Burst Rings!
-            for rp in st["ripples"]:
-                rr, life, cr, cg, cb = rp[0], rp[1], rp[2], rp[3], rp[4]
-                if len(rp) >= 8:
-                    rcx, rcy = int(rp[6] + ox), int(rp[7] + oy)
-                    rcx_g, rcy_g = int(rcx * S_INV), int(rcy * S_INV)
-                else:
-                    rcx, rcy = cx_f, cy_f
-                    rcx_g, rcy_g = cx_g, cy_g
-                col_r = (int(cr * life * 0.78), int(cg * life * 0.78), int(cb * life * 0.78))
-                cv2.circle(glow, (rcx_g, rcy_g), max(1, int(rr * S_INV)), col_r, max(1, int(3 * life)), cv2.LINE_AA)
-                cv2.circle(canvas, (rcx, rcy), max(1, int(rr)), (int(cr * life * 0.62), int(cg * life * 0.62), int(cb * life * 0.62)), max(1, int(4 * life)), cv2.LINE_AA)
-
-            # Rings: Vivid multi-color OLED rings (NEVER blinding!), outer rings rich 78%, active ring crisp 100%!
-            for R, angle, gap_deg, col, fl, is_active in st["rings"]:
-                dim_f = 1.0 if is_active else 0.78
-                r_c = int(col[0] * dim_f)
-                g_c = int(col[1] * dim_f)
-                b_c = int(col[2] * dim_f)
-                dc = (
-                    min(255, int(r_c + (255 - r_c) * fl * 0.48)),
-                    min(255, int(g_c + (255 - g_c) * fl * 0.48)),
-                    min(255, int(b_c + (255 - b_c) * fl * 0.48)),
-                )
-                gc = (int(dc[0] * (0.72 if is_active else 0.42)), int(dc[1] * (0.72 if is_active else 0.42)), int(dc[2] * (0.72 if is_active else 0.42)))
-                ring_thick = 9 if is_active else 6
-                glow_thick = 3 if is_active else 2
-                Rg = max(1, int(R * S_INV))
-
-                if gap_deg <= 0.5:
-                    cv2.circle(glow, (cx_g, cy_g), Rg, gc, glow_thick, cv2.LINE_AA)
-                    cv2.circle(canvas, (cx_f, cy_f), int(R), dc, ring_thick, cv2.LINE_AA)
-                else:
-                    a_deg = math.degrees(angle)
-                    s_deg = a_deg + gap_deg * 0.5
-                    e_deg = a_deg + 360.0 - gap_deg * 0.5
-                    cv2.ellipse(glow, (cx_g, cy_g), (Rg, Rg), 0, s_deg, e_deg, gc, glow_thick, cv2.LINE_AA)
-                    cv2.ellipse(canvas, (cx_f, cy_f), (int(R), int(R)), 0, s_deg, e_deg, dc, ring_thick, cv2.LINE_AA)
-                    # Clean rounded portal end-caps ONLY bright on active ring so open hole is unmistakable!
-                    for cap_deg in (s_deg, e_deg):
-                        rc = math.radians(cap_deg)
-                        ex, ey = int(cx_f + math.cos(rc) * R), int(cy_f + math.sin(rc) * R)
-                        if is_active:
-                            cv2.circle(canvas, (ex, ey), 5, (240, 248, 255), -1, cv2.LINE_AA)
-                        else:
-                            cv2.circle(canvas, (ex, ey), 3, dc, -1, cv2.LINE_AA)
-
-            # Shattered Arc Shards (crisp luminous flying ring pieces with bright specular core!)
-            for sx, sy, _vx, _vy, ang, _va, arc_l, r_rad, life, cr, cg, cb in st["shards"]:
-                cs = (int(cr * life * 0.92), int(cg * life * 0.92), int(cb * life * 0.92))
-                cs_hi = (min(255, int(cr * life + 70 * life)), min(255, int(cg * life + 70 * life)), min(255, int(cb * life + 70 * life)))
-                hl = r_rad * arc_l * 0.48
-                tx, ty = -math.sin(ang) * hl, math.cos(ang) * hl
-                p1, p2 = (int(sx - tx + ox), int(sy - ty + oy)), (int(sx + tx + ox), int(sy + ty + oy))
-                cv2.line(glow, (int(p1[0] * S_INV), int(p1[1] * S_INV)), (int(p2[0] * S_INV), int(p2[1] * S_INV)), cs, 2, cv2.LINE_AA)
-                cv2.line(canvas, p1, p2, cs, 6, cv2.LINE_AA)
-                cv2.line(canvas, p1, p2, cs_hi, 2, cv2.LINE_AA)
-
-            # Balls & Silky Comet Ribbon Trails
-            for bx, by, br, bcol, tr in st["balls"]:
-                n_tr = len(tr)
-                for i in range(1, n_tr):
-                    alpha = (i / n_tr) ** 1.65
-                    x1, y1, _ = tr[i - 1]
-                    x2, y2, tc = tr[i]
-                    ct = (int(tc[0] * alpha * 0.85), int(tc[1] * alpha * 0.85), int(tc[2] * alpha * 0.85))
-                    th = max(2, int(min(br, 24.0) * 1.25 * alpha))
-                    cv2.line(glow, (int((x1 + ox) * S_INV), int((y1 + oy) * S_INV)), (int((x2 + ox) * S_INV), int((y2 + oy) * S_INV)), ct, max(1, th // 4), cv2.LINE_AA)
-                    cv2.line(canvas, (int(x1 + ox), int(y1 + oy)), (int(x2 + ox), int(y2 + oy)), ct, max(1, int(th * 0.55)), cv2.LINE_AA)
-                bxi, byi = int(bx + ox), int(by + oy)
-                cv2.circle(glow, (int(bxi * S_INV), int(byi * S_INV)), max(3, int((br + 10) * S_INV)), bcol, -1, cv2.LINE_AA)
-                cv2.circle(canvas, (bxi, byi), int(br), bcol, -1, cv2.LINE_AA)
-                cv2.circle(canvas, (bxi, byi), max(2, int(br * 0.65)), (250, 252, 255), -1, cv2.LINE_AA)
-
-            # Portal Burst Laser Rays (directional streaks shooting out from the shatter hole!)
-            for rx, ry, rvx, rvy, rlen, rlife, cr, cg, cb in st.get("rays", []):
-                spd_r = math.hypot(rvx, rvy)
-                if spd_r > 1e-3:
-                    ux, uy = rvx / spd_r, rvy / spd_r
-                    p1 = (int(rx + ox), int(ry + oy))
-                    p2 = (int(rx - ux * rlen * rlife + ox), int(ry - uy * rlen * rlife + oy))
-                    rc = (int(cr * rlife), int(cg * rlife), int(cb * rlife))
-                    cv2.line(glow, (int(p1[0] * S_INV), int(p1[1] * S_INV)), (int(p2[0] * S_INV), int(p2[1] * S_INV)), rc, 2, cv2.LINE_AA)
-                    cv2.line(canvas, p1, p2, (min(255, int(cr * rlife + 90 * rlife)), min(255, int(cg * rlife + 90 * rlife)), min(255, int(cb * rlife + 90 * rlife))), max(2, int(4 * rlife)), cv2.LINE_AA)
-
-            # Dust Sparks & Rotating Diamond Confetti
-            for p in st["particles"]:
-                px, py, life, psz, cr, cg, cb = p[0], p[1], p[4], p[5], p[6], p[7], p[8]
-                shape = p[9] if len(p) > 9 else 0.0
-                pxi, pyi = int(px + ox), int(py + oy)
-                if 0 <= pxi < W and 0 <= pyi < H:
-                    cp = (int(cr * life * 0.95), int(cg * life * 0.95), int(cb * life * 0.95))
-                    cv2.circle(glow, (int(pxi * S_INV), int(pyi * S_INV)), max(1, int((psz * life) * S_INV)), cp, -1)
-                    rad_p = max(2, int(psz * life * 0.78))
-                    if shape > 0.5:
-                        # Crisp glowing diamond shard confetti!
-                        pts = np.array([[pxi, pyi - rad_p], [pxi + rad_p, pyi], [pxi, pyi + rad_p], [pxi - rad_p, pyi]], dtype=np.int32)
-                        cv2.fillConvexPoly(canvas, pts, cp, cv2.LINE_AA)
+                # Twin Expanding Shockwave Ripples + Localized Portal Burst Rings!
+                for rp in st["ripples"]:
+                    rr, life, cr, cg, cb = rp[0], rp[1], rp[2], rp[3], rp[4]
+                    if len(rp) >= 8:
+                        rcx, rcy = int(rp[6] + ox), int(rp[7] + oy)
+                        rcx_g, rcy_g = int(rcx * S_INV), int(rcy * S_INV)
                     else:
-                        cv2.circle(canvas, (pxi, pyi), rad_p, cp, -1, cv2.LINE_AA)
+                        rcx, rcy = cx_f, cy_f
+                        rcx_g, rcy_g = cx_g, cy_g
+                    col_r = (int(cr * life * 0.78), int(cg * life * 0.78), int(cb * life * 0.78))
+                    cv2.circle(glow, (rcx_g, rcy_g), max(1, int(rr * S_INV)), col_r, max(1, int(3 * life)), cv2.LINE_AA)
+                    cv2.circle(canvas, (rcx, rcy), max(1, int(rr)), (int(cr * life * 0.62), int(cg * life * 0.62), int(cb * life * 0.62)), max(1, int(4 * life)), cv2.LINE_AA)
 
-            # Reactive 36-Bar EQ Spectrum (clean, easy on eyes)
-            eq_v = eq_frames[fi]
-            for bi in range(eq_bars):
-                bc = eq_colors[bi]
-                bh = max(8, int(eq_v[bi] * 140))
-                x1 = int(eq_x0 + bi * bar_step)
-                y1 = eq_base_y - bh
-                gc_eq = (int(bc[0] * 0.55), int(bc[1] * 0.55), int(bc[2] * 0.55))
-                cv2.rectangle(glow, (int(x1 * S_INV), int(y1 * S_INV)), (int((x1 + bar_w) * S_INV), int(eq_base_y * S_INV)), gc_eq, -1)
-                cv2.rectangle(canvas, (x1, y1), (x1 + bar_w, eq_base_y), bc, -1)
-                cv2.rectangle(canvas, (x1, y1), (x1 + bar_w, min(eq_base_y, y1 + 4)), (240, 248, 255), -1)
+                # Rings: Vivid multi-color OLED rings (NEVER blinding!), outer rings rich 78%, active ring crisp 100%!
+                for R, angle, gap_deg, col, fl, is_active in st["rings"]:
+                    dim_f = 1.0 if is_active else 0.78
+                    r_c = int(col[0] * dim_f)
+                    g_c = int(col[1] * dim_f)
+                    b_c = int(col[2] * dim_f)
+                    dc = (
+                        min(255, int(r_c + (255 - r_c) * fl * 0.48)),
+                        min(255, int(g_c + (255 - g_c) * fl * 0.48)),
+                        min(255, int(b_c + (255 - b_c) * fl * 0.48)),
+                    )
+                    gc = (int(dc[0] * (0.72 if is_active else 0.42)), int(dc[1] * (0.72 if is_active else 0.42)), int(dc[2] * (0.72 if is_active else 0.42)))
+                    ring_thick = 9 if is_active else 6
+                    glow_thick = 3 if is_active else 2
+                    Rg = max(1, int(R * S_INV))
 
-            # Refined Velvety OLED Bloom (ZERO blinding glare — rich deep saturation!)
-            b1 = cv2.GaussianBlur(glow, (0, 0), 2.8)
-            b2 = cv2.GaussianBlur(glow, (0, 0), 7.5)
-            bloom_s = cv2.addWeighted(b1, 0.52, b2, 0.28, 0)
-            bloom_full = cv2.resize(bloom_s, (W, H), interpolation=cv2.INTER_LINEAR)
-            out = cv2.add(canvas, bloom_full)
+                    if gap_deg <= 0.5:
+                        cv2.circle(glow, (cx_g, cy_g), Rg, gc, glow_thick, cv2.LINE_AA)
+                        cv2.circle(canvas, (cx_f, cy_f), int(R), dc, ring_thick, cv2.LINE_AA)
+                    else:
+                        a_deg = math.degrees(angle)
+                        s_deg = a_deg + gap_deg * 0.5
+                        e_deg = a_deg + 360.0 - gap_deg * 0.5
+                        cv2.ellipse(glow, (cx_g, cy_g), (Rg, Rg), 0, s_deg, e_deg, gc, glow_thick, cv2.LINE_AA)
+                        cv2.ellipse(canvas, (cx_f, cy_f), (int(R), int(R)), 0, s_deg, e_deg, dc, ring_thick, cv2.LINE_AA)
+                        for cap_deg in (s_deg, e_deg):
+                            rc = math.radians(cap_deg)
+                            ex, ey = int(cx_f + math.cos(rc) * R), int(cy_f + math.sin(rc) * R)
+                            if is_active:
+                                cv2.circle(canvas, (ex, ey), 5, (240, 248, 255), -1, cv2.LINE_AA)
+                            else:
+                                cv2.circle(canvas, (ex, ey), 3, dc, -1, cv2.LINE_AA)
+
+                # Shattered Arc Shards
+                for sx, sy, _vx, _vy, ang, _va, arc_l, r_rad, life, cr, cg, cb in st["shards"]:
+                    cs = (int(cr * life * 0.92), int(cg * life * 0.92), int(cb * life * 0.92))
+                    cs_hi = (min(255, int(cr * life + 70 * life)), min(255, int(cg * life + 70 * life)), min(255, int(cb * life + 70 * life)))
+                    hl = r_rad * arc_l * 0.48
+                    tx, ty = -math.sin(ang) * hl, math.cos(ang) * hl
+                    p1, p2 = (int(sx - tx + ox), int(sy - ty + oy)), (int(sx + tx + ox), int(sy + ty + oy))
+                    cv2.line(glow, (int(p1[0] * S_INV), int(p1[1] * S_INV)), (int(p2[0] * S_INV), int(p2[1] * S_INV)), cs, 2, cv2.LINE_AA)
+                    cv2.line(canvas, p1, p2, cs, 6, cv2.LINE_AA)
+                    cv2.line(canvas, p1, p2, cs_hi, 2, cv2.LINE_AA)
+
+                # Balls & Silky Comet Ribbon Trails
+                for bx, by, br, bcol, tr in st["balls"]:
+                    n_tr = len(tr)
+                    for i in range(1, n_tr):
+                        alpha = (i / n_tr) ** 1.65
+                        x1, y1, _ = tr[i - 1]
+                        x2, y2, tc = tr[i]
+                        ct = (int(tc[0] * alpha * 0.85), int(tc[1] * alpha * 0.85), int(tc[2] * alpha * 0.85))
+                        th = max(2, int(min(br, 24.0) * 1.25 * alpha))
+                        cv2.line(glow, (int((x1 + ox) * S_INV), int((y1 + oy) * S_INV)), (int((x2 + ox) * S_INV), int((y2 + oy) * S_INV)), ct, max(1, th // 4), cv2.LINE_AA)
+                        cv2.line(canvas, (int(x1 + ox), int(y1 + oy)), (int(x2 + ox), int(y2 + oy)), ct, max(1, int(th * 0.55)), cv2.LINE_AA)
+                    bxi, byi = int(bx + ox), int(by + oy)
+                    cv2.circle(glow, (int(bxi * S_INV), int(byi * S_INV)), max(3, int((br + 10) * S_INV)), bcol, -1, cv2.LINE_AA)
+                    cv2.circle(canvas, (bxi, byi), int(br), bcol, -1, cv2.LINE_AA)
+                    cv2.circle(canvas, (bxi, byi), max(2, int(br * 0.65)), (250, 252, 255), -1, cv2.LINE_AA)
+
+                # Portal Burst Laser Rays
+                for rx, ry, rvx, rvy, rlen, rlife, cr, cg, cb in st.get("rays", []):
+                    spd_r = math.hypot(rvx, rvy)
+                    if spd_r > 1e-3:
+                        ux, uy = rvx / spd_r, rvy / spd_r
+                        p1 = (int(rx + ox), int(ry + oy))
+                        p2 = (int(rx - ux * rlen * rlife + ox), int(ry - uy * rlen * rlife + oy))
+                        rc = (int(cr * rlife), int(cg * rlife), int(cb * rlife))
+                        cv2.line(glow, (int(p1[0] * S_INV), int(p1[1] * S_INV)), (int(p2[0] * S_INV), int(p2[1] * S_INV)), rc, 2, cv2.LINE_AA)
+                        cv2.line(canvas, p1, p2, (min(255, int(cr * rlife + 90 * rlife)), min(255, int(cg * rlife + 90 * rlife)), min(255, int(cb * rlife + 90 * rlife))), max(2, int(4 * rlife)), cv2.LINE_AA)
+
+                # Dust Sparks & Rotating Diamond Confetti
+                for p in st["particles"]:
+                    px, py, life, psz, cr, cg, cb = p[0], p[1], p[4], p[5], p[6], p[7], p[8]
+                    shape = p[9] if len(p) > 9 else 0.0
+                    pxi, pyi = int(px + ox), int(py + oy)
+                    if 0 <= pxi < W and 0 <= pyi < H:
+                        cp = (int(cr * life * 0.95), int(cg * life * 0.95), int(cb * life * 0.95))
+                        cv2.circle(glow, (int(pxi * S_INV), int(pyi * S_INV)), max(1, int((psz * life) * S_INV)), cp, -1)
+                        rad_p = max(2, int(psz * life * 0.78))
+                        if shape > 0.5:
+                            pts = np.array([[pxi, pyi - rad_p], [pxi + rad_p, pyi], [pxi, pyi + rad_p], [pxi - rad_p, pyi]], dtype=np.int32)
+                            cv2.fillConvexPoly(canvas, pts, cp, cv2.LINE_AA)
+                        else:
+                            cv2.circle(canvas, (pxi, pyi), rad_p, cp, -1, cv2.LINE_AA)
+
+            # Reactive 36-Bar EQ Spectrum (ONLY on selected worlds so channel thumbnails look 100% diverse!)
+            if show_eq:
+                eq_v = eq_frames[fi]
+                for bi in range(eq_bars):
+                    bc = eq_colors[bi]
+                    bh = max(8, int(eq_v[bi] * 140))
+                    x1 = int(eq_x0 + bi * bar_step)
+                    y1 = eq_base_y - bh
+                    gc_eq = (int(bc[0] * 0.55), int(bc[1] * 0.55), int(bc[2] * 0.55))
+                    cv2.rectangle(glow, (int(x1 * S_INV), int(y1 * S_INV)), (int((x1 + bar_w) * S_INV), int(eq_base_y * S_INV)), gc_eq, -1)
+                    cv2.rectangle(canvas, (x1, y1), (x1 + bar_w, eq_base_y), bc, -1)
+                    cv2.rectangle(canvas, (x1, y1), (x1 + bar_w, min(eq_base_y, y1 + 4)), (240, 248, 255), -1)
+
+            # Light Studio skips additive bloom for razor-sharp glossy Apple aesthetic; dark worlds use velvety OLED bloom!
+            if light_ui:
+                out = canvas.copy()
+            else:
+                b1 = cv2.GaussianBlur(glow, (0, 0), 2.8)
+                b2 = cv2.GaussianBlur(glow, (0, 0), 7.5)
+                bloom_s = cv2.addWeighted(b1, 0.52, b2, 0.28, 0)
+                bloom_full = cv2.resize(bloom_s, (W, H), interpolation=cv2.INTER_LINEAR)
+                out = cv2.add(canvas, bloom_full)
 
             # Blit Cached Header, HUD & Footer Strips (Ultra-Fast Integer ROI Blend!)
             h_rgb, h_a = hdr_done if st["done"] else hdr_active
@@ -371,7 +410,7 @@ def render_episode_video(
             urg = st.get("hud_urgency", "normal")
             hkey = (st["hud_text"], st["progress_num"], urg)
             if hkey not in hud_cache:
-                hud_cache[hkey] = _split_overlay(_render_hud_strip(st["hud_text"], st["progress_num"], st["progress_den"], palette, urgency=urg))
+                hud_cache[hkey] = _split_overlay(_render_hud_strip(st["hud_text"], st["progress_num"], st["progress_den"], palette, urgency=urg, light_ui=light_ui))
             _blend_rgba_strip(out, hud_cache[hkey][0], hud_cache[hkey][1], 308)
             f_rgb, f_a = ftr_done if st["done"] else ftr_active
             _blend_rgba_strip(out, f_rgb, f_a, 1638)

@@ -33,22 +33,26 @@ CHANNEL_ID = os.environ.get("YT_CHANNEL_ID", "UCZGLbsHNOb1oZgu5m3rxFjA")
 YT_CATEGORY_ID = "24"  # Entertainment (highest global Shorts discovery for musical physics)
 MADE_FOR_KIDS = False
 
-# 4 Content Pillars -> YouTube Playlists
+# 9 Visual Physics Pillars -> YouTube Playlists (6 Distinct Daily Visual Worlds — ZERO Repetitive Templates!)
 MODE_PLAYLISTS = {
     "shatter_rings": "Neon Ring Shatter Melodies",
+    "plinko_race": "Pinball & Plinko 1v1 Drop Races",
+    "marble_xylophone": "Glass Xylophone Marble Runs",
+    "polygon_spiro": "Sacred Laser Geometry Polygons",
+    "brick_breaker": "Neon Pixel Brick Breaker Beats",
+    "pendulum_wave": "Harmonic Pendulum Wave Melodies",
     "growing_ball": "Growing Ball Physics Escalation",
     "color_race": "Neon Color Ball Races",
     "duplicating_balls": "Duplicating Ball Musical Chaos",
 }
 
 DURATION_TIERS = {
-    "ultra_5s": {"min_sec": 5.2, "max_sec": 7.0, "target_sec": 6.2, "label": "5-Second Blitz"},
-    "full_50s": {"min_sec": 44.0, "max_sec": 56.0, "target_sec": 50.0, "label": "Full 50s Escalation"},
+    "ultra_5s": {"min_sec": 5.2, "max_sec": 7.4, "target_sec": 6.2, "label": "5-Second Blitz"},
+    "full_50s": {"min_sec": 42.0, "max_sec": 56.0, "target_sec": 48.0, "label": "Full 50s Escalation"},
 }
 
-# 6 Daily Global Slots ALTERNATING Full (~50s) and Ultra-Short (~6s) for direct A/B testing!
+# 6 Daily US Prime Time Slots — EVERY SINGLE SLOT IS A COMPLETELY DIFFERENT VISUAL WORLD!
 # Quota on 1 Free GCP Project: 6 Shorts x (1,600 upload + 50 playlist) = 9,900 / 10,000 units/day!
-# (Thumbnail is baked cleanly into Frame 0..12 so zero thumbnails.set quota needed)
 DAILY_SLOTS_6 = [
     {
         "slot": 1,
@@ -65,7 +69,7 @@ DAILY_SLOTS_6 = [
         "label_est": "11:00 AM EST / 08:00 AM PST",
         "label_vn": "23:00 GMT+7",
         "duration_tier": "ultra_5s",
-        "mode": "color_race",
+        "mode": "plinko_race",
         "audience_wave": "US West Morning + US East Pre-Lunch",
     },
     {
@@ -74,7 +78,7 @@ DAILY_SLOTS_6 = [
         "label_est": "01:30 PM EST / 10:30 AM PST",
         "label_vn": "01:30 GMT+7",
         "duration_tier": "full_50s",
-        "mode": "growing_ball",
+        "mode": "marble_xylophone",
         "audience_wave": "US East Lunch Break + UK Prime Evening",
     },
     {
@@ -83,7 +87,7 @@ DAILY_SLOTS_6 = [
         "label_est": "04:00 PM EST / 01:00 PM PST",
         "label_vn": "04:00 GMT+7",
         "duration_tier": "ultra_5s",
-        "mode": "shatter_rings",
+        "mode": "polygon_spiro",
         "audience_wave": "US East After-School + US West Lunch",
     },
     {
@@ -92,7 +96,7 @@ DAILY_SLOTS_6 = [
         "label_est": "07:00 PM EST / 04:00 PM PST",
         "label_vn": "07:00 GMT+7",
         "duration_tier": "full_50s",
-        "mode": "duplicating_balls",
+        "mode": "brick_breaker",
         "audience_wave": "US East Prime Dinner + US West Commute",
     },
     {
@@ -101,7 +105,7 @@ DAILY_SLOTS_6 = [
         "label_est": "10:00 PM EST / 07:00 PM PST",
         "label_vn": "10:00 GMT+7",
         "duration_tier": "ultra_5s",
-        "mode": "growing_ball",
+        "mode": "pendulum_wave",
         "audience_wave": "US West Prime Evening + US East Bedtime Scroll",
     },
 ]
