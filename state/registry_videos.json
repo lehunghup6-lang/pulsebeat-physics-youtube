@@ -262,5 +262,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-06T00:02:18.064910+00:00"
+  },
+  {
+    "job_id": "20261206_030055_s6_ultra_5s_pendulum_wave_turkish_march",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.300000000000001,
+    "mode": "pendulum_wave",
+    "song_id": "turkish_march",
+    "song_title": "Turkish March (Rondo Alla Turca)",
+    "instrument": "crystal_kalimba",
+    "theme_id": "cyber_rainbow",
+    "title": "16-Orb Harmonic Pendulum Plays Turkish March #Shorts",
+    "thumb_text": "WAIT FOR ALL 16 TO SYNC!",
+    "qc_score": 100,
+    "lufs": -14.3,
+    "youtube_video_id": "IvwBS0T1Y1k",
+    "youtube_url": "https://youtube.com/shorts/IvwBS0T1Y1k",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-06T03:01:13.092049+00:00"
   }
 ]
