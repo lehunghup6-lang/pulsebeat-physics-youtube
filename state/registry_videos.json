@@ -350,5 +350,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-06T18:32:27.252154+00:00"
+  },
+  {
+    "job_id": "20261206_210053_s4_ultra_5s_exponential_rays_bella_ciao",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.2,
+    "mode": "exponential_rays",
+    "song_id": "bella_ciao",
+    "song_title": "Bella Ciao (Italian Folk)",
+    "instrument": "woody_marimba",
+    "theme_id": "solar_inferno",
+    "title": "Watch 1 Ray Become Thousands (Folk) #Shorts",
+    "thumb_text": "EVERY BOUNCE = 5X LINES!",
+    "qc_score": 100,
+    "lufs": -13.8,
+    "youtube_video_id": "MTU1UVZrnmI",
+    "youtube_url": "https://youtube.com/shorts/MTU1UVZrnmI",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-06T21:01:08.738578+00:00"
   }
 ]
