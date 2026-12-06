@@ -306,5 +306,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-06T13:02:29.378308+00:00"
+  },
+  {
+    "job_id": "20261206_160056_s2_ultra_5s_fire_vs_water_fur_elise",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 5.066666666666666,
+    "mode": "fire_vs_water",
+    "song_id": "fur_elise",
+    "song_title": "Für Elise",
+    "instrument": "grand_piano",
+    "theme_id": "midnight_gold",
+    "title": "Fire vs Water Territory War Playing Für Elise #Shorts",
+    "thumb_text": "FIRE OR WATER — WHO WINS?",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "5MUTrcYqhUo",
+    "youtube_url": "https://youtube.com/shorts/5MUTrcYqhUo",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-06T16:01:12.850542+00:00"
   }
 ]
