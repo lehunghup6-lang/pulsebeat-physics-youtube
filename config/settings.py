@@ -33,8 +33,10 @@ CHANNEL_ID = os.environ.get("YT_CHANNEL_ID", "UCZGLbsHNOb1oZgu5m3rxFjA")
 YT_CATEGORY_ID = "24"  # Entertainment (highest global Shorts discovery for musical physics)
 MADE_FOR_KIDS = False
 
-# 9 Visual Physics Pillars -> YouTube Playlists (6 Distinct Daily Visual Worlds — ZERO Repetitive Templates!)
+# 11 Visual Physics Pillars -> YouTube Playlists (v8/v9 Living Characters + Weapon Battles + Parkour!)
 MODE_PLAYLISTS = {
+    "weapon_battle": "Weapon Ball Musical Battles",
+    "stickman_parkour": "Neon Stickman Parkour Beats",
     "shatter_rings": "Neon Ring Shatter Melodies",
     "plinko_race": "Pinball & Plinko 1v1 Drop Races",
     "marble_xylophone": "Glass Xylophone Marble Runs",
@@ -60,7 +62,7 @@ DAILY_SLOTS_6 = [
         "label_est": "08:00 AM EST / 05:00 AM PST",
         "label_vn": "20:00 GMT+7",
         "duration_tier": "full_50s",
-        "mode": "shatter_rings",
+        "mode": "weapon_battle",
         "audience_wave": "US East Morning Commute + UK/EU Afternoon",
     },
     {
@@ -78,7 +80,7 @@ DAILY_SLOTS_6 = [
         "label_est": "01:30 PM EST / 10:30 AM PST",
         "label_vn": "01:30 GMT+7",
         "duration_tier": "full_50s",
-        "mode": "marble_xylophone",
+        "mode": "stickman_parkour",
         "audience_wave": "US East Lunch Break + UK Prime Evening",
     },
     {
@@ -87,7 +89,7 @@ DAILY_SLOTS_6 = [
         "label_est": "04:00 PM EST / 01:00 PM PST",
         "label_vn": "04:00 GMT+7",
         "duration_tier": "ultra_5s",
-        "mode": "polygon_spiro",
+        "mode": "weapon_battle",
         "audience_wave": "US East After-School + US West Lunch",
     },
     {

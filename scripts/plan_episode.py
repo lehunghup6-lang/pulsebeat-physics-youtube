@@ -44,6 +44,8 @@ INSTRUMENT_LABELS = {
 }
 
 MODE_DESCRIPTIONS = {
+    "weapon_battle": "an RPG weapon-ball arena battle where two expressive fighters clash spinning neon blades, hammers, saws, and shields to the melody until K.O.",
+    "stickman_parkour": "an articulated neon cyber-runner stickman leaping and performing 360-degree front-flips across glowing musical rooftop beat-pads",
     "shatter_rings": "concentric rotating neon rings that shatter into glowing shards as the ball escapes",
     "plinko_race": "a vertical neon Plinko and pinball obstacle course with staggered glowing pegs, spinning bars, and a checkered finish line",
     "marble_xylophone": "a minimalist glossy glass xylophone staircase where a tracking camera follows a falling marble bouncing note by note",
@@ -183,20 +185,48 @@ def _build_compound_title_and_cover(
         ]
         hook_line = f"Every bounce plays {s_title}—don't blink, it's racing the countdown through {n_r} rotating rings!"
         ending_line = f"Escaped with 0.1s left as all {n_r} rings shattered—did you guess the song before the reveal?"
+    elif mode == "weapon_battle":
+        cover_text = "DOUBLE TAP TO PICK THE WINNER!" if not is_long else "WHO SURVIVES THIS WEAPON DUEL?"
+        title_opts = [
+            f"Weapon Ball 1v1 Battle Playing {s_title} #Shorts",
+            f"Who Wins This {inst_short} Arena Duel? ({s_title}) #Shorts",
+            f"Spinning Blades & Hammers Duel to {s_title} #Shorts",
+            f"Pick Your Fighter Before K.O.: {s_title} #Shorts",
+            f"Overdrive Weapon Clash Playing {composer_last} #Shorts",
+            f"RPG Health Bar Battle on {inst_short}: {s_title} #Shorts",
+            f"Last Fighter Standing Wins {s_title} #Shorts",
+            f"60fps Weapon Arena Showdown: {s_title} #Shorts",
+        ]
+        hook_line = f"Pick your fighter—don't blink, every clash plays {s_title} to K.O.!"
+        ending_line = "Knockout hit! Congrats if you picked the winner—comment 'I WON' and your next weapon duel!"
+    elif mode == "stickman_parkour":
+        cover_text = "WAIT FOR THE FINAL 360 FLIP!"
+        title_opts = [
+            f"Neon Stickman Parkour Plays {s_title} #Shorts",
+            f"Cyber Runner Flips Across {s_title} on {inst_short} #Shorts",
+            f"360 Parkour Beat Jumps: {s_title} #Shorts",
+            f"Watch This Runner Perform {composer_last} in 60fps #Shorts",
+            f"Rooftop Rhythm Parkour Playing {s_title} #Shorts",
+            f"Hyper Boost Beat Runner: {s_title} #Shorts",
+            f"Every Parkour Flip Hits {s_title} on {inst_short} #Shorts",
+            f"Cyber Skyline Musical Runner: {s_title} #Shorts",
+        ]
+        hook_line = f"Every rooftop landing triggers {s_title}—don't miss the hyper-boost 360 flips halfway!"
+        ending_line = "Crystal finish gate smashed cleanly—congrats if you guessed the melody before 0:00!"
     elif mode == "plinko_race":
-        cover_text = "90% PICK THE WRONG DROP!" if not is_long else "WHO REACHES THE BOTTOM?"
+        cover_text = "DOUBLE TAP TO PICK THE WINNER!" if not is_long else "WHO REACHES THE BOTTOM?"
         title_opts = [
             f"Pinball Plinko 1v1 Drop: {s_title} #Shorts",
-            f"Cyan vs Coral Obstacle Maze Playing {s_title} #Shorts",
+            f"Character Obstacle Maze Playing {s_title} #Shorts",
             f"Who Wins This {inst_short} Pinball Race? ({s_title}) #Shorts",
             f"Neon Pegs & Spinners: {s_title} 1v1 Drop #Shorts",
-            f"Watch 2 Marbles Battle Down {composer_last} #Shorts",
+            f"Watch 2 Characters Battle Down {composer_last} #Shorts",
             f"Fastest Plinko Finish to {s_title} #Shorts",
             f"Gravity Pinball Duel on {inst_short}: {s_title} #Shorts",
-            f"2 Balls Drop Through Spinning Bars: {s_title} #Shorts",
+            f"2 Racers Drop Through Spinning Bars: {s_title} #Shorts",
         ]
-        hook_line = f"Pick Cyan or Coral—don't blink, 90% bet wrong on this {s_title} pinball drop!"
-        ending_line = "Checkered finish line smashed—comment Cyan or Coral if your ball won!"
+        hook_line = f"Double tap to lock your pick—don't blink, 90% bet wrong on this {s_title} pinball drop!"
+        ending_line = "Checkered finish line smashed—congrats if your character won, comment 'I WON'!"
     elif mode == "marble_xylophone":
         cover_text = "WAIT FOR THE FINAL DROP!"
         title_opts = [
@@ -447,8 +477,12 @@ def build_seo_aeo_description(
             pinned_comment = "Which color did you back through all 6 narrow gates—Cyan, Gold, or Coral? Drop your next classical song request below!"
         else:
             pinned_comment = "Team Cyan or Team Coral? Comment who you picked + the next classical melody you want in 60fps!"
+    elif mode == "weapon_battle":
+        pinned_comment = f"Congrats if your weapon fighter won \"{song['title']}\"! Comment 'I WON' + which weapon matchup you want next!"
+    elif mode == "stickman_parkour":
+        pinned_comment = f"Did you recognize \"{song['title']}\" during the 360 parkour flips? Drop the next classical track you want our runner to jump!"
     elif mode == "plinko_race":
-        pinned_comment = "Team Cyan or Team Coral on the pinball drop? Comment who you backed + the next classical melody you want in 60fps!"
+        pinned_comment = "Congrats if your character won the pinball drop! Comment 'I WON' + the next matchup or classical melody you want in 60fps!"
     elif mode == "marble_xylophone":
         pinned_comment = f"Could you recognize \"{song['title']}\" on the glass xylophone steps before the final drop? Request the next song below!"
     elif mode == "polygon_spiro":

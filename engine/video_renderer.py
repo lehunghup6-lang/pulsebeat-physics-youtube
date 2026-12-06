@@ -177,14 +177,67 @@ def render_episode_video(
         wf.setframerate(SR)
         wf.writeframes(pcm.tobytes())
 
-    # 2. Precompute World-Specific Background (6 Distinct Visual Styles — ZERO Monotone Templates!)
+    # 2. Precompute World-Specific Background (8 Distinct Visual Styles — ZERO Monotone Templates!)
+    from engine.characters import (
+        SOLO_MASCOT_SKINS,
+        draw_character_orb,
+        draw_quiz_popup,
+        draw_winner_celebration_popup,
+    )
     from engine.visual_worlds import WORLD_RENDERERS, build_world_background
 
     world_key = sim.get("world_renderer")
     world_fn = WORLD_RENDERERS.get(world_key) if world_key else None
     bg_style = sim.get("bg_style")
+    hud_style = sim.get("hud_style", "default")
     light_ui = bool(sim.get("light_ui", False))
     show_eq = bool(sim.get("show_eq", True))
+
+    # Build default Quiz & Celebration Popups for classic worlds if not explicitly provided
+    quiz_popup = sim.get("quiz_popup")
+    if quiz_popup is None:
+        is_long_ep = duration >= 20.0
+        if sim.get("mode") == "color_race":
+            quiz_popup = {
+                "header": "PICK YOUR WINNER:  CYAN  VS  CORAL",
+                "cta": "DOUBLE TAP TO CHOOSE THE WINNER!",
+                "col_a": (34, 211, 238),
+                "col_b": (255, 86, 118),
+                "show_sec": 3.0 if is_long_ep else 1.9,
+                "y_pos": 1350,
+            }
+        else:
+            quiz_popup = {
+                "header": "MUSIC QUIZ: CAN YOU NAME THIS SONG?",
+                "cta": "DOUBLE TAP IF YOU KNOW THIS SONG!",
+                "col_a": palette[0],
+                "col_b": palette[min(3, len(palette) - 1)],
+                "show_sec": 3.0 if is_long_ep else 1.85,
+                "y_pos": 1340,
+            }
+
+    celebration_popup = sim.get("celebration_popup")
+    if celebration_popup is None:
+        if sim.get("mode") == "color_race" and sim.get("winner_name"):
+            wn = str(sim["winner_name"]).upper()
+            celebration_popup = {
+                "title": f"CONGRATS! {wn} WINS!",
+                "sub": f"IF YOU CHOSE {wn} — YOU WIN!",
+                "badge": f"COMMENT 'I WON' IF YOU PICKED {wn}!",
+                "accent": (34, 211, 238) if "CYAN" in wn else ((250, 204, 21) if "GOLD" in wn else (255, 86, 118)),
+                "y_pos": 1245,
+            }
+        else:
+            celebration_popup = {
+                "title": f"CONGRATS! {song['short_label']}",
+                "sub": "IF YOU GUESSED IT BEFORE 0:00 — YOU WIN!",
+                "badge": "COMMENT YOUR GUESS SCORE (1-10)!",
+                "accent": theme["accent"],
+                "y_pos": 1245,
+            }
+
+    classic_skin = SOLO_MASCOT_SKINS[len(song["id"]) % len(SOLO_MASCOT_SKINS)]
+    first_done_t: float | None = None
 
     if bg_style:
         base_bg = build_world_background(bg_style, theme)
@@ -339,8 +392,8 @@ def render_episode_video(
                     cv2.line(canvas, p1, p2, cs, 6, cv2.LINE_AA)
                     cv2.line(canvas, p1, p2, cs_hi, 2, cv2.LINE_AA)
 
-                # Balls & Silky Comet Ribbon Trails
-                for bx, by, br, bcol, tr in st["balls"]:
+                # Expressive Character Orbs & Silky Comet Ribbon Trails
+                for idx_b, (bx, by, br, bcol, tr) in enumerate(st["balls"]):
                     n_tr = len(tr)
                     for i in range(1, n_tr):
                         alpha = (i / n_tr) ** 1.65
@@ -351,9 +404,15 @@ def render_episode_video(
                         cv2.line(glow, (int((x1 + ox) * S_INV), int((y1 + oy) * S_INV)), (int((x2 + ox) * S_INV), int((y2 + oy) * S_INV)), ct, max(1, th // 4), cv2.LINE_AA)
                         cv2.line(canvas, (int(x1 + ox), int(y1 + oy)), (int(x2 + ox), int(y2 + oy)), ct, max(1, int(th * 0.55)), cv2.LINE_AA)
                     bxi, byi = int(bx + ox), int(by + oy)
-                    cv2.circle(glow, (int(bxi * S_INV), int(byi * S_INV)), max(3, int((br + 10) * S_INV)), bcol, -1, cv2.LINE_AA)
-                    cv2.circle(canvas, (bxi, byi), int(br), bcol, -1, cv2.LINE_AA)
-                    cv2.circle(canvas, (bxi, byi), max(2, int(br * 0.65)), (250, 252, 255), -1, cv2.LINE_AA)
+                    est_vx = (tr[-1][0] - tr[-2][0]) * FPS if n_tr >= 2 else 180.0
+                    est_vy = (tr[-1][1] - tr[-2][1]) * FPS if n_tr >= 2 else 180.0
+                    draw_character_orb(
+                        canvas, glow, float(bxi), float(byi), float(max(br, 24.0)), bcol,
+                        vx=est_vx, vy=est_vy,
+                        mood="happy" if st["done"] else ("rage" if st.get("hud_urgency") == "red" else "normal"),
+                        skin=classic_skin if sim.get("mode") != "color_race" else ("flame" if idx_b == 0 else ("frost" if idx_b == 1 else "star")),
+                        crown=(st["done"] and idx_b == 0), sunglasses=st["done"],
+                    )
 
                 # Portal Burst Laser Rays
                 for rx, ry, rvx, rvy, rlen, rlife, cr, cg, cb in st.get("rays", []):
@@ -407,13 +466,26 @@ def render_episode_video(
             # Blit Cached Header, HUD & Footer Strips (Ultra-Fast Integer ROI Blend!)
             h_rgb, h_a = hdr_done if st["done"] else hdr_active
             _blend_rgba_strip(out, h_rgb, h_a, 115)
-            urg = st.get("hud_urgency", "normal")
-            hkey = (st["hud_text"], st["progress_num"], urg)
-            if hkey not in hud_cache:
-                hud_cache[hkey] = _split_overlay(_render_hud_strip(st["hud_text"], st["progress_num"], st["progress_den"], palette, urgency=urg, light_ui=light_ui))
-            _blend_rgba_strip(out, hud_cache[hkey][0], hud_cache[hkey][1], 308)
+            if hud_style != "rpg_vs":
+                urg = st.get("hud_urgency", "normal")
+                hkey = (st["hud_text"], st["progress_num"], urg)
+                if hkey not in hud_cache:
+                    hud_cache[hkey] = _split_overlay(_render_hud_strip(st["hud_text"], st["progress_num"], st["progress_den"], palette, urgency=urg, light_ui=light_ui))
+                _blend_rgba_strip(out, hud_cache[hkey][0], hud_cache[hkey][1], 308)
             f_rgb, f_a = ftr_done if st["done"] else ftr_active
             _blend_rgba_strip(out, f_rgb, f_a, 1638)
+
+            # Interactive Opening Quiz Popup ("DOUBLE TAP TO CHOOSE THE WINNER!")
+            draw_quiz_popup(out, t, quiz_popup, light_ui=light_ui)
+
+            # End-of-Video Winner Celebration Popup ("CONGRATS! [WINNER] WINS!")
+            if st["done"]:
+                if first_done_t is None:
+                    first_done_t = t
+                t_sd = float(st.get("t_since_done", -1.0))
+                if t_sd < 0.0:
+                    t_sd = max(0.0, t - first_done_t)
+                draw_winner_celebration_popup(out, t_sd, celebration_popup, light_ui=light_ui)
 
             proc.stdin.write(out.tobytes())
             if fi in sample_indices:

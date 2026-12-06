@@ -17,7 +17,15 @@ from typing import Any
 import cv2
 import numpy as np
 
+from engine.characters import SOLO_MASCOT_SKINS, draw_character_orb, pick_faction_matchup
 from engine.physics_modes import CX, CY, DT, FPS, H, W, _pick_color
+from engine.v8_v9_worlds import (
+    build_v8_v9_background,
+    render_world_stickman,
+    render_world_weapon_battle,
+    simulate_stickman_parkour,
+    simulate_weapon_battle,
+)
 
 
 # =============================================================================
@@ -25,6 +33,9 @@ from engine.physics_modes import CX, CY, DT, FPS, H, W, _pick_color
 # =============================================================================
 def build_world_background(bg_style: str, theme: dict[str, Any]) -> np.ndarray:
     """Create a distinct cached 1080x1920 RGB uint8 background per visual world."""
+    v89_bg = build_v8_v9_background(bg_style, theme)
+    if v89_bg is not None:
+        return v89_bg
     if bg_style == "light_studio":
         # Bright Apple-Minimalist Ivory / Warm Pearl Studio (instant scroll-stopper vs dark feeds!)
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -146,17 +157,15 @@ def simulate_plinko_race(
                 "flash": 0.0,
             })
 
-    racers_spec = (
-        [{"name": "CYAN", "col": (34, 211, 238)}, {"name": "GOLD", "col": (250, 204, 21)}, {"name": "CORAL", "col": (255, 86, 118)}]
-        if is_long
-        else [{"name": "CYAN", "col": (34, 211, 238)}, {"name": "CORAL", "col": (255, 86, 118)}]
-    )
+    racers_spec = pick_faction_matchup(seed, count=3 if is_long else 2)
+    ball_r = 28.0
     racers = []
     for i, sp in enumerate(racers_spec):
         # Spawn right above the first peg row so Frame 1-2 immediately hits & plays Note #1!
         peg0 = pegs[min(i * 2 + 1, len(pegs) - 1)]
         racers.append({
             "name": sp["name"],
+            "skin": sp["skin"],
             "col": sp["col"],
             "x": peg0["x"] + float(rng.uniform(-16, 16)),
             "y": peg0["y"] - (peg_r + ball_r + 3.0),
@@ -164,6 +173,8 @@ def simulate_plinko_race(
             "vy": 280.0,
             "trail": [],
             "finished": False,
+            "wince_t": 0.0,
+            "squash": 0.0,
         })
 
     gravity = 680.0 if is_long else 1120.0
@@ -173,6 +184,7 @@ def simulate_plinko_race(
     cam_y = start_y - 360.0
 
     winner = None
+    win_t = None
     note_idx = 0
     last_note_t = -1.0
     min_note_gap = 0.11 if is_long else 0.075
@@ -233,6 +245,8 @@ def simulate_plinko_race(
                         if abs(b["vx"]) < 55.0:
                             b["vx"] += float(rng.choice([-110.0, 110.0]))
                         pg["flash"] = 1.0
+                        b["wince_t"] = 0.14
+                        b["squash"] = 0.24
                         if t - last_note_t >= min_note_gap:
                             note = notes[note_idx % len(notes)]
                             events.append({"t": t, "kind": "bounce", "ring": 0, "x": b["x"], "y": CY, "note": note, "beat_accent": (note_idx % 4 == 0)})
@@ -276,7 +290,8 @@ def simulate_plinko_race(
                     b["finished"] = True
                     if winner is None:
                         winner = b
-                        extra_s = 2.0 if is_long else 1.0
+                        win_t = t
+                        extra_s = 2.2 if is_long else 1.25
                         finale_end_frame = min(max_frames, fi + int(round(extra_s * FPS)))
                         note = notes[note_idx % len(notes)]
                         events.append({"t": t, "kind": "win", "ring": n_rows, "x": b["x"], "y": CY, "note": note, "finale": True})
@@ -317,6 +332,8 @@ def simulate_plinko_race(
             b["trail"].append((b["x"], b["y"]))
             if len(b["trail"]) > 18:
                 b["trail"].pop(0)
+            b["wince_t"] = max(0.0, b["wince_t"] - DT)
+            b["squash"] = max(0.0, b["squash"] - DT * 2.4)
         for pg in pegs:
             if pg["flash"] > 0:
                 pg["flash"] = max(0.0, pg["flash"] - DT * 5.0)
@@ -332,41 +349,66 @@ def simulate_plinko_race(
 
         hud = f"{winner['name']} CROSSED FIRST!" if winner else f"LEAD: {lead['name']}   |   {pct:02d}% TO FINISH"
         urg = "gold" if winner else ("red" if pct >= 80 else "normal")
+        ball_snaps = []
+        for b in racers:
+            is_win_b = (winner is b)
+            is_lead_b = (winner is None and lead is b)
+            mood = "happy" if is_win_b else ("hit" if b["wince_t"] > 0.0 else ("rage" if (pct >= 55 and b is not lead and winner is None) else "normal"))
+            ball_snaps.append((b["x"], b["y"], ball_r, b["col"], list(b["trail"]), b["vx"], b["vy"], b["skin"], mood, b["squash"], is_win_b or is_lead_b, is_win_b))
         frames.append({
             "cam_y": cam_y,
             "left_w": left_w,
             "right_w": right_w,
             "finish_y": finish_y,
-            "balls": [(b["x"], b["y"], ball_r, b["col"], list(b["trail"])) for b in racers],
+            "balls": ball_snaps,
             "pegs": vis_pegs,
             "spinners": vis_spins,
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": winner is not None,
+            "t_since_done": (t - win_t) if (winner is not None and win_t is not None) else -1.0,
             "progress_num": int(pct / 100.0 * 7),
             "progress_den": 7,
             "hud_text": hud,
             "hud_urgency": urg,
         })
 
-    win_name = winner["name"] if winner else max(racers, key=lambda r: r["y"])["name"]
+    win_obj = winner if winner else max(racers, key=lambda r: r["y"])
+    win_name = win_obj["name"]
+    names_vs = " VS ".join(sp["name"] for sp in racers_spec)
     dur_actual = len(frames) / FPS
-    print(f"  [World plinko_race] winner={win_name}, dur={dur_actual:.2f}s, notes={note_idx}")
+    print(f"  [World plinko_race] {names_vs} -> winner={win_name}, dur={dur_actual:.2f}s, notes={note_idx}")
     return {
         "mode": "plinko_race",
         "world_renderer": "plinko",
         "bg_style": "synthwave_grid",
         "show_eq": False,
         "duration": dur_actual,
-        "subtitle_active": "PINBALL DROP  •  CYAN VS CORAL" if not is_long else "3-BALL PINBALL DROP BET",
+        "subtitle_active": f"PINBALL DROP  •  {names_vs}",
         "subtitle_done": f"SONG: {song['short_label']}",
-        "headline": "90% PICK THE WRONG DROP!" if not is_long else "WHO REACHES THE BOTTOM?",
+        "headline": f"{names_vs} — WHO WINS?" if not is_long else "WHO REACHES THE BOTTOM?",
         "headline_done": f"{win_name} WINS THE DROP!",
-        "cta_done": "DID YOUR BALL WIN? COMMENT!",
+        "cta_done": f"COMMENT '{win_name}' IF YOUR PICK WON!",
+        "quiz_popup": {
+            "header": f"PICK YOUR WINNER:  {names_vs}",
+            "cta": "DOUBLE TAP TO CHOOSE THE WINNER!",
+            "col_a": racers_spec[0]["col"],
+            "col_b": racers_spec[-1]["col"],
+            "show_sec": 3.0 if is_long else 1.95,
+            "y_pos": 1390,
+        },
+        "celebration_popup": {
+            "title": f"CONGRATS! {win_name} WINS!",
+            "sub": f"IF YOU CHOSE {win_name} — YOU WIN!",
+            "badge": f"COMMENT 'I WON' IF YOU PICKED {win_name}!",
+            "accent": win_obj["col"],
+            "y_pos": 1290,
+        },
         "events": events,
         "frames": frames,
         "notes_total": note_idx,
         "winner_name": win_name,
+        "matchup_label": names_vs,
     }
 
 
@@ -417,20 +459,23 @@ def render_world_plinko(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any]
             cv2.line(canvas, p1, p2, (250, 252, 255), 4, cv2.LINE_AA)
             cv2.circle(canvas, (sx, sy), 9, (255, 255, 255), -1, cv2.LINE_AA)
 
-    # Balls & trails
-    for bx, by, br, bcol, tr in st["balls"]:
+    # Expressive Character Racers & trails
+    for b_item in st["balls"]:
+        bx, by, br, bcol, tr, bvx, bvy, bskin, bmood, bsq, bcrown, bshades = b_item
         for i in range(1, len(tr)):
             a = (i / len(tr)) ** 1.6
             y1, y2 = int(tr[i - 1][1] - cy_cam + oy), int(tr[i][1] - cy_cam + oy)
             if vy_top <= min(y1, y2) and max(y1, y2) <= vy_bot:
                 x1, x2 = int(tr[i - 1][0] + ox), int(tr[i][0] + ox)
                 ct = tuple(int(bcol[c] * a * 0.85) for c in range(3))
-                cv2.line(canvas, (x1, y1), (x2, y2), ct, max(2, int(br * 0.7 * a)), cv2.LINE_AA)
+                cv2.line(canvas, (x1, y1), (x2, y2), ct, max(2, int(br * 0.65 * a)), cv2.LINE_AA)
         bxi, byi = int(bx + ox), int(by - cy_cam + oy)
         if vy_top <= byi <= vy_bot:
-            cv2.circle(glow, (int(bxi * S), int(byi * S)), max(4, int((br + 10) * S)), bcol, -1, cv2.LINE_AA)
-            cv2.circle(canvas, (bxi, byi), int(br), bcol, -1, cv2.LINE_AA)
-            cv2.circle(canvas, (bxi, byi), max(4, int(br * 0.58)), (252, 254, 255), -1, cv2.LINE_AA)
+            draw_character_orb(
+                canvas, glow, float(bxi), float(byi), float(br), bcol,
+                vx=bvx, vy=bvy, mood=bmood, skin=bskin, squash=bsq,
+                crown=bcrown, sunglasses=bshades,
+            )
 
     # Sparks
     for px, py, _vx, _vy, life, psz, cr, cg, cb in st["sparks"]:
@@ -609,12 +654,16 @@ def simulate_marble_xylophone(
         hud_str = f"ALL {n_hits} TILES CLEARED!" if done else f"TIME: {t_rem:04.1f}s   |   TILE {cur_hit:03d} / {n_hits}"
         frames.append({
             "cam_y": cam_y,
-            "bx": bx, "by": by, "br": ball_r, "bcol": cur_col,
+            "bx": bx, "by": by, "br": ball_r + 3.0, "bcol": cur_col,
+            "bskin": SOLO_MASCOT_SKINS[seed % len(SOLO_MASCOT_SKINS)],
+            "bmood": "happy" if done else ("hit" if (last_spawned >= 0 and (t - hit_times[last_spawned]) < 0.11) else "normal"),
+            "bsquash": 0.24 if (last_spawned >= 0 and (t - hit_times[last_spawned]) < 0.08) else 0.0,
             "trail": list(trail),
             "tiles": vis_tiles,
             "sparks": [s.copy() for s in sparks],
             "shake": 0.6 if (0.0 <= t - finale_t <= 0.25) else 0.0,
             "done": done,
+            "t_since_done": (t - finale_t) if done else -1.0,
             "progress_num": int((cur_hit / max(1, n_hits)) * 7),
             "progress_den": 7,
             "hud_text": hud_str,
@@ -634,6 +683,21 @@ def simulate_marble_xylophone(
         "headline": "WAIT FOR THE FINAL DROP!",
         "headline_done": "EVERY NOTE HIT PERFECTLY!",
         "cta_done": "DID YOU GUESS THIS SONG? COMMENT!",
+        "quiz_popup": {
+            "header": "MUSIC QUIZ: CAN YOU NAME THIS SONG?",
+            "cta": "DOUBLE TAP IF YOU KNOW THIS SONG!",
+            "col_a": (255, 86, 128),
+            "col_b": (34, 185, 245),
+            "show_sec": 3.0 if is_long else 1.9,
+            "y_pos": 1390,
+        },
+        "celebration_popup": {
+            "title": f"CONGRATS! {song['short_label']}",
+            "sub": "IF YOU GUESSED IT BEFORE 0:00 — YOU WIN!",
+            "badge": "COMMENT YOUR GUESS SCORE (1-10)!",
+            "accent": (250, 178, 24),
+            "y_pos": 1300,
+        },
         "events": events,
         "frames": frames,
         "notes_total": n_hits,
@@ -693,14 +757,15 @@ def render_world_marble(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any]
             ct = tuple(int(tc[c] * a + 245 * (1 - a)) for c in range(3))
             cv2.line(canvas, (x1, y1), (x2, y2), ct, max(3, int(16 * a)), cv2.LINE_AA)
 
-    # Glossy 3D marble sphere with dark studio outline + specular highlight
+    # Expressive glossy 3D character marble on Light Ivory Studio!
     bxi, byi, br = int(st["bx"] + ox), int(st["by"] - cy_cam + oy), int(st["br"])
     bcol = st["bcol"]
     if vy_top <= byi <= vy_bot:
-        cv2.circle(canvas, (bxi + 5, byi + 8), br, (195, 202, 218), -1, cv2.LINE_AA)
-        cv2.circle(canvas, (bxi, byi), br, (24, 30, 48), -1, cv2.LINE_AA)
-        cv2.circle(canvas, (bxi, byi), br - 4, bcol, -1, cv2.LINE_AA)
-        cv2.circle(canvas, (bxi - 7, byi - 7), max(4, br // 3), (255, 255, 255), -1, cv2.LINE_AA)
+        draw_character_orb(
+            canvas, None, float(bxi), float(byi), float(br), bcol,
+            vx=120.0, vy=180.0, mood=st.get("bmood", "normal"), skin=st.get("bskin", "cat"),
+            squash=st.get("bsquash", 0.0), crown=st["done"], sunglasses=st["done"], light_ui=True,
+        )
 
     # Colorful confetti sparks
     for px, py, _vx, _vy, life, psz, cr, cg, cb in st["sparks"]:
@@ -857,11 +922,15 @@ def simulate_polygon_spiro(
             "verts": verts if not shattered else [],
             "edge_flash": dict(edge_flash),
             "web": list(web_lines),
-            "bx": bx, "by": by, "br": ball_r, "bcol": cur_col,
+            "bx": bx, "by": by, "br": ball_r + 4.0, "bcol": cur_col,
+            "bvx": vx, "bvy": vy,
+            "bskin": SOLO_MASCOT_SKINS[seed % len(SOLO_MASCOT_SKINS)],
+            "bmood": "happy" if shattered else ("hit" if (t - last_note_t) < 0.10 else "normal"),
             "trail": list(trail),
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": shattered,
+            "t_since_done": (t - finale_t) if shattered else -1.0,
             "progress_num": int(((stage_i + (1 if shattered else 0)) / len(shapes)) * 7),
             "progress_den": 7,
             "hud_text": hud_str,
@@ -881,6 +950,21 @@ def simulate_polygon_spiro(
         "headline": "WAIT FOR THE HEXAGON WEB!" if not is_long else "TRIANGLE TO OCTAGON ART!",
         "headline_done": "SACRED LASER WEB COMPLETE!",
         "cta_done": "RATE THIS GEOMETRY 1-10!",
+        "quiz_popup": {
+            "header": "LASER MUSIC QUIZ: NAME THIS SONG!",
+            "cta": "DOUBLE TAP IF YOU KNOW THIS SONG!",
+            "col_a": (255, 72, 168),
+            "col_b": (34, 211, 238),
+            "show_sec": 3.0 if is_long else 1.85,
+            "y_pos": 1350,
+        },
+        "celebration_popup": {
+            "title": f"CONGRATS! {song['short_label']}",
+            "sub": "DID YOU GUESS IT BEFORE THE WEB FINISHED?",
+            "badge": "COMMENT YOUR RATING FROM 1 TO 10!",
+            "accent": (182, 92, 255),
+            "y_pos": 1245,
+        },
         "events": events,
         "frames": frames,
         "notes_total": note_idx,
@@ -923,9 +1007,11 @@ def render_world_polygon(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any
         cv2.line(canvas, p1, p2, ct, max(2, int(14 * a)), cv2.LINE_AA)
     bxi, byi, br = int(st["bx"] + ox), int(st["by"] + oy), int(st["br"])
     bcol = st["bcol"]
-    cv2.circle(glow, (int(bxi * S), int(byi * S)), max(4, int((br + 10) * S)), bcol, -1, cv2.LINE_AA)
-    cv2.circle(canvas, (bxi, byi), br, bcol, -1, cv2.LINE_AA)
-    cv2.circle(canvas, (bxi, byi), max(4, int(br * 0.6)), (252, 254, 255), -1, cv2.LINE_AA)
+    draw_character_orb(
+        canvas, glow, float(bxi), float(byi), float(br), bcol,
+        vx=st.get("bvx", 0.0), vy=st.get("bvy", 0.0), mood=st.get("bmood", "normal"),
+        skin=st.get("bskin", "cyber"), crown=st["done"], sunglasses=st["done"],
+    )
 
     for px, py, _vx, _vy, life, psz, cr, cg, cb in st["sparks"]:
         sxi, syi = int(px + ox), int(py + oy)
@@ -1227,10 +1313,12 @@ def simulate_brick_breaker(
             "wall_flash": wall_flash,
             "paddle": (paddle_x, paddle_w, paddle_flash),
             "bricks": [(bk["x1"], bk["y1"], bk["x2"], bk["y2"], bk["col"], bk["hp"]) for bk in bricks if bk["alive"]],
-            "balls": [(b["x"], b["y"], ball_r, b["col"], list(b["trail"])) for b in balls],
+            "balls": [(b["x"], b["y"], ball_r + 5.0, b["col"], list(b["trail"]), b["vx"], b["vy"]) for b in balls],
+            "bskin": SOLO_MASCOT_SKINS[seed % len(SOLO_MASCOT_SKINS)],
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": cleared,
+            "t_since_done": (t - clear_t) if (cleared and clear_t is not None) else -1.0,
             "progress_num": int((broken_cnt / max(1, total_bricks)) * 7),
             "progress_den": 7,
             "hud_text": hud_str,
@@ -1250,6 +1338,21 @@ def simulate_brick_breaker(
         "headline": "WAIT FOR THE LAST BRICK!",
         "headline_done": "100% BOARD SHATTERED!",
         "cta_done": "DID YOU GUESS THE SONG? COMMENT!",
+        "quiz_popup": {
+            "header": "ARCADE MUSIC QUIZ: NAME THIS SONG!",
+            "cta": "DOUBLE TAP IF YOU KNOW THIS SONG!",
+            "col_a": (250, 204, 21),
+            "col_b": (34, 211, 238),
+            "show_sec": 3.0 if is_long else 1.9,
+            "y_pos": 1350,
+        },
+        "celebration_popup": {
+            "title": f"CONGRATS! {song['short_label']}",
+            "sub": "100% CLEARED — DID YOU GUESS IT?",
+            "badge": "COMMENT 'I GUESSED IT' IF YOU KNEW!",
+            "accent": (250, 204, 21),
+            "y_pos": 1275,
+        },
         "events": events,
         "frames": frames,
         "notes_total": note_idx,
@@ -1291,16 +1394,19 @@ def render_world_bricks(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any]
             cx_b, cy_b = (p1[0] + p2[0]) // 2, (p1[1] + p2[1]) // 2
             cv2.rectangle(canvas, (cx_b - 10, cy_b - 5), (cx_b + 10, cy_b + 5), (255, 255, 255), -1)
 
-    # Energy balls & trails
-    for bx, by, brad, bcol, tr in st["balls"]:
+    # Expressive Energy Character Orbs & trails
+    bskin = st.get("bskin", "cyber")
+    for idx_b, (bx, by, brad, bcol, tr, bvx, bvy) in enumerate(st["balls"]):
         for i in range(1, len(tr)):
             a = (i / len(tr)) ** 1.5
             p1, p2, tc = (int(tr[i - 1][0] + ox), int(tr[i - 1][1] + oy)), (int(tr[i][0] + ox), int(tr[i][1] + oy)), tr[i][2]
             cv2.line(canvas, p1, p2, tuple(int(tc[c] * a * 0.85) for c in range(3)), max(2, int(14 * a)), cv2.LINE_AA)
         bxi, byi = int(bx + ox), int(by + oy)
-        cv2.circle(glow, (int(bxi * S), int(byi * S)), max(4, int((brad + 10) * S)), bcol, -1, cv2.LINE_AA)
-        cv2.circle(canvas, (bxi, byi), int(brad), bcol, -1, cv2.LINE_AA)
-        cv2.circle(canvas, (bxi, byi), max(4, int(brad * 0.6)), (255, 255, 255), -1, cv2.LINE_AA)
+        draw_character_orb(
+            canvas, glow, float(bxi), float(byi), float(brad), bcol,
+            vx=bvx, vy=bvy, mood="happy" if st["done"] else ("rage" if len(st["balls"]) >= 3 else "normal"),
+            skin=bskin, crown=(st["done"] and idx_b == 0), sunglasses=st["done"],
+        )
 
     # Square pixel crystal shards!
     for px, py, _vx, _vy, life, psz, cr, cg, cb in st["sparks"]:
@@ -1438,6 +1544,7 @@ def simulate_pendulum_wave(
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": synced,
+            "t_since_done": (t - cycle_t) if synced else -1.0,
             "progress_num": min(7, int((min(t, cycle_t) / cycle_t) * 7)),
             "progress_den": 7,
             "hud_text": hud_str,
@@ -1456,6 +1563,21 @@ def simulate_pendulum_wave(
         "headline": "WAIT FOR ALL 16 TO SYNC!",
         "headline_done": "100% PERFECT HARMONIC SYNC!",
         "cta_done": "SO HYPNOTIC! RATE 1-10!",
+        "quiz_popup": {
+            "header": "HARMONIC QUIZ: CAN YOU NAME THIS SONG?",
+            "cta": "DOUBLE TAP IF YOU KNOW THIS SONG!",
+            "col_a": (34, 211, 238),
+            "col_b": (244, 114, 182),
+            "show_sec": 3.0 if is_long else 1.85,
+            "y_pos": 1390,
+        },
+        "celebration_popup": {
+            "title": f"CONGRATS! {song['short_label']}",
+            "sub": "100% HARMONIC SYNC REACHED!",
+            "badge": "RATE THIS SYNC FROM 1 TO 10 BELOW!",
+            "accent": (56, 218, 255),
+            "y_pos": 1300,
+        },
         "events": events,
         "frames": frames,
         "notes_total": note_idx,
@@ -1514,6 +1636,8 @@ NEW_WORLD_MODES = {
     "polygon_spiro": simulate_polygon_spiro,
     "brick_breaker": simulate_brick_breaker,
     "pendulum_wave": simulate_pendulum_wave,
+    "weapon_battle": simulate_weapon_battle,
+    "stickman_parkour": simulate_stickman_parkour,
 }
 
 WORLD_RENDERERS = {
@@ -1522,4 +1646,6 @@ WORLD_RENDERERS = {
     "polygon": render_world_polygon,
     "bricks": render_world_bricks,
     "pendulum": render_world_pendulum,
+    "weapon_battle": render_world_weapon_battle,
+    "stickman": render_world_stickman,
 }
