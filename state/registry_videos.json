@@ -284,5 +284,27 @@
     "likes": 2,
     "comments": 0,
     "created_utc": "2026-12-06T03:01:13.092049+00:00"
+  },
+  {
+    "job_id": "20261206_130056_s1_full_50s_weapon_battle_the_entertainer",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.5,
+    "mode": "weapon_battle",
+    "song_id": "the_entertainer",
+    "song_title": "The Entertainer (Ragtime)",
+    "instrument": "celestial_harp",
+    "theme_id": "arctic_aurora",
+    "title": "Last Fighter Standing Wins The Entertainer #Shorts",
+    "thumb_text": "WHO SURVIVES THIS WEAPON DUEL?",
+    "qc_score": 100,
+    "lufs": -14.9,
+    "youtube_video_id": "UHXpcnA0D9M",
+    "youtube_url": "https://youtube.com/shorts/UHXpcnA0D9M",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-06T13:02:29.378308+00:00"
   }
 ]
