@@ -240,5 +240,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-05T21:01:09.190455+00:00"
+  },
+  {
+    "job_id": "20261206_000053_s5_full_50s_brick_breaker_mountain_king",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.8,
+    "mode": "brick_breaker",
+    "song_id": "mountain_king",
+    "song_title": "In the Hall of the Mountain King",
+    "instrument": "grand_piano",
+    "theme_id": "midnight_gold",
+    "title": "Zero Bricks Left: In the Hall of the Mountain King 60fps #Shorts",
+    "thumb_text": "WAIT FOR THE LAST BRICK!",
+    "qc_score": 100,
+    "lufs": -14.3,
+    "youtube_video_id": "xe8eNpqgB2s",
+    "youtube_url": "https://youtube.com/shorts/xe8eNpqgB2s",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-06T00:02:18.064910+00:00"
   }
 ]
