@@ -193,32 +193,42 @@ def render_episode_video(
     light_ui = bool(sim.get("light_ui", False))
     show_eq = bool(sim.get("show_eq", True))
 
-    # Build default Quiz & Celebration Popups for classic worlds if not explicitly provided
-    quiz_popup = sim.get("quiz_popup")
-    if quiz_popup is None:
-        is_long_ep = duration >= 20.0
-        if sim.get("mode") == "color_race":
-            quiz_popup = {
-                "header": "PICK YOUR WINNER:  CYAN  VS  CORAL",
-                "cta": "DOUBLE TAP TO CHOOSE THE WINNER!",
-                "col_a": (34, 211, 238),
-                "col_b": (255, 86, 118),
-                "show_sec": 3.0 if is_long_ep else 1.9,
-                "y_pos": 1350,
-            }
-        else:
-            quiz_popup = {
-                "header": "MUSIC QUIZ: CAN YOU NAME THIS SONG?",
-                "cta": "DOUBLE TAP IF YOU KNOW THIS SONG!",
-                "col_a": palette[0],
-                "col_b": palette[min(3, len(palette) - 1)],
-                "show_sec": 3.0 if is_long_ep else 1.85,
-                "y_pos": 1340,
-            }
+    # Interactive Mid-Video Quiz Popup — ONLY on long videos (>= 20s), appearing cleanly at MID-VIDEO (~36%..47%)!
+    # Short 6s clips stay 100% uncluttered action-first (only versus modes show the concise Winner Congrats banner at K.O.).
+    is_long_ep = duration >= 20.0
+    is_versus_mode = sim.get("mode") in ("weapon_battle", "plinko_race", "color_race")
+
+    if not is_long_ep:
+        quiz_popup = None
+    else:
+        raw_q = sim.get("quiz_popup")
+        if raw_q is None:
+            if is_versus_mode:
+                raw_q = {
+                    "header": "PICK YOUR WINNER:  CYAN  VS  CORAL",
+                    "cta": "DOUBLE TAP TO CHOOSE THE WINNER!",
+                    "col_a": (34, 211, 238),
+                    "col_b": (255, 86, 118),
+                    "y_pos": 1350,
+                }
+            else:
+                raw_q = {
+                    "header": "MUSIC QUIZ: CAN YOU NAME THIS SONG?",
+                    "cta": "DOUBLE TAP IF YOU KNOW THIS SONG!",
+                    "col_a": palette[0],
+                    "col_b": palette[min(3, len(palette) - 1)],
+                    "y_pos": 1340,
+                }
+        quiz_popup = dict(raw_q)
+        # Trigger cleanly in the middle of the video (~36% mark, lasting 4.8s) so viewers see the action first!
+        quiz_popup["start_sec"] = round(duration * 0.36, 2)
+        quiz_popup["dur_sec"] = 4.8
 
     celebration_popup = sim.get("celebration_popup")
-    if celebration_popup is None:
-        if sim.get("mode") == "color_race" and sim.get("winner_name"):
+    if not is_long_ep and not is_versus_mode:
+        celebration_popup = None
+    elif celebration_popup is None:
+        if is_versus_mode and sim.get("winner_name"):
             wn = str(sim["winner_name"]).upper()
             celebration_popup = {
                 "title": f"CONGRATS! {wn} WINS!",
@@ -227,7 +237,7 @@ def render_episode_video(
                 "accent": (34, 211, 238) if "CYAN" in wn else ((250, 204, 21) if "GOLD" in wn else (255, 86, 118)),
                 "y_pos": 1245,
             }
-        else:
+        elif is_long_ep:
             celebration_popup = {
                 "title": f"CONGRATS! {song['short_label']}",
                 "sub": "IF YOU GUESSED IT BEFORE 0:00 — YOU WIN!",

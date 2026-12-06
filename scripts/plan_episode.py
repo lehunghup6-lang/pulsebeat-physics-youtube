@@ -186,7 +186,7 @@ def _build_compound_title_and_cover(
         hook_line = f"Every bounce plays {s_title}—don't blink, it's racing the countdown through {n_r} rotating rings!"
         ending_line = f"Escaped with 0.1s left as all {n_r} rings shattered—did you guess the song before the reveal?"
     elif mode == "weapon_battle":
-        cover_text = "DOUBLE TAP TO PICK THE WINNER!" if not is_long else "WHO SURVIVES THIS WEAPON DUEL?"
+        cover_text = "WHO WINS IN 6 SECONDS?" if not is_long else "WHO SURVIVES THIS WEAPON DUEL?"
         title_opts = [
             f"Weapon Ball 1v1 Battle Playing {s_title} #Shorts",
             f"Who Wins This {inst_short} Arena Duel? ({s_title}) #Shorts",
@@ -214,7 +214,7 @@ def _build_compound_title_and_cover(
         hook_line = f"Every rooftop landing triggers {s_title}—don't miss the hyper-boost 360 flips halfway!"
         ending_line = "Crystal finish gate smashed cleanly—congrats if you guessed the melody before 0:00!"
     elif mode == "plinko_race":
-        cover_text = "DOUBLE TAP TO PICK THE WINNER!" if not is_long else "WHO REACHES THE BOTTOM?"
+        cover_text = "90% PICK THE WRONG DROP!" if not is_long else "WHO REACHES THE BOTTOM?"
         title_opts = [
             f"Pinball Plinko 1v1 Drop: {s_title} #Shorts",
             f"Character Obstacle Maze Playing {s_title} #Shorts",

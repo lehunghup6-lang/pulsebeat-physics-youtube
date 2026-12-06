@@ -551,28 +551,30 @@ def draw_quiz_popup(
     quiz_cfg: dict[str, Any] | None,
     light_ui: bool = False,
 ) -> None:
-    """Blits animated opening Quiz Popup ('DOUBLE TAP TO CHOOSE THE WINNER!') with lock-in progress bar."""
+    """Blits animated mid-video Quiz Popup ('DOUBLE TAP TO CHOOSE THE WINNER!') on long videos only."""
     if not quiz_cfg:
         return
-    dur_show = float(quiz_cfg.get("show_sec", 2.3))
-    if t < 0.0 or t > dur_show:
+    start_sec = float(quiz_cfg.get("start_sec", 0.0))
+    dur_show = float(quiz_cfg.get("dur_sec", quiz_cfg.get("show_sec", 4.8)))
+    lt = t - start_sec
+    if lt < 0.0 or lt > dur_show:
         return
 
-    # Instant crisp Frame-0 visibility (pop-in bounce 0..0.18s) and smooth fade-out (last 0.30s)
-    if t < 0.18:
-        p = t / 0.18
+    # Smooth spring slide-in (0..0.28s) and crisp fade-out (last 0.35s)
+    if lt < 0.28:
+        p = lt / 0.28
         ease = 1.0 - (1.0 - p) ** 3
-        slide_y = int((1.0 - ease) * 16)
-        alpha = 0.88 + 0.12 * p
-    elif t > dur_show - 0.30:
-        alpha = max(0.0, (dur_show - t) / 0.30)
+        slide_y = int((1.0 - ease) * 60)
+        alpha = min(1.0, p * 1.35)
+    elif lt > dur_show - 0.35:
+        alpha = max(0.0, (dur_show - lt) / 0.35)
         slide_y = int((1.0 - alpha) * 28)
     else:
         slide_y = 0
         alpha = 1.0
 
     # Gentle double-tap pulse beat (2 taps per second!)
-    pulse_y = int(round(math.sin(t * 14.0) * 3.5))
+    pulse_y = int(round(math.sin(lt * 14.0) * 3.5))
     card = _build_quiz_popup_card(
         quiz_cfg.get("header", "WHO WINS THIS BATTLE?"),
         quiz_cfg.get("cta", "DOUBLE TAP TO CHOOSE THE WINNER!"),
@@ -586,7 +588,7 @@ def draw_quiz_popup(
     _alpha_blit(canvas, card, x0, y0, opacity=alpha)
 
     # Animated lock-in countdown bar along bottom of popup card
-    rem_frac = max(0.0, 1.0 - t / dur_show)
+    rem_frac = max(0.0, 1.0 - lt / dur_show)
     bar_l = x0 + 52
     bar_r = x0 + cw - 52
     bar_y = y0 + ch - 18
@@ -597,7 +599,7 @@ def draw_quiz_popup(
 
     # Animated pulsing double-tap ripple rings right over the heart icon!
     if alpha > 0.5:
-        rip_phase = (t * 2.4) % 1.0
+        rip_phase = (lt * 2.4) % 1.0
         rip_r = int(16 + rip_phase * 26)
         rip_x = x0 + 112
         rip_y = y0 + 106
