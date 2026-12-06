@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-12-06T05:36:41.055067+00:00",
+  "updated_utc": "2026-12-06T11:30:38.521852+00:00",
   "channel_snapshot": {
     "title": "PulseBeat Physics",
-    "subscribers": 3,
+    "subscribers": 6,
     "total_views": 7678,
     "video_count": 13
   },
@@ -10,233 +10,233 @@
     {
       "id": "full_50s",
       "videos": 6,
-      "total_views": 5213,
-      "avg_views": 868.8,
-      "likes": 47,
-      "comments": 7,
-      "composite_score": 1134.7
+      "total_views": 7273,
+      "avg_views": 1212.2,
+      "likes": 65,
+      "comments": 8,
+      "composite_score": 1563.0
     },
     {
       "id": "ultra_5s",
       "videos": 7,
-      "total_views": 4622,
-      "avg_views": 660.3,
-      "likes": 22,
+      "total_views": 8621,
+      "avg_views": 1231.6,
+      "likes": 26,
       "comments": 0,
-      "composite_score": 738.9
+      "composite_score": 1324.4
     }
   ],
   "top_modes": [
     {
-      "id": "brick_breaker",
-      "videos": 1,
-      "total_views": 1133,
-      "avg_views": 1133.0,
-      "likes": 9,
-      "comments": 1,
-      "composite_score": 1418.0
-    },
-    {
       "id": "shatter_rings",
       "videos": 4,
-      "total_views": 4102,
-      "avg_views": 1025.5,
-      "likes": 38,
+      "total_views": 5354,
+      "avg_views": 1338.5,
+      "likes": 41,
       "comments": 6,
-      "composite_score": 1353.0
+      "composite_score": 1684.8
     },
     {
-      "id": "plinko_race",
+      "id": "brick_breaker",
       "videos": 1,
       "total_views": 1146,
       "avg_views": 1146.0,
-      "likes": 3,
-      "comments": 0,
-      "composite_score": 1221.0
-    },
-    {
-      "id": "pendulum_wave",
-      "videos": 1,
-      "total_views": 806,
-      "avg_views": 806.0,
-      "likes": 5,
-      "comments": 0,
-      "composite_score": 931.0
+      "likes": 9,
+      "comments": 2,
+      "composite_score": 1491.0
     },
     {
       "id": "growing_ball",
       "videos": 2,
-      "total_views": 1427,
-      "avg_views": 713.5,
-      "likes": 8,
+      "total_views": 2435,
+      "avg_views": 1217.5,
+      "likes": 18,
       "comments": 0,
-      "composite_score": 813.5
+      "composite_score": 1442.5
     },
     {
       "id": "color_race",
       "videos": 2,
-      "total_views": 1133,
-      "avg_views": 566.5,
-      "likes": 6,
+      "total_views": 2553,
+      "avg_views": 1276.5,
+      "likes": 8,
       "comments": 0,
-      "composite_score": 641.5
+      "composite_score": 1376.5
     },
     {
-      "id": "polygon_spiro",
+      "id": "pendulum_wave",
       "videos": 1,
-      "total_views": 67,
-      "avg_views": 67.0,
-      "likes": 0,
+      "total_views": 1214,
+      "avg_views": 1214.0,
+      "likes": 2,
       "comments": 0,
-      "composite_score": 67.0
+      "composite_score": 1264.0
     },
     {
       "id": "marble_xylophone",
       "videos": 1,
-      "total_views": 21,
-      "avg_views": 21.0,
-      "likes": 0,
+      "total_views": 1041,
+      "avg_views": 1041.0,
+      "likes": 8,
       "comments": 0,
-      "composite_score": 21.0
+      "composite_score": 1241.0
+    },
+    {
+      "id": "plinko_race",
+      "videos": 1,
+      "total_views": 1151,
+      "avg_views": 1151.0,
+      "likes": 3,
+      "comments": 0,
+      "composite_score": 1226.0
+    },
+    {
+      "id": "polygon_spiro",
+      "videos": 1,
+      "total_views": 1000,
+      "avg_views": 1000.0,
+      "likes": 2,
+      "comments": 0,
+      "composite_score": 1050.0
     }
   ],
   "top_songs": [
     {
       "id": "toccata_dm",
       "videos": 1,
-      "total_views": 1334,
-      "avg_views": 1334.0,
+      "total_views": 1346,
+      "avg_views": 1346.0,
       "likes": 18,
       "comments": 0,
-      "composite_score": 1784.0
+      "composite_score": 1796.0
     },
     {
       "id": "ode_to_joy",
       "videos": 1,
-      "total_views": 1415,
-      "avg_views": 1415.0,
+      "total_views": 1422,
+      "avg_views": 1422.0,
       "likes": 8,
       "comments": 0,
-      "composite_score": 1615.0
-    },
-    {
-      "id": "mountain_king",
-      "videos": 2,
-      "total_views": 2342,
-      "avg_views": 1171.0,
-      "likes": 20,
-      "comments": 3,
-      "composite_score": 1511.0
-    },
-    {
-      "id": "paganini_24",
-      "videos": 1,
-      "total_views": 1146,
-      "avg_views": 1146.0,
-      "likes": 3,
-      "comments": 0,
-      "composite_score": 1221.0
-    },
-    {
-      "id": "turkish_march",
-      "videos": 2,
-      "total_views": 1918,
-      "avg_views": 959.0,
-      "likes": 11,
-      "comments": 0,
-      "composite_score": 1096.5
+      "composite_score": 1622.0
     },
     {
       "id": "carol_of_the_bells",
       "videos": 2,
-      "total_views": 1525,
-      "avg_views": 762.5,
-      "likes": 9,
+      "total_views": 2668,
+      "avg_views": 1334.0,
+      "likes": 11,
       "comments": 4,
-      "composite_score": 995.0
+      "composite_score": 1591.5
     },
     {
-      "id": "hungarian_dance_5",
-      "videos": 1,
-      "total_views": 67,
-      "avg_views": 67.0,
-      "likes": 0,
+      "id": "mountain_king",
+      "videos": 2,
+      "total_views": 2356,
+      "avg_views": 1178.0,
+      "likes": 20,
+      "comments": 4,
+      "composite_score": 1548.0
+    },
+    {
+      "id": "turkish_march",
+      "videos": 2,
+      "total_views": 2616,
+      "avg_views": 1308.0,
+      "likes": 8,
       "comments": 0,
-      "composite_score": 67.0
+      "composite_score": 1408.0
     },
     {
       "id": "moonlight_3rd",
       "videos": 1,
-      "total_views": 55,
-      "avg_views": 55.0,
-      "likes": 0,
+      "total_views": 1281,
+      "avg_views": 1281.0,
+      "likes": 3,
       "comments": 0,
-      "composite_score": 55.0
-    },
-    {
-      "id": "swan_lake",
-      "videos": 1,
-      "total_views": 21,
-      "avg_views": 21.0,
-      "likes": 0,
-      "comments": 0,
-      "composite_score": 21.0
+      "composite_score": 1356.0
     },
     {
       "id": "vivaldi_winter",
       "videos": 1,
-      "total_views": 12,
-      "avg_views": 12.0,
-      "likes": 0,
+      "total_views": 1013,
+      "avg_views": 1013.0,
+      "likes": 10,
       "comments": 0,
-      "composite_score": 12.0
+      "composite_score": 1263.0
+    },
+    {
+      "id": "swan_lake",
+      "videos": 1,
+      "total_views": 1041,
+      "avg_views": 1041.0,
+      "likes": 8,
+      "comments": 0,
+      "composite_score": 1241.0
+    },
+    {
+      "id": "paganini_24",
+      "videos": 1,
+      "total_views": 1151,
+      "avg_views": 1151.0,
+      "likes": 3,
+      "comments": 0,
+      "composite_score": 1226.0
+    },
+    {
+      "id": "hungarian_dance_5",
+      "videos": 1,
+      "total_views": 1000,
+      "avg_views": 1000.0,
+      "likes": 2,
+      "comments": 0,
+      "composite_score": 1050.0
     }
   ],
   "top_instruments": [
     {
       "id": "crystal_kalimba",
       "videos": 4,
-      "total_views": 3665,
-      "avg_views": 916.2,
-      "likes": 32,
+      "total_views": 5228,
+      "avg_views": 1307.0,
+      "likes": 31,
       "comments": 4,
-      "composite_score": 1176.2
+      "composite_score": 1560.8
     },
     {
       "id": "grand_piano",
       "videos": 3,
-      "total_views": 2354,
-      "avg_views": 784.7,
-      "likes": 20,
-      "comments": 3,
-      "composite_score": 1011.3
+      "total_views": 3369,
+      "avg_views": 1123.0,
+      "likes": 30,
+      "comments": 4,
+      "composite_score": 1453.0
     },
     {
       "id": "woody_marimba",
       "videos": 3,
-      "total_views": 2594,
-      "avg_views": 864.7,
-      "likes": 14,
+      "total_views": 3824,
+      "avg_views": 1274.7,
+      "likes": 16,
       "comments": 0,
-      "composite_score": 981.3
+      "composite_score": 1408.0
     },
     {
       "id": "neon_synth",
       "videos": 2,
-      "total_views": 1201,
-      "avg_views": 600.5,
-      "likes": 3,
+      "total_views": 2432,
+      "avg_views": 1216.0,
+      "likes": 6,
       "comments": 0,
-      "composite_score": 638.0
+      "composite_score": 1291.0
     },
     {
       "id": "celestial_harp",
       "videos": 1,
-      "total_views": 21,
-      "avg_views": 21.0,
-      "likes": 0,
+      "total_views": 1041,
+      "avg_views": 1041.0,
+      "likes": 8,
       "comments": 0,
-      "composite_score": 21.0
+      "composite_score": 1241.0
     }
   ],
   "top_videos": [
@@ -257,7 +257,7 @@
       "youtube_video_id": "taC2B8xVPo8",
       "youtube_url": "https://youtube.com/shorts/taC2B8xVPo8",
       "status": "uploaded",
-      "views": 1504,
+      "views": 1517,
       "likes": 9,
       "comments": 4,
       "created_utc": "2026-12-04T17:44:51.085790+00:00"
@@ -279,10 +279,32 @@
       "youtube_video_id": "gVXSIPIi3Ng",
       "youtube_url": "https://youtube.com/shorts/gVXSIPIi3Ng",
       "status": "uploaded",
-      "views": 1415,
+      "views": 1422,
       "likes": 8,
       "comments": 0,
       "created_utc": "2026-12-05T03:06:19.500697+00:00"
+    },
+    {
+      "job_id": "20261204_065432_s2_ultra_5s_color_race_turkish_march",
+      "slot": 2,
+      "duration_tier": "ultra_5s",
+      "duration_sec": 6.4,
+      "mode": "color_race",
+      "song_id": "turkish_march",
+      "song_title": "Turkish March (Rondo Alla Turca)",
+      "instrument": "woody_marimba",
+      "theme_id": "midnight_gold",
+      "title": "2-Ball 6s Escape Race to Turkish March #Shorts",
+      "thumb_text": "CYAN VS CORAL!",
+      "qc_score": 100,
+      "lufs": -13.3,
+      "youtube_video_id": "2yVk3Bnl68w",
+      "youtube_url": "https://youtube.com/shorts/2yVk3Bnl68w",
+      "status": "uploaded",
+      "views": 1402,
+      "likes": 6,
+      "comments": 0,
+      "created_utc": "2026-12-04T06:54:47.138413+00:00"
     },
     {
       "job_id": "20261205_130124_s1_full_50s_shatter_rings_toccata_dm",
@@ -301,10 +323,54 @@
       "youtube_video_id": "JkMc3XgE_D0",
       "youtube_url": "https://youtube.com/shorts/JkMc3XgE_D0",
       "status": "uploaded",
-      "views": 1334,
+      "views": 1346,
       "likes": 18,
       "comments": 0,
       "created_utc": "2026-12-05T13:02:52.135450+00:00"
+    },
+    {
+      "job_id": "20261204_210102_s4_ultra_5s_shatter_rings_moonlight_3rd",
+      "slot": 4,
+      "duration_tier": "ultra_5s",
+      "duration_sec": 6.383333333333334,
+      "mode": "shatter_rings",
+      "song_id": "moonlight_3rd",
+      "song_title": "Moonlight Sonata (3rd Movement)",
+      "instrument": "neon_synth",
+      "theme_id": "synthwave_violet",
+      "title": "4 Neon Rings Playing Moonlight Sonata in 6s #Shorts",
+      "thumb_text": "ONLY 1% WATCH TO 0:00",
+      "qc_score": 100,
+      "lufs": -14.1,
+      "youtube_video_id": "DB9Lx6LgGW0",
+      "youtube_url": "https://youtube.com/shorts/DB9Lx6LgGW0",
+      "status": "uploaded",
+      "views": 1281,
+      "likes": 3,
+      "comments": 0,
+      "created_utc": "2026-12-04T21:01:20.630775+00:00"
+    },
+    {
+      "job_id": "20261206_030055_s6_ultra_5s_pendulum_wave_turkish_march",
+      "slot": 6,
+      "duration_tier": "ultra_5s",
+      "duration_sec": 6.300000000000001,
+      "mode": "pendulum_wave",
+      "song_id": "turkish_march",
+      "song_title": "Turkish March (Rondo Alla Turca)",
+      "instrument": "crystal_kalimba",
+      "theme_id": "cyber_rainbow",
+      "title": "16-Orb Harmonic Pendulum Plays Turkish March #Shorts",
+      "thumb_text": "WAIT FOR ALL 16 TO SYNC!",
+      "qc_score": 100,
+      "lufs": -14.3,
+      "youtube_video_id": "IvwBS0T1Y1k",
+      "youtube_url": "https://youtube.com/shorts/IvwBS0T1Y1k",
+      "status": "uploaded",
+      "views": 1214,
+      "likes": 2,
+      "comments": 0,
+      "created_utc": "2026-12-06T03:01:13.092049+00:00"
     },
     {
       "job_id": "20261204_050123_s1_full_50s_shatter_rings_mountain_king",
@@ -323,10 +389,32 @@
       "youtube_video_id": "NapAfjnuu78",
       "youtube_url": "https://youtube.com/shorts/NapAfjnuu78",
       "status": "uploaded",
-      "views": 1209,
+      "views": 1210,
       "likes": 11,
       "comments": 2,
       "created_utc": "2026-12-04T05:02:21.588469+00:00"
+    },
+    {
+      "job_id": "20261204_174623_s2_ultra_5s_color_race_carol_of_the_bells",
+      "slot": 2,
+      "duration_tier": "ultra_5s",
+      "duration_sec": 6.316666666666666,
+      "mode": "color_race",
+      "song_id": "carol_of_the_bells",
+      "song_title": "Carol of the Bells (Shchedryk)",
+      "instrument": "crystal_kalimba",
+      "theme_id": "arctic_aurora",
+      "title": "2-Ball 6s Escape Race to Carol of the Bells #Shorts",
+      "thumb_text": "90% PICK THE WRONG BALL",
+      "qc_score": 100,
+      "lufs": -13.1,
+      "youtube_video_id": "aE6PRsAz5WY",
+      "youtube_url": "https://youtube.com/shorts/aE6PRsAz5WY",
+      "status": "uploaded",
+      "views": 1151,
+      "likes": 2,
+      "comments": 0,
+      "created_utc": "2026-12-04T17:46:40.712000+00:00"
     },
     {
       "job_id": "20261205_160054_s2_ultra_5s_plinko_race_paganini_24",
@@ -345,7 +433,7 @@
       "youtube_video_id": "lv8xTfm24nQ",
       "youtube_url": "https://youtube.com/shorts/lv8xTfm24nQ",
       "status": "uploaded",
-      "views": 1146,
+      "views": 1151,
       "likes": 3,
       "comments": 0,
       "created_utc": "2026-12-05T16:01:13.483529+00:00"
@@ -367,98 +455,10 @@
       "youtube_video_id": "xe8eNpqgB2s",
       "youtube_url": "https://youtube.com/shorts/xe8eNpqgB2s",
       "status": "uploaded",
-      "views": 1133,
+      "views": 1146,
       "likes": 9,
-      "comments": 1,
+      "comments": 2,
       "created_utc": "2026-12-06T00:02:18.064910+00:00"
-    },
-    {
-      "job_id": "20261204_065432_s2_ultra_5s_color_race_turkish_march",
-      "slot": 2,
-      "duration_tier": "ultra_5s",
-      "duration_sec": 6.4,
-      "mode": "color_race",
-      "song_id": "turkish_march",
-      "song_title": "Turkish March (Rondo Alla Turca)",
-      "instrument": "woody_marimba",
-      "theme_id": "midnight_gold",
-      "title": "2-Ball 6s Escape Race to Turkish March #Shorts",
-      "thumb_text": "CYAN VS CORAL!",
-      "qc_score": 100,
-      "lufs": -13.3,
-      "youtube_video_id": "2yVk3Bnl68w",
-      "youtube_url": "https://youtube.com/shorts/2yVk3Bnl68w",
-      "status": "uploaded",
-      "views": 1112,
-      "likes": 6,
-      "comments": 0,
-      "created_utc": "2026-12-04T06:54:47.138413+00:00"
-    },
-    {
-      "job_id": "20261206_030055_s6_ultra_5s_pendulum_wave_turkish_march",
-      "slot": 6,
-      "duration_tier": "ultra_5s",
-      "duration_sec": 6.300000000000001,
-      "mode": "pendulum_wave",
-      "song_id": "turkish_march",
-      "song_title": "Turkish March (Rondo Alla Turca)",
-      "instrument": "crystal_kalimba",
-      "theme_id": "cyber_rainbow",
-      "title": "16-Orb Harmonic Pendulum Plays Turkish March #Shorts",
-      "thumb_text": "WAIT FOR ALL 16 TO SYNC!",
-      "qc_score": 100,
-      "lufs": -14.3,
-      "youtube_video_id": "IvwBS0T1Y1k",
-      "youtube_url": "https://youtube.com/shorts/IvwBS0T1Y1k",
-      "status": "uploaded",
-      "views": 806,
-      "likes": 5,
-      "comments": 0,
-      "created_utc": "2026-12-06T03:01:13.092049+00:00"
-    },
-    {
-      "job_id": "20261205_210053_s4_ultra_5s_polygon_spiro_hungarian_dance_5",
-      "slot": 4,
-      "duration_tier": "ultra_5s",
-      "duration_sec": 6.2,
-      "mode": "polygon_spiro",
-      "song_id": "hungarian_dance_5",
-      "song_title": "Hungarian Dance No. 5",
-      "instrument": "woody_marimba",
-      "theme_id": "solar_inferno",
-      "title": "Hypnotic Polygon Web on Marimba: Hungarian Dance No. 5 #Shorts",
-      "thumb_text": "WAIT FOR THE HEXAGON WEB!",
-      "qc_score": 100,
-      "lufs": -14.1,
-      "youtube_video_id": "_xZ0QD5XfZQ",
-      "youtube_url": "https://youtube.com/shorts/_xZ0QD5XfZQ",
-      "status": "uploaded",
-      "views": 67,
-      "likes": 0,
-      "comments": 0,
-      "created_utc": "2026-12-05T21:01:09.190455+00:00"
-    },
-    {
-      "job_id": "20261204_210102_s4_ultra_5s_shatter_rings_moonlight_3rd",
-      "slot": 4,
-      "duration_tier": "ultra_5s",
-      "duration_sec": 6.383333333333334,
-      "mode": "shatter_rings",
-      "song_id": "moonlight_3rd",
-      "song_title": "Moonlight Sonata (3rd Movement)",
-      "instrument": "neon_synth",
-      "theme_id": "synthwave_violet",
-      "title": "4 Neon Rings Playing Moonlight Sonata in 6s #Shorts",
-      "thumb_text": "ONLY 1% WATCH TO 0:00",
-      "qc_score": 100,
-      "lufs": -14.1,
-      "youtube_video_id": "DB9Lx6LgGW0",
-      "youtube_url": "https://youtube.com/shorts/DB9Lx6LgGW0",
-      "status": "uploaded",
-      "views": 55,
-      "likes": 0,
-      "comments": 0,
-      "created_utc": "2026-12-04T21:01:20.630775+00:00"
     }
   ]
 }
