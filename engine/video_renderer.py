@@ -196,7 +196,11 @@ def render_episode_video(
     # Interactive Mid-Video Quiz Popup — ONLY on long videos (>= 20s), appearing cleanly at MID-VIDEO (~36%..47%)!
     # Short 6s clips stay 100% uncluttered action-first (only versus modes show the concise Winner Congrats banner at K.O.).
     is_long_ep = duration >= 20.0
-    is_versus_mode = sim.get("mode") in ("weapon_battle", "plinko_race", "color_race")
+    is_versus_mode = sim.get("mode") in (
+        "weapon_battle", "plinko_race", "color_race",
+        "fire_vs_water", "split_100_vs_speed", "piano_survival",
+        "red_vs_blue_territory", "glass_floors_drop",
+    )
 
     if not is_long_ep:
         quiz_popup = None

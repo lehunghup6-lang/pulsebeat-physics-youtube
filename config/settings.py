@@ -33,9 +33,19 @@ CHANNEL_ID = os.environ.get("YT_CHANNEL_ID", "UCZGLbsHNOb1oZgu5m3rxFjA")
 YT_CATEGORY_ID = "24"  # Entertainment (highest global Shorts discovery for musical physics)
 MADE_FOR_KIDS = False
 
-# 11 Visual Physics Pillars -> YouTube Playlists (v8/v9 Living Characters + Weapon Battles + Parkour!)
+# 21 Visual Physics Worlds -> Mapped cleanly to our 11 Pre-Cached YouTube Playlists (0 extra playlist quota!)
 MODE_PLAYLISTS = {
     "weapon_battle": "Weapon Ball Musical Battles",
+    "fire_vs_water": "Weapon Ball Musical Battles",
+    "split_100_vs_speed": "Weapon Ball Musical Battles",
+    "red_vs_blue_territory": "Weapon Ball Musical Battles",
+    "piano_survival": "Neon Color Ball Races",
+    "glass_floors_drop": "Neon Pixel Brick Breaker Beats",
+    "flag_sound_scanner": "Harmonic Pendulum Wave Melodies",
+    "exponential_rays": "Sacred Laser Geometry Polygons",
+    "side_stealer_morph": "Sacred Laser Geometry Polygons",
+    "sierpinski_fractal": "Sacred Laser Geometry Polygons",
+    "emotional_xylophone": "Glass Xylophone Marble Runs",
     "stickman_parkour": "Neon Stickman Parkour Beats",
     "shatter_rings": "Neon Ring Shatter Melodies",
     "plinko_race": "Pinball & Plinko 1v1 Drop Races",
@@ -46,6 +56,16 @@ MODE_PLAYLISTS = {
     "growing_ball": "Growing Ball Physics Escalation",
     "color_race": "Neon Color Ball Races",
     "duplicating_balls": "Duplicating Ball Musical Chaos",
+}
+
+# Sequential Round-Robin Rotation per Slot (v10: tests EVERY Outlier World sequentially without repeating!)
+SLOT_ROTATION_POOLS = {
+    1: ["weapon_battle", "fire_vs_water", "split_100_vs_speed", "piano_survival"],
+    2: ["plinko_race", "weapon_battle", "fire_vs_water"],
+    3: ["flag_sound_scanner", "glass_floors_drop", "emotional_xylophone", "stickman_parkour"],
+    4: ["exponential_rays", "red_vs_blue_territory", "side_stealer_morph"],
+    5: ["brick_breaker", "side_stealer_morph", "exponential_rays", "sierpinski_fractal"],
+    6: ["pendulum_wave", "sierpinski_fractal", "flag_sound_scanner"],
 }
 
 DURATION_TIERS = {

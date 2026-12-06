@@ -49,6 +49,10 @@ def main() -> int:
         "--mode",
         choices=[
             "weapon_battle", "stickman_parkour",
+            "fire_vs_water", "split_100_vs_speed", "piano_survival",
+            "red_vs_blue_territory", "glass_floors_drop",
+            "flag_sound_scanner", "exponential_rays", "side_stealer_morph",
+            "sierpinski_fractal", "emotional_xylophone",
             "shatter_rings", "plinko_race", "marble_xylophone", "polygon_spiro",
             "brick_breaker", "pendulum_wave", "growing_ball", "color_race", "duplicating_balls",
         ],

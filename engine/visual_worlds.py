@@ -26,6 +26,11 @@ from engine.v8_v9_worlds import (
     simulate_stickman_parkour,
     simulate_weapon_battle,
 )
+from engine.v10_viral_visuals import (
+    V10_WORLD_MODES,
+    V10_WORLD_RENDERERS,
+    build_v10_background,
+)
 
 
 # =============================================================================
@@ -33,6 +38,9 @@ from engine.v8_v9_worlds import (
 # =============================================================================
 def build_world_background(bg_style: str, theme: dict[str, Any]) -> np.ndarray:
     """Create a distinct cached 1080x1920 RGB uint8 background per visual world."""
+    v10_bg = build_v10_background(bg_style)
+    if v10_bg is not None:
+        return v10_bg
     v89_bg = build_v8_v9_background(bg_style, theme)
     if v89_bg is not None:
         return v89_bg
@@ -1638,6 +1646,7 @@ NEW_WORLD_MODES = {
     "pendulum_wave": simulate_pendulum_wave,
     "weapon_battle": simulate_weapon_battle,
     "stickman_parkour": simulate_stickman_parkour,
+    **V10_WORLD_MODES,
 }
 
 WORLD_RENDERERS = {
@@ -1648,4 +1657,5 @@ WORLD_RENDERERS = {
     "pendulum": render_world_pendulum,
     "weapon_battle": render_world_weapon_battle,
     "stickman": render_world_stickman,
+    **V10_WORLD_RENDERERS,
 }

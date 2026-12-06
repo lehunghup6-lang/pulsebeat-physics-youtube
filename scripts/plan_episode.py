@@ -29,6 +29,7 @@ from config.settings import (
     JOBS_DIR,
     MODE_PLAYLISTS,
     REGISTRY_VIDEOS_JSON,
+    SLOT_ROTATION_POOLS,
     VISUAL_THEMES,
 )
 from engine.melodies import PUBLIC_DOMAIN_SONGS, get_song_by_id
@@ -46,6 +47,16 @@ INSTRUMENT_LABELS = {
 MODE_DESCRIPTIONS = {
     "weapon_battle": "an RPG weapon-ball arena battle where two expressive fighters clash spinning neon blades, hammers, saws, and shields to the melody until K.O.",
     "stickman_parkour": "an articulated neon cyber-runner stickman leaping and performing 360-degree front-flips across glowing musical rooftop beat-pads",
+    "fire_vs_water": "a territorial grid battle where blazing fire and electric water fight cell by cell with a live score tug-of-war to the melody",
+    "split_100_vs_speed": "a split-screen showdown pitting +100 multiplying swarm balls against one 2x accelerating turbo ball smashing 12 numbered rainbow HP floors",
+    "piano_survival": "four expressive colored characters hopping across eight glossy piano keys that crack and shatter on every note until one survivor remains",
+    "red_vs_blue_territory": "two expressive orbs firing red and blue laser rays across a neon circle until zero room remains",
+    "glass_floors_drop": "heavier neon spheres from 10kg to 2400kg plunging through 15 rainbow glass floors to test if little Seed survives at the bottom",
+    "flag_sound_scanner": "a blazing laser sound scanner sweeping across famous vector country flags with a live color-synced oscilloscope waveform",
+    "exponential_rays": "a neon chamber where every wall bounce multiplies rainbow laser rays 5x up to 3,125+ glowing strands",
+    "side_stealer_morph": "a bright pastel-pink geometry arena where an inner triangle steals one side on every bounce until the shapes completely swap",
+    "sierpinski_fractal": "one glowing rainbow triangle recursively subdividing and flipping in sync with the melody up to 59,049 fractal triangles",
+    "emotional_xylophone": "seven expressive cartoon xylophone bars on warm cream pastel where cracked bar #7 waits sadly until the final healing note",
     "shatter_rings": "concentric rotating neon rings that shatter into glowing shards as the ball escapes",
     "plinko_race": "a vertical neon Plinko and pinball obstacle course with staggered glowing pegs, spinning bars, and a checkered finish line",
     "marble_xylophone": "a minimalist glossy glass xylophone staircase where a tracking camera follows a falling marble bouncing note by note",
@@ -213,6 +224,126 @@ def _build_compound_title_and_cover(
         ]
         hook_line = f"Every rooftop landing triggers {s_title}—don't miss the hyper-boost 360 flips halfway!"
         ending_line = "Crystal finish gate smashed cleanly—congrats if you guessed the melody before 0:00!"
+    elif mode == "fire_vs_water":
+        cover_text = "FIRE OR WATER — WHO WINS?"
+        title_opts = [
+            f"Fire vs Water Territory War Playing {s_title} #Shorts",
+            f"It Came Down to One Flame: {s_title} #Shorts",
+            f"Blazing Fire vs Electric Water on {inst_short} #Shorts",
+            f"Who Conquers 100% First? ({s_title}) #Shorts",
+            f"Elemental Grid Comeback Playing {composer_last} #Shorts",
+            f"Watch Fire Battle Water Cell by Cell: {s_title} #Shorts",
+        ]
+        hook_line = f"Fire spreads while water splits—don't blink, watch this comeback to {s_title}!"
+        ending_line = "100% territory conquered! Congrats if your element won—comment Fire or Water!"
+    elif mode == "split_100_vs_speed":
+        cover_text = "WHO BREAKS FLOOR #12?"
+        title_opts = [
+            f"+100 Swarm Balls vs 2x Speed: {s_title} #Shorts",
+            f"12 Rainbow HP Floors Test: {s_title} #Shorts",
+            f"Swarm vs Turbo Speed on {inst_short} ({s_title}) #Shorts",
+            f"Which Side Smashes Floor 12 First? ({composer_last}) #Shorts",
+            f"Numbers vs Velocity Physics Race: {s_title} #Shorts",
+            f"Can 1 Turbo Ball Beat 100 Balls to {s_title}? #Shorts",
+        ]
+        hook_line = f"Left spawns 100 balls while right doubles speed—don't blink on {s_title}!"
+        ending_line = "Floor 12 shattered! Congrats if your side won—comment Swarm or Speed!"
+    elif mode == "piano_survival":
+        cover_text = "WHO SURVIVES CRACKING PIANO?"
+        title_opts = [
+            f"The Piano Keeps Cracking: {s_title} Survival #Shorts",
+            f"4 Colors Hop Over Breaking Keys ({s_title}) #Shorts",
+            f"Which Color Survives {composer_last} Last? #Shorts",
+            f"Cracking {inst_short} Keys Elimination: {s_title} #Shorts",
+            f"Last Survivor on Shattering Piano: {s_title} #Shorts",
+            f"Pick 1 Color Before Keys Break ({s_title}) #Shorts",
+        ]
+        hook_line = f"Every note cracks the piano key—don't blink, see who survives {s_title}!"
+        ending_line = "Only one color left standing! Congrats if your pick survived—comment below!"
+    elif mode == "red_vs_blue_territory":
+        cover_text = "WHO CLAIMS THE ARENA?"
+        title_opts = [
+            f"Red vs Blue Laser Arena: {s_title} #Shorts",
+            f"No Room Left Inside {s_title} on {inst_short} #Shorts",
+            f"Who Claims More Rays During {composer_last}? #Shorts",
+            f"Red vs Blue Beam Takeover: {s_title} #Shorts",
+            f"Sealing the Neon Arena to {s_title} #Shorts",
+            f"Every Bounce Seals Space: Red vs Blue ({s_title}) #Shorts",
+        ]
+        hook_line = f"Red vs Blue fire laser beams—don't miss who seals {s_title} first!"
+        ending_line = "Zero room left in the arena! Congrats if your color won—comment Red or Blue!"
+    elif mode == "glass_floors_drop":
+        cover_text = "CAN 15 FLOORS SAVE SEED?"
+        title_opts = [
+            f"Can 15 Glass Floors Save Seed? ({s_title}) #Shorts",
+            f"2400kg Sphere vs Rainbow Glass: {s_title} #Shorts",
+            f"Heavier Drops Smash {composer_last} on {inst_short} #Shorts",
+            f"Will Little Seed Survive 2400kg? ({s_title}) #Shorts",
+            f"10kg to 2400kg Crystal Floor Test: {s_title} #Shorts",
+            f"Every Glass Crash Plays {s_title} in 60fps #Shorts",
+        ]
+        hook_line = f"Each drop gets heavier to 2400kg—don't blink, can glass save Seed on {s_title}?"
+        ending_line = "Final 2400kg drop landed! Congrats if you guessed Seed's fate—comment below!"
+    elif mode == "flag_sound_scanner":
+        cover_text = "WAIT FOR THE LAST ONE!"
+        title_opts = [
+            f"Famous Flags Sound Insane Playing {s_title} #Shorts",
+            f"Wait for the Final Country Flag! ({s_title}) #Shorts",
+            f"Laser Flag Sound Scanner on {inst_short} #Shorts",
+            f"Which Country Flag Sounds Best? ({composer_last}) #Shorts",
+            f"6 Iconic Flags Scanned to {s_title} #Shorts",
+            f"Listen to Your Country Flag Play {s_title} #Shorts",
+        ]
+        hook_line = f"Wait till the laser scans the last flag—it's playing {s_title} live!"
+        ending_line = "All flags scanned cleanly! Comment your country so we feature it in Part 2!"
+    elif mode == "exponential_rays":
+        cover_text = "EVERY BOUNCE = 5X LINES!"
+        title_opts = [
+            f"Every Bounce Multiplies 5x Rays: {s_title} #Shorts",
+            f"From 1 to 3,125 Neon Lines Playing {s_title} #Shorts",
+            f"Exponential Rainbow Lasers on {inst_short} #Shorts",
+            f"Watch 1 Ray Become Thousands ({composer_last}) #Shorts",
+            f"5x Laser Overload Playing {s_title} 60fps #Shorts",
+            f"Hypnotic Ray Sculpture Weaving {s_title} #Shorts",
+        ]
+        hook_line = f"Every bounce multiplies lines 5x—it's weaving thousands of rays to {s_title}!"
+        ending_line = "Thousands of rainbow lasers woven! Rate this geometric light sculpture 1 to 10!"
+    elif mode == "side_stealer_morph":
+        cover_text = "EVERY HIT STEALS 1 SIDE!"
+        title_opts = [
+            f"Every Hit Steals 1 Side Until Swap: {s_title} #Shorts",
+            f"Triangle Steals Circle Sides Playing {s_title} #Shorts",
+            f"Watch Two Shapes Swap Places ({composer_last}) #Shorts",
+            f"Pastel Pink Geometry Thief on {inst_short} #Shorts",
+            f"45 Stolen Sides Later They Swapped: {s_title} #Shorts",
+            f"Satisfying Side-Stealer Physics: {s_title} #Shorts",
+        ]
+        hook_line = f"It's stealing 1 side on every hit of {s_title}—wait for the full swap!"
+        ending_line = "Both shapes completely swapped places! Congrats if you named the melody!"
+    elif mode == "sierpinski_fractal":
+        cover_text = "1 TRIANGLE INTO 59,049!"
+        title_opts = [
+            f"1 Triangle Splits Into 59,049: {s_title} #Shorts",
+            f"Rainbow Fractal Math Playing {s_title} #Shorts",
+            f"Sierpinski Beat Splits on {inst_short} ({composer_last}) #Shorts",
+            f"Watch 1 Shape Become 59,049 ({s_title}) #Shorts",
+            f"Hypnotic 60fps Fractal Music: {s_title} #Shorts",
+            f"Every Beat Triples This Rainbow Fractal: {s_title} #Shorts",
+        ]
+        hook_line = f"One triangle keeps tripling—don't blink, it's racing to 59,049 on {s_title}!"
+        ending_line = "All 59,049 rainbow triangles locked in! Rate this fractal from 1 to 10!"
+    elif mode == "emotional_xylophone":
+        cover_text = "WAIT FOR BROKEN BAR #7!"
+        title_opts = [
+            f"The Cracked Xylophone Bar Nobody Plays: {s_title} #Shorts",
+            f"Bar #7 Waits Until the Last Note ({s_title}) #Shorts",
+            f"Will Cracked Bar #7 Ever Play {composer_last}? #Shorts",
+            f"Cute Xylophone Story on {inst_short}: {s_title} #Shorts",
+            f"Watch Bar #7 Finally Heal to {s_title} #Shorts",
+            f"7 Expressive Bars Playing {s_title} in 60fps #Shorts",
+        ]
+        hook_line = f"Poor cracked bar #7 isn't played once—wait till the final note of {s_title}!"
+        ending_line = "Bar #7 finally played and healed! Drop a heart in the comments for bar #7!"
     elif mode == "plinko_race":
         cover_text = "90% PICK THE WRONG DROP!" if not is_long else "WHO REACHES THE BOTTOM?"
         title_opts = [
@@ -481,6 +612,26 @@ def build_seo_aeo_description(
         pinned_comment = f"Congrats if your weapon fighter won \"{song['title']}\"! Comment 'I WON' + which weapon matchup you want next!"
     elif mode == "stickman_parkour":
         pinned_comment = f"Did you recognize \"{song['title']}\" during the 360 parkour flips? Drop the next classical track you want our runner to jump!"
+    elif mode == "fire_vs_water":
+        pinned_comment = f"Team Fire or Team Water on \"{song['title']}\"? Comment 'I WON' if your side pulled off the comeback!"
+    elif mode == "split_100_vs_speed":
+        pinned_comment = f"Did you back +100 Swarm Balls or 2x Turbo Speed on \"{song['title']}\"? Comment who won your pick!"
+    elif mode == "piano_survival":
+        pinned_comment = f"Which color survived the cracking piano keys in \"{song['title']}\"? Comment 'I WON' if your color stayed up!"
+    elif mode == "red_vs_blue_territory":
+        pinned_comment = f"Red or Blue in the No Room Left laser arena for \"{song['title']}\"? Comment your winning color!"
+    elif mode == "glass_floors_drop":
+        pinned_comment = f"Did you think the rainbow glass floors would save little Seed from 2400kg during \"{song['title']}\"? Comment YES or NO!"
+    elif mode == "flag_sound_scanner":
+        pinned_comment = f"Which country flag sounded best playing \"{song['title']}\"? Comment your country for Part 2!"
+    elif mode == "exponential_rays":
+        pinned_comment = f"Rate this 5x exponential rainbow laser sculpture for \"{song['title']}\" from 1 to 10!"
+    elif mode == "side_stealer_morph":
+        pinned_comment = f"How satisfying was that full shape swap on \"{song['title']}\"? Comment which geometry rule we should simulate next!"
+    elif mode == "sierpinski_fractal":
+        pinned_comment = f"Did you watch all the way to 59,049 rainbow triangles on \"{song['title']}\"? Rate it 1 to 10 below!"
+    elif mode == "emotional_xylophone":
+        pinned_comment = f"Drop a heart below if seeing cracked Bar #7 finally heal on \"{song['title']}\" made you smile!"
     elif mode == "plinko_race":
         pinned_comment = "Congrats if your character won the pinball drop! Comment 'I WON' + the next matchup or classical melody you want in 60fps!"
     elif mode == "marble_xylophone":
@@ -527,9 +678,23 @@ def plan_episode(
 ) -> Path:
     slot_cfg = next((s for s in DAILY_SLOTS_6 if s["slot"] == slot), DAILY_SLOTS_6[0])
     tier = duration_tier or slot_cfg["duration_tier"]
-    chosen_mode = mode or slot_cfg["mode"]
 
     registry = load_registry()
+    if mode:
+        chosen_mode = mode
+    else:
+        # Sequential Round-Robin Rotation ("cứ lần lượt thôi") so every Outlier World gets tested in order!
+        pool = SLOT_ROTATION_POOLS.get(slot, [slot_cfg["mode"]])
+        recent_modes = {r.get("mode") for r in registry[-4:]}
+        slot_counts = {
+            m: sum(1 for r in registry if r.get("mode") == m and r.get("duration_tier") == tier)
+            for m in pool
+        }
+        # Pick the first least-played mode in pool order (preferring modes not used in last 4 uploads)
+        fresh = [m for m in pool if m not in recent_modes] or list(pool)
+        min_cnt = min(slot_counts[m] for m in fresh)
+        chosen_mode = next(m for m in fresh if slot_counts[m] == min_cnt)
+
     existing_titles = [str(r.get("title") or "") for r in registry]
     song, chosen_inst, chosen_theme, seed = _choose_next_combo(
         registry,
