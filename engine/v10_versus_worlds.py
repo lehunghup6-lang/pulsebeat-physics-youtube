@@ -74,12 +74,14 @@ def simulate_fire_vs_water(
     cell_h = (box_b - box_t) / rows
 
     sparks: list[list[float]] = []
+    waves: list[list[float]] = []  # [x, y, r, max_r, life, cr, cg, cb]
     events: list[dict[str, Any]] = []
     frames: list[dict[str, Any]] = []
     done = False
     done_t = None
     shake = 0.0
     comeback_triggered = False
+    wave_phase_prev = -1
     recent_flips: list[tuple[int, int, float]] = []
 
     for fi in range(total_frames):
@@ -89,7 +91,6 @@ def simulate_fire_vs_water(
         # Advance territorial battle front on frontier border cells!
         while (not done) and t >= next_step_t:
             next_step_t += step_interval
-            # Find border cells adjacent to opposite element
             fire_c = int(np.sum(grid == 1))
             water_c = total_cells - fire_c
             if fire_c == 0 or water_c == 0:
@@ -97,23 +98,58 @@ def simulate_fire_vs_water(
                 done_t = t
                 break
 
-            # Dynamic bias curve: tug-of-war -> opponent takes scary lead (down to ~10%!) -> dramatic comeback!
+            # Multi-wave Tug-of-War curve: 5+ thrilling momentum swings -> winner pushed to 5-8 cells (near death!) -> explosive visual comeback!
+            win_c = fire_c if final_winner == 1 else water_c
             if is_long:
-                if prog < 0.36:
-                    p_win = 0.50 + 0.08 * math.sin(prog * 18.0)
-                elif prog < 0.64:
-                    # Put final_winner on the ropes (underdog tension!)
-                    p_win = 0.34 if (fire_c if final_winner == 1 else water_c) > max(6, int(total_cells * 0.14)) else 0.56
+                if prog < 0.16:
+                    p_win, ph_id = 0.72, 0
+                elif prog < 0.30:
+                    p_win, ph_id = 0.28, 1
+                elif prog < 0.44:
+                    p_win, ph_id = 0.74, 2
+                elif prog < 0.56:
+                    p_win, ph_id = 0.26, 3
+                elif prog < 0.71:
+                    # Push final_winner right to the brink of extinction (just 5-9 tiles left!)
+                    p_win = 0.14 if win_c > max(5, int(total_cells * 0.055)) else 0.54
+                    ph_id = 4
+                else:
+                    ph_id = 5
+                    if not comeback_triggered:
+                        comeback_triggered = True
+                        shake = 0.85
+                        ys_w, xs_w = np.where(grid == final_winner)
+                        ex = box_l + (float(np.mean(xs_w)) + 0.5) * cell_w if len(xs_w) else float(CX)
+                        ey = box_t + (float(np.mean(ys_w)) + 0.5) * cell_h if len(ys_w) else (box_t + box_b) * 0.5
+                        wc = (255, 168, 36) if final_winner == 1 else (36, 226, 255)
+                        waves.append([ex, ey, 28.0, 390.0, 1.0, wc[0], wc[1], wc[2]])
+                        waves.append([ex, ey, 16.0, 260.0, 0.85, 255, 240, 140])
+                        for _ in range(36):
+                            pa = float(rng.uniform(0, 2 * math.pi))
+                            sp = float(rng.uniform(220, 620))
+                            sparks.append([ex, ey, math.cos(pa) * sp, math.sin(pa) * sp - 60, 0.95, float(rng.uniform(4.5, 8.5)), wc[0], wc[1], wc[2]])
+                    p_win = 0.82 + 0.17 * ((prog - 0.71) / 0.29)
+                if ph_id != wave_phase_prev and ph_id in (1, 2, 3):
+                    wave_phase_prev = ph_id
+                    wc_p = (255, 128, 38) if (ph_id % 2 == 0 and final_winner == 1) or (ph_id % 2 == 1 and final_winner == 2) else (36, 218, 255)
+                    waves.append([float(CX), (box_t + box_b) * 0.5, 24.0, 220.0, 0.65, wc_p[0], wc_p[1], wc_p[2]])
+            else:
+                if prog < 0.28:
+                    p_win = 0.76
+                elif prog < 0.58:
+                    p_win = 0.16 if win_c > max(4, int(total_cells * 0.10)) else 0.52
                 else:
                     if not comeback_triggered:
                         comeback_triggered = True
-                        shake = 0.5
-                    # Surging comeback acceleration!
-                    p_win = 0.72 + 0.25 * ((prog - 0.64) / 0.36)
+                        shake = 0.75
+                        wc = (255, 168, 36) if final_winner == 1 else (36, 226, 255)
+                        waves.append([float(CX), (box_t + box_b) * 0.5, 24.0, 340.0, 0.95, wc[0], wc[1], wc[2]])
+                    p_win = 0.92
+            attacker_pre = final_winner if rng.random() < p_win else (3 - final_winner)
+            if prog < 0.82 and ((attacker_pre == 1 and water_c <= 5) or (attacker_pre == 2 and fire_c <= 5)):
+                attacker = 3 - attacker_pre
             else:
-                p_win = 0.52 if prog < 0.45 else 0.84
-
-            attacker = final_winner if rng.random() < p_win else (3 - final_winner)
+                attacker = attacker_pre
             defender = 3 - attacker
 
             # Gather defender cells touching an attacker neighbor
@@ -132,9 +168,11 @@ def simulate_fire_vs_water(
                         border.append((r, c))
 
             if border:
-                # Flip 1-3 cells per tick near the finale for explosive sweeping finish!
-                flips_n = 1 if prog < 0.72 else (2 if prog < 0.88 else 4)
-                if t >= target_dur - 0.4:
+                if is_long:
+                    flips_n = 2 if prog < 0.71 else (3 if prog < 0.86 else 5)
+                else:
+                    flips_n = 2 if prog < 0.60 else 4
+                if t >= target_dur - 0.45:
                     flips_n = len(border)
                 rng.shuffle(border)
                 for r, c in border[:flips_n]:
@@ -190,6 +228,13 @@ def simulate_fire_vs_water(
         recent_flips = new_flips
         shake = max(0.0, shake - DT * 4.5)
         sparks = _update_sparks(sparks, DT)
+        new_wv = []
+        for wv in waves:
+            wv[2] += (wv[3] - wv[2]) * min(1.0, DT * 6.5)
+            wv[4] -= DT * 1.45
+            if wv[4] > 0:
+                new_wv.append(wv)
+        waves = new_wv
 
         win_name = "FIRE" if fire_c >= water_c else "WATER"
         lead_name = "FIRE" if fire_c >= water_c else "WATER"
@@ -202,6 +247,7 @@ def simulate_fire_vs_water(
             "flips": list(recent_flips),
             "fire_c": fire_c,
             "water_c": water_c,
+            "waves": [w.copy() for w in waves],
             "t": t,
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
@@ -289,6 +335,14 @@ def render_world_fire_water(canvas: np.ndarray, glow: np.ndarray, st: dict[str, 
 
     cv2.rectangle(canvas, (int(bl + ox), int(bt + oy)), (int(br + ox), int(bb + oy)), (215, 226, 245), 5)
 
+    # Expanding pure-visual comeback shockwave rings clipped cleanly inside grid!
+    for wx_s, wy_s, r_s, _mr, life_s, cr, cg, cb in st.get("waves", []):
+        sxi, syi, ri_s = int(wx_s + ox), int(wy_s + oy), max(6, int(r_s))
+        cw_s = (int(cr * life_s), int(cg * life_s), int(cb * life_s))
+        if bt + ri_s <= syi <= bb - ri_s and bl + ri_s <= sxi <= br - ri_s:
+            cv2.circle(glow, (int(sxi * S), int(syi * S)), max(4, int(ri_s * S)), cw_s, 3, cv2.LINE_AA)
+            cv2.circle(canvas, (sxi, syi), ri_s, cw_s, max(2, int(7 * life_s)), cv2.LINE_AA)
+
     # Tug-of-war live progress bar right underneath arena!
     fc, wc = st["fire_c"], st["water_c"]
     tot = max(1, fc + wc)
@@ -323,7 +377,7 @@ def simulate_split_100_vs_speed(
     rng = np.random.default_rng(seed)
 
     n_floors = 12 if is_long else 6
-    base_hps = [int(68 * (1.42 ** i)) for i in range(n_floors)] if is_long else [int(14 * (1.42 ** i)) for i in range(n_floors)]
+    base_hps = [int(65 * (1.28 ** i)) for i in range(n_floors)] if is_long else [int(14 * (1.30 ** i)) for i in range(n_floors)]
     l_box = (64.0, CX - 18.0, 480.0, 1510.0)
     r_box = (CX + 18.0, float(W - 64), 480.0, 1510.0)
     floor_h = 62.0 if is_long else 115.0
@@ -345,33 +399,38 @@ def simulate_split_100_vs_speed(
     l_floors = _make_floors(l_box[0], l_box[1])
     r_floors = _make_floors(r_box[0], r_box[1])
 
-    # Left lane starts with 4 balls and spawns more on EVERY broken floor (+4..+12 -> up to 90 balls!)
+    # Left lane starts with 5 balls and spawns more on EVERY broken floor (+6..+10 -> up to 95 balls!)
     l_balls = [
-        {"x": (l_box[0] + l_box[1]) * 0.5 + (i - 1.5) * 45, "y": 640.0, "vx": float(rng.uniform(-260, 260)), "vy": 520.0}
-        for i in range(4)
+        {"x": (l_box[0] + l_box[1]) * 0.5 + (i - 2.0) * 42, "y": 640.0, "vx": float(rng.uniform(-260, 260)), "vy": 520.0}
+        for i in range(5)
     ]
     # Right lane has 1 blazing Turbo Hero Ball whose speed & damage multiply on every broken floor!
     r_ball = {
         "x": (r_box[0] + r_box[1]) * 0.5, "y": 640.0,
-        "vx": 420.0, "vy": 920.0, "speed_mult": 1.45, "dmg": 11 if is_long else 6, "trail": [],
+        "vx": 420.0, "vy": 920.0, "speed_mult": 1.65, "dmg": 14 if is_long else 7, "trail": [],
     }
-    # Slight random tuning so BOTH Swarm and Speed stay neck-and-neck and either side can win!
-    swarm_dmg = 2 if (seed % 2 == 0) else 1
-    speed_boost = 1.32 if (seed % 2 == 1) else 1.24
+    speed_boost = 1.24 if is_long else 1.28
 
     max_dur = 48.0 if is_long else 6.8
     max_frames = int(round(max_dur * FPS))
     finale_end_frame = max_frames
     winner = None
     win_t = None
+    final_winner_side = 0 if (seed % 2 == 0) else 1  # 0=SWARM, 1=2X SPEED
+    desired_side = 1 - final_winner_side
+    next_swing_t = 4.2 if is_long else 1.15
+    late_surge_done = False
+    l_surge_t = 0.0
+    r_surge_t = 0.0
     note_idx = 0
     last_note_t = -1.0
     min_note_gap = 0.12 if is_long else 0.08
     shake = 0.0
     sparks: list[list[float]] = []
+    waves: list[list[float]] = []
     events: list[dict[str, Any]] = []
     frames: list[dict[str, Any]] = []
-    gravity = 1280.0
+    gravity = 1320.0
     br_l = 12.0
     br_r = 25.0
 
@@ -387,9 +446,52 @@ def simulate_split_100_vs_speed(
         if fi >= finale_end_frame:
             break
         t = fi * DT
+        target_finish_t = 44.5 if is_long else 5.8
+        prog = min(1.0, t / max(1.0, target_finish_t))
 
         l_top_idx = next((i for i, fl in enumerate(l_floors) if fl["alive"]), n_floors)
         r_top_idx = next((i for i, fl in enumerate(r_floors) if fl["alive"]), n_floors)
+
+        # Alternating lead-swap momentum surges so SWARM & 2X SPEED constantly overtake each other down to Floor #12!
+        if winner is None:
+            if (not late_surge_done) and prog >= 0.78:
+                late_surge_done = True
+                desired_side = final_winner_side
+                if desired_side == 0:
+                    l_surge_t = 4.5 if is_long else 1.2
+                    waves.append([(l_box[0] + l_box[1]) * 0.5, l_floors[min(l_top_idx, n_floors - 1)]["y1"], 24.0, 210.0, 0.92, 34, 224, 255])
+                else:
+                    r_surge_t = 4.5 if is_long else 1.2
+                    waves.append([r_ball["x"], r_ball["y"], 24.0, 210.0, 0.92, 255, 214, 48])
+                shake = 0.72
+            elif (not late_surge_done) and t >= next_swing_t:
+                next_swing_t = t + (float(rng.uniform(4.4, 5.6)) if is_long else float(rng.uniform(1.05, 1.30)))
+                desired_side = 0 if l_top_idx <= r_top_idx else 1
+                if desired_side == 0:
+                    l_surge_t = 2.6 if is_long else 0.75
+                    waves.append([(l_box[0] + l_box[1]) * 0.5, l_floors[min(l_top_idx, n_floors - 1)]["y1"], 20.0, 150.0, 0.65, 34, 214, 255])
+                else:
+                    r_surge_t = 2.6 if is_long else 0.75
+                    waves.append([r_ball["x"], r_ball["y"], 20.0, 150.0, 0.65, 255, 118, 152])
+
+        # Adaptive real-time damage scaling so BOTH sides reach Floor #12 neck-and-neck around target_finish_t!
+        exp_floor = prog * (n_floors - 0.15)
+        l_behind = exp_floor - l_top_idx
+        r_behind = exp_floor - r_top_idx
+        l_mul = 1.0 + max(-0.55, min(2.4, l_behind * 0.95)) + (0.65 if desired_side == 0 else -0.25)
+        r_mul = 1.0 + max(-0.55, min(2.4, r_behind * 0.95)) + (0.65 if desired_side == 1 else -0.25)
+        if l_top_idx >= r_top_idx + 2:
+            l_mul *= 0.35
+            r_mul *= 1.65
+        elif r_top_idx >= l_top_idx + 2:
+            r_mul *= 0.35
+            l_mul *= 1.65
+        # Keep Floor #12 dramatic until at least 86% target time!
+        if prog < 0.86:
+            if l_top_idx >= n_floors - 1:
+                l_mul = 0.12
+            if r_top_idx >= n_floors - 1:
+                r_mul = 0.12
 
         for _ in range(sub_steps):
             # --- LEFT LANE: SWARM BALLS ---
@@ -413,11 +515,14 @@ def simulate_split_100_vs_speed(
                     b["vy"] = -float(rng.uniform(440, 660))
                     b["vx"] += float(rng.uniform(-90, 90))
                     if l_cur is not None and l_cur["alive"]:
-                        l_cur["hp"] -= swarm_dmg
+                        dmg_l = max(1, int(round(1.6 * l_mul)))
+                        if l_top_idx == n_floors - 1 and prog < 0.88:
+                            l_cur["hp"] = max(25, l_cur["hp"] - dmg_l)
+                        else:
+                            l_cur["hp"] -= dmg_l
                         l_cur["flash"] = 1.0
                         if l_cur["hp"] <= 0:
                             l_cur["alive"] = False
-                            # Spawn more swarm balls on every broken floor!
                             add_n = min(10, 95 - len(l_balls))
                             for _ in range(max(0, add_n)):
                                 l_balls.append({
@@ -446,8 +551,8 @@ def simulate_split_100_vs_speed(
 
             # --- RIGHT LANE: 2x TURBO SPEED BALL ---
             r_cur = r_floors[r_top_idx] if r_top_idx < n_floors else None
-            sm = min(4.2, r_ball["speed_mult"])
-            r_ball["vy"] = min(1850.0, r_ball["vy"] + gravity * sm * sub_dt)
+            sm = min(4.6, r_ball["speed_mult"] * (1.28 if r_surge_t > 0 else 1.0))
+            r_ball["vy"] = min(1950.0, r_ball["vy"] + gravity * sm * sub_dt)
             r_ball["x"] += r_ball["vx"] * sub_dt
             r_ball["y"] += r_ball["vy"] * sub_dt
             if r_ball["x"] - br_r < r_box[0]:
@@ -464,7 +569,11 @@ def simulate_split_100_vs_speed(
                 r_ball["y"] = rf_y - br_r
                 r_ball["vy"] = -min(1380.0, 560.0 * sm)
                 if r_cur is not None and r_cur["alive"]:
-                    r_cur["hp"] -= int(round(r_ball["dmg"]))
+                    dmg_r = max(3, int(round(r_ball["dmg"] * r_mul)))
+                    if r_top_idx == n_floors - 1 and prog < 0.88:
+                        r_cur["hp"] = max(25, r_cur["hp"] - dmg_r)
+                    else:
+                        r_cur["hp"] -= dmg_r
                     r_cur["flash"] = 1.0
                     if len(sparks) < 180:
                         for _ in range(5):
@@ -475,7 +584,7 @@ def simulate_split_100_vs_speed(
                     if r_cur["hp"] <= 0:
                         r_cur["alive"] = False
                         r_ball["speed_mult"] = min(64.0, r_ball["speed_mult"] * speed_boost)
-                        r_ball["dmg"] = min(140, int(round(r_ball["dmg"] * 1.48)) + 2)
+                        r_ball["dmg"] = min(180, int(round(r_ball["dmg"] * 1.32)) + 3)
                         r_top_idx += 1
                         r_cur = r_floors[r_top_idx] if r_top_idx < n_floors else None
                         shake = max(shake, 0.45)
@@ -494,9 +603,15 @@ def simulate_split_100_vs_speed(
                         note_idx += 1
                         last_note_t = t
 
-        # Escalate naturally if nearing max_dur so EVERY race has a real winner!
-        if winner is None and t >= (45.2 if is_long else 5.5):
-            winner = "SWARM" if l_top_idx >= r_top_idx else "2X SPEED"
+        # Escalate naturally if nearing max_dur so EVERY race finishes cleanly on Floor #12!
+        if winner is None and t >= (45.2 if is_long else 5.85):
+            winner = "SWARM" if final_winner_side == 0 else "2X SPEED"
+            if winner == "SWARM":
+                for fl in l_floors:
+                    fl["alive"] = False
+            else:
+                for fl in r_floors:
+                    fl["alive"] = False
             win_t = t
             shake = 1.0
             finale_end_frame = min(max_frames, fi + int(round((2.2 if is_long else 1.2) * FPS)))
@@ -508,8 +623,17 @@ def simulate_split_100_vs_speed(
             r_ball["trail"].pop(0)
         for fl in l_floors + r_floors:
             fl["flash"] = max(0.0, fl["flash"] - DT * 6.0)
+        l_surge_t = max(0.0, l_surge_t - DT)
+        r_surge_t = max(0.0, r_surge_t - DT)
         shake = max(0.0, shake - DT * 4.5)
         sparks = _update_sparks(sparks, DT)
+        new_wv = []
+        for wv in waves:
+            wv[2] += (wv[3] - wv[2]) * min(1.0, DT * 7.2)
+            wv[4] -= DT * 1.55
+            if wv[4] > 0:
+                new_wv.append(wv)
+        waves = new_wv
 
         done = winner is not None
         frames.append({
@@ -517,8 +641,10 @@ def simulate_split_100_vs_speed(
             "l_floors": [(fl["x1"], fl["y1"], fl["x2"], fl["y2"], fl["hp"], fl["col"], fl["flash"]) for fl in l_floors if fl["alive"]],
             "r_floors": [(fl["x1"], fl["y1"], fl["x2"], fl["y2"], fl["hp"], fl["col"], fl["flash"]) for fl in r_floors if fl["alive"]],
             "l_balls": [(b["x"], b["y"]) for b in l_balls],
-            "r_ball": (r_ball["x"], r_ball["y"], r_ball["vx"], r_ball["vy"], r_ball["speed_mult"], list(r_ball["trail"])),
+            "r_ball": (r_ball["x"], r_ball["y"], r_ball["vx"], r_ball["vy"], r_ball["speed_mult"], list(r_ball["trail"]), r_surge_t > 0),
             "l_cnt": len(l_balls),
+            "l_surge": l_surge_t > 0,
+            "waves": [w.copy() for w in waves],
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": done,
@@ -572,11 +698,13 @@ def simulate_split_100_vs_speed(
 def render_world_split_speed(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any], ox: int, oy: int) -> None:
     S = 0.25
     lb, rb = st["l_box"], st["r_box"]
-    # Dual split-screen chambers + top lane headers
-    cv2.rectangle(canvas, (int(lb[0] + ox), int(lb[2] + oy)), (int(lb[1] + ox), int(lb[3] + oy)), (38, 195, 245), 4)
-    cv2.rectangle(canvas, (int(rb[0] + ox), int(rb[2] + oy)), (int(rb[1] + ox), int(rb[3] + oy)), (255, 82, 128), 4)
+    # Dual split-screen chambers + glowing surge border & top lane headers
+    lc_box = (255, 224, 68) if st.get("l_surge") else (38, 195, 245)
+    rx, ry, rvx, rvy, sm, rtr, r_sur = st["r_ball"]
+    rc_box = (255, 224, 68) if r_sur else (255, 82, 128)
+    cv2.rectangle(canvas, (int(lb[0] + ox), int(lb[2] + oy)), (int(lb[1] + ox), int(lb[3] + oy)), lc_box, 5 if st.get("l_surge") else 4)
+    cv2.rectangle(canvas, (int(rb[0] + ox), int(rb[2] + oy)), (int(rb[1] + ox), int(rb[3] + oy)), rc_box, 5 if r_sur else 4)
     cv2.putText(canvas, f"+{st['l_cnt']} BALLS", (int(lb[0] + 105 + ox), int(lb[2] - 14 + oy)), cv2.FONT_HERSHEY_DUPLEX, 0.92, (82, 228, 255), 2, cv2.LINE_AA)
-    rx, ry, rvx, rvy, sm, rtr = st["r_ball"]
     cv2.putText(canvas, f"{int(round(sm))}x SPEED", (int(rb[0] + 115 + ox), int(rb[2] - 14 + oy)), cv2.FONT_HERSHEY_DUPLEX, 0.92, (255, 118, 152), 2, cv2.LINE_AA)
 
     # Numbered Rainbow HP Floors in both chambers!
@@ -598,13 +726,22 @@ def render_world_split_speed(canvas: np.ndarray, glow: np.ndarray, st: dict[str,
         cv2.circle(canvas, (bxi, byi), 11, (34, 214, 255), -1, cv2.LINE_AA)
         cv2.circle(canvas, (bxi, byi), 5, (240, 252, 255), -1, cv2.LINE_AA)
 
-    # Right Expressive 2x Speed Hero Ball!
+    # Right Expressive 2x Speed Hero Ball + surge shockwaves!
+    for wx_s, wy_s, r_s, _mr, life_s, cr, cg, cb in st.get("waves", []):
+        sxi, syi, ri_s = int(wx_s + ox), int(wy_s + oy), max(6, int(r_s))
+        cw_s = (int(cr * life_s), int(cg * life_s), int(cb * life_s))
+        if 480 + ri_s <= syi <= 1510 - ri_s:
+            cv2.circle(canvas, (sxi, syi), ri_s, cw_s, max(2, int(5 * life_s)), cv2.LINE_AA)
     for i in range(1, len(rtr)):
         a = (i / len(rtr)) ** 1.5
-        cv2.line(canvas, (int(rtr[i - 1][0] + ox), int(rtr[i - 1][1] + oy)), (int(rtr[i][0] + ox), int(rtr[i][1] + oy)), (int(255 * a), int(92 * a), int(132 * a)), max(3, int(18 * a)), cv2.LINE_AA)
+        tc_r = (255, 218, 52) if r_sur else (255, 92, 132)
+        cv2.line(canvas, (int(rtr[i - 1][0] + ox), int(rtr[i - 1][1] + oy)), (int(rtr[i][0] + ox), int(rtr[i][1] + oy)), (int(tc_r[0] * a), int(tc_r[1] * a), int(tc_r[2] * a)), max(3, int(18 * a)), cv2.LINE_AA)
+    if r_sur:
+        cv2.circle(glow, (int((rx + ox) * S), int((ry + oy) * S)), max(6, int(44 * S)), (255, 214, 48), -1, cv2.LINE_AA)
+        cv2.circle(canvas, (int(rx + ox), int(ry + oy)), 38, (255, 224, 68), 4, cv2.LINE_AA)
     draw_character_orb(
         canvas, glow, rx + ox, ry + oy, 26.0, (255, 86, 128),
-        vx=rvx, vy=rvy, mood="happy" if st["winner"] == "2X SPEED" else ("rage" if sm >= 2.2 else "normal"),
+        vx=rvx, vy=rvy, mood="happy" if st["winner"] == "2X SPEED" else ("rage" if (sm >= 2.2 or r_sur) else "normal"),
         skin="flame", crown=(st["winner"] == "2X SPEED"), sunglasses=(st["winner"] == "2X SPEED"),
     )
 
@@ -664,8 +801,12 @@ def simulate_piano_survival(
     note_idx = 0
     last_note_t = -1.0
     min_note_gap = 0.13 if is_long else 0.085
+    # Scheduled escalating key shatter timeline -> guarantees nail-biting 44-47s finale on 50s (and 5.5-6.5s on 6s)!
+    shatter_schedule = [7.0, 13.5, 20.0, 26.5, 33.0, 39.2, 44.2] if is_long else [0.85, 1.65, 2.45, 3.25, 4.05, 4.75, 5.35]
+    elim_unlock_times = [15.5, 29.0, 42.8] if is_long else [2.1, 3.7, 5.15]
     shake = 0.0
     sparks: list[list[float]] = []
+    waves: list[list[float]] = []
     events: list[dict[str, Any]] = []
     frames: list[dict[str, Any]] = []
 
@@ -678,12 +819,22 @@ def simulate_piano_survival(
         t = fi * DT
         alive_racers = [b for b in racers if b["alive"]]
         alive_keys = [k for k in keys if k["alive"]]
+        eliminated_cnt = 4 - len(alive_racers)
+        keys_broken = n_keys - len(alive_keys)
+        can_break_key = keys_broken < len(shatter_schedule) and t >= shatter_schedule[keys_broken]
+        can_elim_now = eliminated_cnt < len(elim_unlock_times) and t >= elim_unlock_times[eliminated_cnt]
 
         for _ in range(sub_steps):
             for b in racers:
                 if not b["alive"]:
                     continue
                 b["vy"] = min(1100.0, b["vy"] + gravity * sub_dt)
+                # Smart survival steering: characters frantically dodge broken gaps toward remaining piano keys!
+                if alive_keys and b["y"] > 960.0 and (not can_elim_now or len(alive_racers) == 1):
+                    near_k = min(alive_keys, key=lambda kk: abs(((kk["x1"] + kk["x2"]) * 0.5) - b["x"]))
+                    kx_tgt = (near_k["x1"] + near_k["x2"]) * 0.5
+                    b["vx"] += (kx_tgt - b["x"]) * 3.8 * sub_dt
+                    b["vx"] = max(-420.0, min(420.0, b["vx"]))
                 b["x"] += b["vx"] * sub_dt
                 b["y"] += b["vy"] * sub_dt
                 if b["x"] - ball_r < box_l:
@@ -699,53 +850,89 @@ def simulate_piano_survival(
                     k_obj = keys[ki]
                     if k_obj["alive"]:
                         b["y"] = key_y - ball_r
-                        b["vy"] = -float(rng.uniform(760, 920))
-                        b["vx"] = float(rng.uniform(-340, 340))
+                        b["vy"] = -float(rng.uniform(760, 900))
+                        # Bounce toward another alive key (or dramatic edge duel when only 2 keys left!)
+                        if alive_keys:
+                            pick_k = alive_keys[int(rng.integers(0, len(alive_keys)))]
+                            kx_t = (pick_k["x1"] + pick_k["x2"]) * 0.5
+                            b["vx"] = max(-380.0, min(380.0, (kx_t - b["x"]) * 1.15 + float(rng.uniform(-110, 110))))
+                        else:
+                            b["vx"] = float(rng.uniform(-320, 320))
                         b["squash"] = 0.25
                         b["wince_t"] = 0.12
                         k_obj["flash"] = 1.0
-                        # Crack keys progressively (never crack the final surviving key once 1 winner remains!)
+                        # Crack keys smoothly; only allow actual shatter once schedule unlocks (prevents premature 20s ending!)
                         if winner is None and len([kk for kk in keys if kk["alive"]]) > 1:
-                            # Pace cracking smoothly across 50s
-                            crack_prob = 0.45 if is_long else 1.0
-                            if rng.random() < crack_prob:
+                            if can_break_key:
                                 k_obj["hp"] -= 1
                                 if k_obj["hp"] <= 0:
                                     k_obj["alive"] = False
-                                    shake = max(shake, 0.5)
+                                    can_break_key = False
+                                    shake = max(shake, 0.58)
                                     kx_m = (k_obj["x1"] + k_obj["x2"]) * 0.5
-                                    for _ in range(18):
+                                    waves.append([kx_m, key_y + 40.0, 20.0, 165.0, 0.78, 255, 76, 98])
+                                    for _ in range(22):
                                         pa = float(rng.uniform(0, 2 * math.pi))
-                                        sp = float(rng.uniform(140, 480))
+                                        sp = float(rng.uniform(140, 500))
                                         sc = k_obj["col"]
                                         sparks.append([kx_m, key_y + 50, math.cos(pa) * sp, math.sin(pa) * sp - 120, 0.9, float(rng.uniform(4.5, 9.0)), sc[0], sc[1], sc[2]])
+                            elif k_obj["hp"] > 1 and rng.random() < 0.22:
+                                # Visually pre-crack keys down to 1 HP (glowing danger state!) before snapping!
+                                k_obj["hp"] -= 1
                         if t - last_note_t >= min_note_gap:
                             events.append({"t": t, "kind": "bounce", "ring": ki, "x": b["x"], "y": key_y, "note": notes[note_idx % len(notes)], "beat_accent": (note_idx % 4 == 0), "finale": False})
                             note_idx += 1
                             last_note_t = t
 
-                # Eliminated if falling past shattered piano keys!
-                if b["y"] > 1580.0 and winner is None:
-                    b["alive"] = False
-                    shake = max(shake, 0.55)
-                    alive_now = [r_b for r_b in racers if r_b["alive"]]
-                    if len(alive_now) == 1:
-                        winner = alive_now[0]
-                        win_t = t
-                        shake = 1.0
-                        finale_end_frame = min(max_frames, fi + int(round((2.2 if is_long else 1.2) * FPS)))
-                        events.append({"t": t, "kind": "shatter", "ring": 7, "x": winner["x"], "y": winner["y"], "note": notes[note_idx % len(notes)], "beat_accent": True, "finale": True})
-                        note_idx += 1
-                        for k_s in range(85):
-                            pa = float(rng.uniform(0, 2 * math.pi))
-                            sp = float(rng.uniform(180, 740))
-                            pc = palette[k_s % len(palette)]
-                            sparks.append([winner["x"], winner["y"], math.cos(pa) * sp, math.sin(pa) * sp - 140, 1.0, float(rng.uniform(4.5, 9.0)), pc[0], pc[1], pc[2]])
+                # Eliminated if falling past shattered piano keys! (Rescue-bounce if before next scheduled elim window!)
+                if b["y"] > 1520.0 and winner is None:
+                    if not can_elim_now and alive_keys:
+                        # Dramatic last-millisecond ledge save back onto surviving piano key!
+                        safe_k = alive_keys[0]
+                        b["y"] = key_y - ball_r - 10.0
+                        b["vy"] = -860.0
+                        b["vx"] = (((safe_k["x1"] + safe_k["x2"]) * 0.5) - b["x"]) * 1.4
+                        b["wince_t"] = 0.25
+                    else:
+                        b["alive"] = False
+                        can_elim_now = False
+                        shake = max(shake, 0.65)
+                        waves.append([b["x"], 1490.0, 20.0, 155.0, 0.80, b["col"][0], b["col"][1], b["col"][2]])
+                        alive_now = [r_b for r_b in racers if r_b["alive"]]
+                        if len(alive_now) == 1:
+                            winner = alive_now[0]
+                            win_t = t
+                            shake = 1.0
+                            finale_end_frame = min(max_frames, fi + int(round((2.2 if is_long else 1.2) * FPS)))
+                            events.append({"t": t, "kind": "shatter", "ring": 7, "x": winner["x"], "y": winner["y"], "note": notes[note_idx % len(notes)], "beat_accent": True, "finale": True})
+                            note_idx += 1
+                            for k_s in range(85):
+                                pa = float(rng.uniform(0, 2 * math.pi))
+                                sp = float(rng.uniform(180, 740))
+                                pc = palette[k_s % len(palette)]
+                                sparks.append([winner["x"], winner["y"], math.cos(pa) * sp, math.sin(pa) * sp - 140, 1.0, float(rng.uniform(4.5, 9.0)), pc[0], pc[1], pc[2]])
 
-        # Force dramatic late elimination if >1 survivor remains near end of 50s/6s
-        if winner is None and t >= (44.8 if is_long else 5.4):
+            # Lively mid-air bumping between survivors fighting for shrinking piano real estate!
+            alive_list = [r_b for r_b in racers if r_b["alive"]]
+            for i_a in range(len(alive_list)):
+                for j_a in range(i_a + 1, len(alive_list)):
+                    ba, bb_r = alive_list[i_a], alive_list[j_a]
+                    dx, dy = bb_r["x"] - ba["x"], bb_r["y"] - ba["y"]
+                    d_ab = math.hypot(dx, dy)
+                    if 0.01 < d_ab < ball_r * 2.0:
+                        nx, ny = dx / d_ab, dy / d_ab
+                        ov = (ball_r * 2.0 - d_ab) * 0.52
+                        ba["x"] -= nx * ov
+                        bb_r["x"] += nx * ov
+                        ba["vx"] -= nx * 240.0
+                        bb_r["vx"] += nx * 240.0
+                        ba["squash"] = 0.22
+                        bb_r["squash"] = 0.22
+
+        # Force dramatic final-key elimination if >1 survivor remains near end of 50s/6s
+        if winner is None and t >= (44.8 if is_long else 5.45):
             alive_now = [r_b for r_b in racers if r_b["alive"]]
-            winner = alive_now[0] if alive_now else racers[0]
+            winner = alive_now[seed % len(alive_now)] if alive_now else racers[0]
             for r_b in racers:
                 if r_b is not winner:
                     r_b["alive"] = False
@@ -766,6 +953,13 @@ def simulate_piano_survival(
             k_obj["flash"] = max(0.0, k_obj["flash"] - DT * 6.0)
         shake = max(0.0, shake - DT * 4.5)
         sparks = _update_sparks(sparks, DT)
+        new_wv = []
+        for wv in waves:
+            wv[2] += (wv[3] - wv[2]) * min(1.0, DT * 7.2)
+            wv[4] -= DT * 1.55
+            if wv[4] > 0:
+                new_wv.append(wv)
+        waves = new_wv
 
         done = winner is not None
         alive_cnt = sum(1 for r_b in racers if r_b["alive"])
@@ -781,6 +975,8 @@ def simulate_piano_survival(
         frames.append({
             "keys": [(k["x1"], k["x2"], key_y, key_h, k["hp"], k["max_hp"], k["col"], k["flash"]) for k in keys if k["alive"]],
             "balls": b_snaps,
+            "waves": [w.copy() for w in waves],
+            "t": t,
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": done,
@@ -832,15 +1028,16 @@ def simulate_piano_survival(
 
 def render_world_piano_survival(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any], ox: int, oy: int) -> None:
     S = 0.25
-    # Glossy white/colored Piano Keys with dramatic glowing crack lines as HP drops!
+    # Glossy white/colored Piano Keys with crimson danger pulse & jagged cracks when nearing break!
+    t_now = st.get("t", 0.0)
     for x1, x2, ky, kh, hp, mhp, col, fl in st["keys"]:
         p1, p2 = (int(x1 + ox), int(ky + oy)), (int(x2 + ox), int(ky + kh + oy))
-        base = (242, 246, 255) if fl < 0.15 else tuple(min(255, int(col[k] * 0.7 + 75)) for k in range(3))
+        danger = (hp <= 1) and (not st["done"])
+        pulse_r = 0.5 + 0.5 * math.sin(t_now * 16.0) if danger else 0.0
+        base = (255, int(195 - 55 * pulse_r), int(195 - 55 * pulse_r)) if danger else ((242, 246, 255) if fl < 0.15 else tuple(min(255, int(col[k] * 0.7 + 75)) for k in range(3)))
         cv2.rectangle(canvas, p1, p2, base, -1)
-        # Colored front tip cap
-        cv2.rectangle(canvas, (p1[0], p2[1] - 32), p2, col, -1)
-        cv2.rectangle(canvas, p1, p2, (28, 36, 56), 3)
-        # Draw jagged crack lines proportional to damage!
+        cv2.rectangle(canvas, (p1[0], p2[1] - 32), p2, (245, 52, 72) if danger else col, -1)
+        cv2.rectangle(canvas, p1, p2, (255, 72, 88) if danger else (28, 36, 56), 4 if danger else 3)
         dmg_ratio = 1.0 - (hp / max(1, mhp))
         if dmg_ratio > 0.15:
             mx = (p1[0] + p2[0]) // 2
@@ -849,8 +1046,12 @@ def render_world_piano_survival(canvas: np.ndarray, glow: np.ndarray, st: dict[s
                 pts.extend([(mx - 16, p1[1] + 175), (mx + 10, p2[1] - 35)])
             for i in range(1, len(pts)):
                 cv2.line(canvas, pts[i - 1], pts[i], (220, 32, 62), 4, cv2.LINE_AA)
-        if fl > 0.2:
-            cv2.rectangle(glow, (int(p1[0] * S), int(p1[1] * S)), (int(p2[0] * S), int(p2[1] * S)), col, -1)
+        if fl > 0.2 or danger:
+            cv2.rectangle(glow, (int(p1[0] * S), int(p1[1] * S)), (int(p2[0] * S), int(p2[1] * S)), (255, 68, 86) if danger else col, -1)
+
+    for wx_s, wy_s, r_s, _mr, life_s, cr, cg, cb in st.get("waves", []):
+        sxi, syi, ri_s = int(wx_s + ox), int(wy_s + oy), max(6, int(r_s))
+        cv2.circle(canvas, (sxi, syi), ri_s, (int(cr * life_s), int(cg * life_s), int(cb * life_s)), max(2, int(5 * life_s)), cv2.LINE_AA)
 
     for bx, by, br, bcol, bvx, bvy, bskin, bmood, bsq, bcrown, bshades, tr in st["balls"]:
         for i in range(1, len(tr)):
@@ -885,15 +1086,20 @@ def simulate_red_vs_blue_territory(
     total_frames = int(round((target_dur + end_pad) * FPS))
 
     racers = [
-        {"name": "RED", "skin": "flame", "col": (255, 62, 78), "pole": (CX - arena_r, float(CY)), "x": CX - 120.0, "y": CY - 80.0, "vx": 920.0, "vy": 780.0, "rays": [], "wince": 0.0},
-        {"name": "BLUE", "skin": "frost", "col": (38, 178, 255), "pole": (CX + arena_r, float(CY)), "x": CX + 120.0, "y": CY + 80.0, "vx": -890.0, "vy": -810.0, "rays": [], "wince": 0.0},
+        {"name": "RED", "skin": "flame", "col": (255, 62, 78), "pole": (CX - arena_r, float(CY)), "x": CX - 120.0, "y": CY - 80.0, "vx": 920.0, "vy": 780.0, "rays": [], "wince": 0.0, "hyper_t": 0.0},
+        {"name": "BLUE", "skin": "frost", "col": (38, 178, 255), "pole": (CX + arena_r, float(CY)), "x": CX + 120.0, "y": CY + 80.0, "vx": -890.0, "vy": -810.0, "rays": [], "wince": 0.0, "hyper_t": 0.0},
     ]
     note_idx = 0
     last_note_t = -1.0
     min_note_gap = 0.12 if is_long else 0.08
     done = False
     shake = 0.0
+    final_win_idx = seed % 2
+    hyper_idx = 1 - final_win_idx
+    next_wave_t = 4.2 if is_long else 1.25
+    late_twist_done = False
     sparks: list[list[float]] = []
+    waves: list[list[float]] = []
     events: list[dict[str, Any]] = []
     frames: list[dict[str, Any]] = []
 
@@ -903,14 +1109,43 @@ def simulate_red_vs_blue_territory(
 
     for fi in range(total_frames):
         t = fi * DT
+        prog = min(1.0, t / max(1.0, target_dur))
         if not done and t >= target_dur:
             done = True
             shake = 0.95
             events.append({"t": t, "kind": "shatter", "ring": 7, "x": float(CX), "y": float(CY), "note": notes[note_idx % len(notes)], "beat_accent": True, "finale": True})
             note_idx += 1
 
+        # Alternating Hyper-Fire Momentum Waves -> guarantees 5-8 thrilling lead swaps + razor-close late comeback!
         if not done:
+            r_now, b_now = len(racers[0]["rays"]), len(racers[1]["rays"])
+            # Auto-cut hyper early once surging orb pulls cleanly ahead so control trades rapidly back & forth!
+            lead_cap = 7 if is_long else 3
+            if racers[0]["hyper_t"] > 0 and (r_now - b_now) >= lead_cap and prog < 0.85:
+                racers[0]["hyper_t"] = 0.0
+            if racers[1]["hyper_t"] > 0 and (b_now - r_now) >= lead_cap and prog < 0.85:
+                racers[1]["hyper_t"] = 0.0
+
+            if (not late_twist_done) and prog >= 0.78:
+                late_twist_done = True
+                trail_i = 0 if r_now <= b_now else 1
+                hyper_idx = trail_i
+                racers[1 - trail_i]["hyper_t"] = 0.0
+                racers[trail_i]["hyper_t"] = 5.5 if is_long else 1.25
+                shake = 0.72
+                tc_h = racers[trail_i]["col"]
+                waves.append([racers[trail_i]["x"], racers[trail_i]["y"], 24.0, 230.0, 0.95, 255, 218, 48])
+                waves.append([racers[trail_i]["x"], racers[trail_i]["y"], 16.0, 165.0, 0.80, tc_h[0], tc_h[1], tc_h[2]])
+            elif (not late_twist_done) and t >= next_wave_t:
+                next_wave_t = t + (float(rng.uniform(3.6, 4.6)) if is_long else float(rng.uniform(0.95, 1.15)))
+                hyper_idx = 0 if r_now <= b_now else 1
+                racers[1 - hyper_idx]["hyper_t"] = 0.0
+                racers[hyper_idx]["hyper_t"] = 3.4 if is_long else 1.05
+                tc_h = racers[hyper_idx]["col"]
+                waves.append([racers[hyper_idx]["x"], racers[hyper_idx]["y"], 22.0, 155.0, 0.65, tc_h[0], tc_h[1], tc_h[2]])
+
             for idx, b in enumerate(racers):
+                is_hyper = b["hyper_t"] > 0.0
                 b["x"] += b["vx"] * DT
                 b["y"] += b["vy"] * DT
                 dx, dy = b["x"] - CX, b["y"] - CY
@@ -923,12 +1158,16 @@ def simulate_red_vs_blue_territory(
                     b["vx"] = b["vx"] - 2.0 * dot * nx + float(rng.uniform(-90, 90))
                     b["vy"] = b["vy"] - 2.0 * dot * ny + float(rng.uniform(-90, 90))
                     spd = math.hypot(b["vx"], b["vy"])
-                    tgt = 1720.0 if is_long else 2250.0
+                    base_s = 1620.0 if is_long else 2100.0
+                    tgt = base_s * (1.36 if is_hyper else 0.90)
                     if spd > 1e-3:
                         b["vx"] *= tgt / spd
                         b["vy"] *= tgt / spd
                     hit_pt = (CX + nx * arena_r, CY + ny * arena_r)
                     b["rays"].append((b["pole"][0], b["pole"][1], hit_pt[0], hit_pt[1]))
+                    if is_hyper:
+                        ang_h = math.atan2(ny, nx) + float(rng.choice([-0.14, 0.14]))
+                        b["rays"].append((b["pole"][0], b["pole"][1], CX + math.cos(ang_h) * arena_r, CY + math.sin(ang_h) * arena_r))
                     b["wince"] = 0.14
                     if t - last_note_t >= min_note_gap:
                         events.append({"t": t, "kind": "bounce", "ring": idx, "x": hit_pt[0], "y": hit_pt[1], "note": notes[note_idx % len(notes)], "beat_accent": (note_idx % 4 == 0), "finale": False})
@@ -948,15 +1187,25 @@ def simulate_red_vs_blue_territory(
         win_name = racers[win_idx]["name"]
         for b in racers:
             b["wince"] = max(0.0, b["wince"] - DT)
+            b["hyper_t"] = max(0.0, b["hyper_t"] - DT)
         shake = max(0.0, shake - DT * 4.5)
         sparks = _update_sparks(sparks, DT)
+        new_wv = []
+        for wv in waves:
+            wv[2] += (wv[3] - wv[2]) * min(1.0, DT * 7.2)
+            wv[4] -= DT * 1.55
+            if wv[4] > 0:
+                new_wv.append(wv)
+        waves = new_wv
 
         frames.append({
             "arena_r": arena_r,
             "red_rays": list(racers[0]["rays"]),
             "blue_rays": list(racers[1]["rays"]),
+            "r_cnt": r_cnt, "b_cnt": b_cnt,
+            "waves": [w.copy() for w in waves],
             "balls": [
-                (b["x"], b["y"], ball_r, b["col"], b["vx"], b["vy"], b["skin"], "happy" if (done and i == win_idx) else ("hit" if b["wince"] > 0 else "normal"), (done and i == win_idx))
+                (b["x"], b["y"], ball_r, b["col"], b["vx"], b["vy"], b["skin"], "happy" if (done and i == win_idx) else ("hit" if b["wince"] > 0 else ("rage" if b["hyper_t"] > 0 else "normal")), (done and i == win_idx) or ((not done) and i == win_idx), b["hyper_t"] > 0)
                 for i, b in enumerate(racers)
             ],
             "sparks": [s.copy() for s in sparks],
@@ -1018,8 +1267,30 @@ def render_world_red_blue(canvas: np.ndarray, glow: np.ndarray, st: dict[str, An
         for x1, y1, x2, y2 in rays[-6:]:
             cv2.line(glow, (int((x1 + ox) * S), int((y1 + oy) * S)), (int((x2 + ox) * S), int((y2 + oy) * S)), col, 1, cv2.LINE_AA)
     cv2.circle(canvas, (CX + ox, CY + oy), ar, (235, 242, 255), 6, cv2.LINE_AA)
-    for bx, by, br, bcol, bvx, bvy, bskin, bmood, is_w in st["balls"]:
-        draw_character_orb(canvas, glow, bx + ox, by + oy, br, bcol, vx=bvx, vy=bvy, mood=bmood, skin=bskin, crown=is_w, sunglasses=is_w)
+    for wx_s, wy_s, r_s, _mr, life_s, cr, cg, cb in st.get("waves", []):
+        sxi, syi, ri_s = int(wx_s + ox), int(wy_s + oy), max(6, int(r_s))
+        cw_s = (int(cr * life_s), int(cg * life_s), int(cb * life_s))
+        cv2.circle(glow, (int(sxi * S), int(syi * S)), max(4, int(ri_s * S)), cw_s, 2, cv2.LINE_AA)
+        cv2.circle(canvas, (sxi, syi), ri_s, cw_s, max(2, int(6 * life_s)), cv2.LINE_AA)
+    for bx, by, br, bcol, bvx, bvy, bskin, bmood, is_w, is_hy in st["balls"]:
+        if is_hy:
+            cv2.circle(glow, (int((bx + ox) * S), int((by + oy) * S)), max(6, int((br + 18) * S)), (255, 214, 48), -1, cv2.LINE_AA)
+            cv2.circle(canvas, (int(bx + ox), int(by + oy)), int(br + 12), (255, 224, 68), 4, cv2.LINE_AA)
+        draw_character_orb(canvas, glow, bx + ox, by + oy, br, bcol, vx=bvx, vy=bvy, mood=bmood, skin=bskin, crown=is_w, sunglasses=(st["done"] and is_w))
+
+    # Live Red vs Blue Tug-of-War Score Bar directly below the circular arena!
+    rc, bc = st.get("r_cnt", len(st["red_rays"])), st.get("b_cnt", len(st["blue_rays"]))
+    tot = max(1, rc + bc)
+    bl_t, br_t = 96 + ox, W - 96 + ox
+    by1, by2 = 1488 + oy, 1534 + oy
+    mid_x = int(bl_t + (br_t - bl_t) * (rc / tot))
+    cv2.rectangle(canvas, (bl_t, by1), (mid_x, by2), (255, 58, 76), -1)
+    cv2.rectangle(canvas, (mid_x, by1), (br_t, by2), (38, 178, 255), -1)
+    cv2.rectangle(canvas, (bl_t, by1), (br_t, by2), (245, 248, 255), 3)
+    cv2.putText(canvas, f"RED {rc}", (bl_t + 18, by2 - 11), cv2.FONT_HERSHEY_DUPLEX, 0.88, (255, 255, 255), 2, cv2.LINE_AA)
+    b_lbl = f"BLUE {bc}"
+    (tw_b, _), _ = cv2.getTextSize(b_lbl, cv2.FONT_HERSHEY_DUPLEX, 0.88, 2)
+    cv2.putText(canvas, b_lbl, (br_t - tw_b - 18, by2 - 11), cv2.FONT_HERSHEY_DUPLEX, 0.88, (12, 24, 42), 2, cv2.LINE_AA)
     for px, py, _vx, _vy, life, psz, cr, cg, cb in st["sparks"]:
         sxi, syi = int(px + ox), int(py + oy)
         if 0 <= sxi < W and 0 <= syi < H:
@@ -1111,13 +1382,20 @@ def simulate_glass_floors_drop(
         impact_y = (floors[stop_idx]["y"] - b_rad) if stop_idx < n_floors else (floor_bot + 30.0 - b_rad)
 
         if t < n_tries * try_dur:
-            # Parabolic gravity plunge -> smash through assigned floors -> bounce back / fade!
-            if u < 0.62:
-                f_u = (u / 0.62) ** 2.0
+            # Final 2400kg drop adds nail-biting 0.28s suspense hesitation strain right on the last rainbow glass floor!
+            is_final_drop = (ti == n_tries - 1)
+            if is_final_drop and 0.54 <= u <= 0.72:
+                # Trembling strain right on the final glass pane before either rescue-bounce or shatter!
+                by = impact_y + math.sin(t * 75.0) * 5.0
+                shake = max(shake, 0.42)
+                if len(sparks) < 190 and fi % 2 == 0:
+                    sparks.append([float(CX + rng.uniform(-70, 70)), impact_y + b_rad, float(rng.uniform(-340, 340)), -float(rng.uniform(80, 220)), 0.55, 5.0, 255, 224, 68])
+            elif u < (0.54 if is_final_drop else 0.62):
+                f_u = (u / (0.54 if is_final_drop else 0.62)) ** 2.0
                 by = drop_start_y + (impact_y - drop_start_y) * f_u
             else:
-                b_u = (u - 0.62) / 0.38
-                by = impact_y - math.sin(b_u * math.pi) * 145.0
+                b_u = (u - (0.72 if is_final_drop else 0.62)) / (0.28 if is_final_drop else 0.38)
+                by = impact_y - math.sin(b_u * math.pi) * (210.0 if (is_final_drop and seed_survives) else 145.0)
             bx = float(CX)
 
             # Break floors dynamically as ball passes their Y!
@@ -1170,9 +1448,11 @@ def simulate_glass_floors_drop(
         frames.append({
             "box": (box_l, box_r, 455.0, 1555.0),
             "floors": [(fl["y"], fl["col"], fl["flash"]) for fl in floors if fl["alive"]],
-            "ball": (bx, by, b_rad, b_col, w_kg),
+            "ball": (bx, by, b_rad, b_col, w_kg, ti == n_tries - 1),
             "seed_alive": seed_survives or not done,
             "seed_mood": seed_mood,
+            "seed_panic": (floors_left <= 4) and (not done),
+            "t": t,
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": done,
@@ -1230,13 +1510,25 @@ def render_world_glass_drop(canvas: np.ndarray, glow: np.ndarray, st: dict[str, 
     # Mischievous Villain Dropper perched at top!
     draw_character_orb(canvas, glow, float(CX + ox), float(bt + 36 + oy), 26.0, (255, 76, 98), vx=0, vy=200, mood="rage", skin="horns")
 
-    # Cute Mascot SEED waiting beneath the glass floors!
+    # Cute Mascot SEED trembling with animated panic sweat-drops when <= 4 floors remain!
+    t_now = st.get("t", 0.0)
     if st["seed_alive"]:
+        sh_x = math.sin(t_now * 48.0) * 6.0 if st.get("seed_panic") else 0.0
+        sx_seed, sy_seed = float(CX + ox + sh_x), float(bb - 44 + oy)
+        if st["done"] and st["seed_mood"] == "happy":
+            cv2.circle(glow, (int(sx_seed * S), int(sy_seed * S)), max(8, int(68 * S)), (52, 238, 152), -1, cv2.LINE_AA)
+            cv2.circle(canvas, (int(sx_seed), int(sy_seed)), 54, (52, 238, 152), 4, cv2.LINE_AA)
         draw_character_orb(
-            canvas, glow, float(CX + ox), float(bb - 44 + oy), 32.0, (52, 224, 148),
+            canvas, glow, sx_seed, sy_seed, 32.0, (52, 224, 148),
             vx=0, vy=-200, mood=st["seed_mood"], skin="cat",
             crown=(st["done"] and st["seed_mood"] == "happy"), sunglasses=(st["done"] and st["seed_mood"] == "happy"),
         )
+        if st.get("seed_panic"):
+            for side_sw in (-1, 1):
+                sw_ph = (t_now * 3.0 + (0.0 if side_sw < 0 else 0.5)) % 1.0
+                swx = int(sx_seed + side_sw * (36 + sw_ph * 20))
+                swy = int(sy_seed - 22 + sw_ph * 26)
+                cv2.circle(canvas, (swx, swy), 5, (72, 212, 255), -1, cv2.LINE_AA)
 
     # Stacked Rainbow Crystal Glass Floors
     for fy, col, fl in st["floors"]:
@@ -1246,9 +1538,12 @@ def render_world_glass_drop(canvas: np.ndarray, glow: np.ndarray, st: dict[str, 
         cv2.rectangle(canvas, (bl + 12 + ox, fyi), (br - 12 + ox, fyi + 18), dc, -1)
         cv2.line(canvas, (bl + 16 + ox, fyi + 3), (br - 16 + ox, fyi + 3), (255, 255, 255), 3)
 
-    # Giant Heavy Falling Sphere with Weight Label (e.g. "2400 kg")
-    bx, by, brad, bcol, w_kg = st["ball"]
+    # Giant Heavy Falling Sphere with crimson danger aura on the 2400kg boss drop!
+    bx, by, brad, bcol, w_kg, is_boss = st["ball"]
     bxi, byi, ri = int(bx + ox), int(by + oy), int(brad)
+    if is_boss and not st["done"]:
+        cv2.circle(glow, (int(bxi * S), int(byi * S)), max(8, int((ri + 26) * S)), (255, 58, 76), -1, cv2.LINE_AA)
+        cv2.circle(canvas, (bxi, byi), ri + 10, (255, 76, 98), 4, cv2.LINE_AA)
     cv2.circle(glow, (int(bxi * S), int(byi * S)), max(5, int((ri + 10) * S)), bcol, -1, cv2.LINE_AA)
     cv2.circle(canvas, (bxi, byi), ri, (245, 250, 255), -1, cv2.LINE_AA)
     cv2.circle(canvas, (bxi, byi), max(8, ri - 4), bcol, -1, cv2.LINE_AA)

@@ -136,70 +136,74 @@ def simulate_plinko_race(
     notes = song["notes"]
     rng = np.random.default_rng(seed)
 
-    # Vertical world coordinates (camera smoothly tracks the lead racer downward!)
-    left_w, right_w = 115.0, float(W - 115)
-    ball_r = 24.0
-    peg_r = 16.0
-    n_rows = 66 if is_long else 12
-    row_dy = 175.0 if is_long else 168.0
-    start_y = 460.0
-    finish_y = start_y + (n_rows + 1.3) * row_dy
+    # Shifted slightly right so the YouTube-Shorts-safe LEFT-EDGE Live Drop Minimap [22..132] NEVER overlaps the board!
+    left_w, right_w = 158.0, float(W - 62)
+    board_cx = (left_w + right_w) * 0.5
+    peg_r = 15.0
+    n_rows = 82 if is_long else 16
+    row_dy = 178.0 if is_long else 172.0
+    start_y = 540.0
+    finish_y = start_y + (n_rows + 1.1) * row_dy
+    drop_len = finish_y - start_y
 
     # Build staggered neon pegs + rotating spinner bars!
     pegs: list[dict[str, Any]] = []
     spinners: list[dict[str, Any]] = []
     for row in range(n_rows):
-        ry = start_y + (row + 0.65) * row_dy
+        ry = start_y + (row + 0.75) * row_dy
         cols = 5 if row % 2 == 0 else 4
-        margin = 95.0 if row % 2 == 0 else 165.0
+        margin = 84.0 if row % 2 == 0 else 150.0
         span = (right_w - left_w) - 2 * margin
         col_row = _pick_color(palette, row % len(palette), len(palette))
         for ci in range(cols):
             px = left_w + margin + (span * ci / max(1, cols - 1))
             pegs.append({"x": px, "y": ry, "r": peg_r, "col": col_row, "flash": 0.0})
-        # Every 3rd row add a rotating neon spinner bar in the gap!
         if row % 3 == 1:
             spinners.append({
-                "x": CX + float(rng.choice([-155, 0, 155])),
+                "x": board_cx + float(rng.choice([-145, 0, 145])),
                 "y": ry + row_dy * 0.48,
-                "half_len": 105.0,
+                "half_len": 98.0,
                 "angle": float(rng.uniform(0, math.pi)),
-                "omega": float(rng.choice([-1, 1]) * rng.uniform(2.0, 3.2)),
+                "omega": float(rng.choice([-1, 1]) * rng.uniform(2.1, 3.3)),
                 "col": _pick_color(palette, (row + 3) % len(palette), len(palette)),
                 "flash": 0.0,
             })
 
     racers_spec = pick_faction_matchup(seed, count=3 if is_long else 2)
-    ball_r = 28.0
+    ball_r = 27.0
     racers = []
     for i, sp in enumerate(racers_spec):
-        # Spawn right above the first peg row so Frame 1-2 immediately hits & plays Note #1!
-        peg0 = pegs[min(i * 2 + 1, len(pegs) - 1)]
+        peg0 = pegs[min(i * 2 + (0 if len(racers_spec) == 3 else 1), len(pegs) - 1)]
         racers.append({
+            "idx": i,
             "name": sp["name"],
+            "tag": sp["name"][:3].upper(),
             "skin": sp["skin"],
             "col": sp["col"],
-            "x": peg0["x"] + float(rng.uniform(-16, 16)),
-            "y": peg0["y"] - (peg_r + ball_r + 3.0),
+            "x": peg0["x"] + float(rng.uniform(-14, 14)),
+            "y": start_y,
             "vx": float(rng.uniform(-120, 120)),
-            "vy": 280.0,
+            "vy": 310.0 if is_long else 440.0,
             "trail": [],
             "finished": False,
+            "hyper_t": 0.0,
+            "slip_t": 0.0,
             "wince_t": 0.0,
             "squash": 0.0,
         })
 
-    gravity = 680.0 if is_long else 1120.0
-    max_vy = 455.0 if is_long else 700.0
-    max_frames = int(round((50.0 if is_long else 7.6) * FPS))
+    base_vy = 345.0 if is_long else 495.0
+    max_vy = 520.0 if is_long else 740.0
+    max_frames = int(round((49.5 if is_long else 7.2) * FPS))
     finale_end_frame = max_frames
-    cam_y = start_y - 360.0
+    cam_y = start_y - 540.0
 
     winner = None
     win_t = None
     twist_triggered = False
-    twist_banner_t = 0.0
-    twist_text = ""
+    twist_flash_t = 0.0
+    desired_lead = seed % len(racers)
+    next_swap_t = 3.8 if is_long else 1.15
     note_idx = 0
     last_note_t = -1.0
     min_note_gap = 0.11 if is_long else 0.075
@@ -207,6 +211,7 @@ def simulate_plinko_race(
 
     events: list[dict[str, Any]] = []
     sparks: list[list[float]] = []
+    waves: list[list[float]] = []
     frames: list[dict[str, Any]] = []
 
     sub_steps = 4
@@ -219,17 +224,30 @@ def simulate_plinko_race(
         for spn in spinners:
             spn["angle"] += spn["omega"] * DT
 
-        # Late-game Plinko Visual Comeback Surge around 68% down the board on 50s (ZERO text!)
         lead_cur = max(racers, key=lambda r: r["y"])
         trail_cur = min(racers, key=lambda r: r["y"])
-        lead_pct_f = (lead_cur["y"] - start_y) / max(1.0, finish_y - start_y)
-        if is_long and (not twist_triggered) and winner is None and lead_pct_f >= 0.68:
+        lead_pct_f = (lead_cur["y"] - start_y) / max(1.0, drop_len)
+
+        # Continuous lead-swap waves across the entire Plinko drop!
+        if winner is None and (not twist_triggered) and t >= next_swap_t and lead_pct_f < (0.76 if is_long else 0.68):
+            next_swap_t = t + (float(rng.uniform(3.9, 5.0)) if is_long else float(rng.uniform(1.1, 1.35)))
+            desired_lead = (desired_lead + 1) % len(racers)
+            atk_r = racers[desired_lead]
+            waves.append([atk_r["x"], atk_r["y"], 22.0, 118.0, 0.55, atk_r["col"][0], atk_r["col"][1], atk_r["col"][2]])
+
+        # Late-game Plinko PURE VISUAL Comeback Surge (~77% on 50s, ~68% on 6s — ZERO text!)
+        if (not twist_triggered) and winner is None and ((is_long and lead_pct_f >= 0.77) or ((not is_long) and lead_pct_f >= 0.68)):
             twist_triggered = True
-            twist_banner_t = 2.4
-            trail_cur["vy"] = max_vy * 1.42
-            lead_cur["vy"] = -280.0
-            lead_cur["wince_t"] = 0.65
-            shake = 0.62
+            twist_flash_t = 2.5 if is_long else 1.15
+            desired_lead = trail_cur["idx"]
+            trail_cur["hyper_t"] = 2.9 if is_long else 1.3
+            trail_cur["vy"] = max_vy * 1.25
+            lead_cur["slip_t"] = 1.2 if is_long else 0.45
+            lead_cur["vy"] = base_vy * 0.52
+            lead_cur["wince_t"] = 0.85
+            shake = 0.72
+            waves.append([trail_cur["x"], trail_cur["y"], 24.0, 142.0, 0.90, 255, 214, 42])
+            waves.append([lead_cur["x"], lead_cur["y"], 18.0, 110.0, 0.70, 255, 76, 98])
             for _ in range(28):
                 pa = float(rng.uniform(0, 2 * math.pi))
                 sp = float(rng.uniform(180, 520))
@@ -239,8 +257,33 @@ def simulate_plinko_race(
             last_note_t = t
 
         for _ in range(sub_steps):
+            ys_now = [r["y"] for r in racers]
+            y_lead_s, y_trail_s = max(ys_now), min(ys_now)
+            cur_gap = y_lead_s - y_trail_s
+            max_allow_gap = 195.0 if is_long else 145.0
+
             for b in racers:
-                b["vy"] = min(max_vy, b["vy"] + gravity * sub_dt)
+                # Dynamic neck-and-neck drop pacing (keeps all racers inside frame & trading leads!)
+                is_fav = (b["idx"] == desired_lead)
+                if b["hyper_t"] > 0.0:
+                    tgt_vy = base_vy * 1.32
+                elif b["slip_t"] > 0.0:
+                    tgt_vy = base_vy * 0.62
+                elif winner is None:
+                    rel_to_lead = b["y"] - y_lead_s
+                    if is_fav:
+                        tgt_vy = base_vy * (1.20 if rel_to_lead < 45.0 else 0.96)
+                    else:
+                        tgt_vy = base_vy * (0.88 if rel_to_lead > -70.0 else 1.15)
+                    if (y_lead_s - b["y"]) > max_allow_gap:
+                        tgt_vy = max(tgt_vy, base_vy * 1.42)
+                    elif b["y"] == y_lead_s and cur_gap > max_allow_gap:
+                        tgt_vy = min(tgt_vy, base_vy * 0.74)
+                else:
+                    tgt_vy = base_vy
+
+                b["vy"] += (tgt_vy - b["vy"]) * 4.0 * sub_dt
+                b["vy"] = max(175.0, min(max_vy * 1.25, b["vy"]))
                 b["x"] += b["vx"] * sub_dt
                 b["y"] += b["vy"] * sub_dt
 
@@ -260,7 +303,7 @@ def simulate_plinko_race(
                     note_idx += 1
                     last_note_t = t
 
-                # Peg collisions (only check nearby rows for speed!)
+                # Peg collisions (lively sideways pinball deflection without ever stalling a racer above a peg!)
                 for pg in pegs:
                     if abs(pg["y"] - b["y"]) > 55.0:
                         continue
@@ -269,15 +312,11 @@ def simulate_plinko_race(
                     min_d = ball_r + pg["r"]
                     if 0.01 < d < min_d:
                         nx, ny = dx / d, dy / d
-                        b["x"] = pg["x"] + nx * (min_d + 0.5)
-                        b["y"] = pg["y"] + ny * (min_d + 0.5)
-                        dot = b["vx"] * nx + b["vy"] * ny
-                        if dot < 0:
-                            b["vx"] = (b["vx"] - 1.72 * dot * nx) + float(rng.uniform(-75, 75))
-                            b["vy"] = (b["vy"] - 1.55 * dot * ny)
-                        # Prevent dead-center stalling on top of a peg
-                        if abs(b["vx"]) < 55.0:
-                            b["vx"] += float(rng.choice([-110.0, 110.0]))
+                        side_x = 1.0 if nx >= 0 else -1.0
+                        b["x"] = pg["x"] + nx * (min_d + 1.0)
+                        b["y"] = pg["y"] + ny * (min_d + 1.0)
+                        b["vx"] = side_x * float(rng.uniform(145, 295))
+                        b["vy"] = max(175.0, b["vy"] * 0.78)
                         pg["flash"] = 1.0
                         b["wince_t"] = 0.14
                         b["squash"] = 0.24
@@ -308,10 +347,8 @@ def simulate_plinko_race(
                         nx, ny = dx / d, dy / d
                         b["x"] = cx_p + nx * (min_d + 1.0)
                         b["y"] = cy_p + ny * (min_d + 1.0)
-                        dot = b["vx"] * nx + b["vy"] * ny
-                        if dot < 0:
-                            b["vx"] = b["vx"] - 1.8 * dot * nx - sa * spn["omega"] * 60.0
-                            b["vy"] = b["vy"] - 1.6 * dot * ny + ca * spn["omega"] * 60.0
+                        b["vx"] = b["vx"] * 0.4 + nx * 280.0 - sa * spn["omega"] * 55.0
+                        b["vy"] = max(170.0, b["vy"] * 0.76)
                         spn["flash"] = 1.0
                         if t - last_note_t >= min_note_gap:
                             note = notes[note_idx % len(notes)]
@@ -357,15 +394,19 @@ def simulate_plinko_race(
                             bj["vx"] -= vn * nx
                             bj["vy"] -= vn * ny
 
-        # Smooth camera follows the lead ball downward!
+        # Smooth camera tracks midpoint of ALL racers so the entire pack stays visible together!
         lead = max(racers, key=lambda r: r["y"])
-        target_cam = max(start_y - 380.0, min(finish_y - 1150.0, lead["y"] - 820.0))
-        cam_y += (target_cam - cam_y) * 0.14
+        trail = min(racers, key=lambda r: r["y"])
+        mid_y = lead["y"] * 0.55 + trail["y"] * 0.45
+        target_cam = max(start_y - 540.0, min(finish_y - 1150.0, mid_y - 800.0))
+        cam_y += (target_cam - cam_y) * 0.16
 
         for b in racers:
             b["trail"].append((b["x"], b["y"]))
             if len(b["trail"]) > 18:
                 b["trail"].pop(0)
+            b["hyper_t"] = max(0.0, b["hyper_t"] - DT)
+            b["slip_t"] = max(0.0, b["slip_t"] - DT)
             b["wince_t"] = max(0.0, b["wince_t"] - DT)
             b["squash"] = max(0.0, b["squash"] - DT * 2.4)
         for pg in pegs:
@@ -375,30 +416,43 @@ def simulate_plinko_race(
             if spn["flash"] > 0:
                 spn["flash"] = max(0.0, spn["flash"] - DT * 5.0)
         shake = max(0.0, shake - DT * 4.5)
-        twist_banner_t = max(0.0, twist_banner_t - DT)
+        twist_flash_t = max(0.0, twist_flash_t - DT)
         sparks = _update_sparks(sparks, DT)
+        new_wv = []
+        for wv in waves:
+            wv[2] += (wv[3] - wv[2]) * min(1.0, DT * 7.2)
+            wv[4] -= DT * 1.5
+            if wv[4] > 0:
+                new_wv.append(wv)
+        waves = new_wv
 
-        pct = min(100, max(0, int(((lead["y"] - start_y) / max(1.0, finish_y - start_y)) * 100)))
+        pct = min(100, max(0, int(((lead["y"] - start_y) / max(1.0, drop_len)) * 100)))
         vis_pegs = [(p["x"], p["y"], p["r"], p["col"], p["flash"]) for p in pegs if cam_y - 60 <= p["y"] <= cam_y + H + 60]
         vis_spins = [(s["x"], s["y"], s["half_len"], s["angle"], s["col"], s["flash"]) for s in spinners if cam_y - 160 <= s["y"] <= cam_y + H + 160]
 
-        hud = f"{winner['name']} CROSSED FIRST!" if winner else f"LEAD: {lead['name']}   |   {pct:02d}% TO FINISH"
-        urg = "gold" if winner else ("red" if pct >= 80 else "normal")
+        hud = f"{winner['name']} CROSSED FIRST!" if winner else f"1ST: {lead['name']}   |   {pct:02d}% TO FINISH"
+        urg = "gold" if winner else ("red" if (pct >= 80 or twist_flash_t > 0) else "normal")
         ball_snaps = []
+        map_markers = []
         for b in racers:
             is_win_b = (winner is b)
             is_lead_b = (winner is None and lead is b)
-            mood = "happy" if is_win_b else ("hit" if b["wince_t"] > 0.0 else ("rage" if (pct >= 55 and b is not lead and winner is None) else "normal"))
-            ball_snaps.append((b["x"], b["y"], ball_r, b["col"], list(b["trail"]), b["vx"], b["vy"], b["skin"], mood, b["squash"], is_win_b or is_lead_b, is_win_b))
+            mood = "happy" if is_win_b else ("hit" if (b["wince_t"] > 0.0 or b["slip_t"] > 0.0) else ("rage" if (b["hyper_t"] > 0.0 or (pct >= 55 and b is not lead and winner is None)) else "normal"))
+            ball_snaps.append((b["x"], b["y"], ball_r, b["col"], list(b["trail"]), b["vx"], b["vy"], b["skin"], mood, b["squash"], is_win_b or is_lead_b, is_win_b, b["hyper_t"] > 0.0, b["slip_t"] > 0.0))
+            u_m = max(0.0, min(1.0, (b["y"] - start_y) / max(1.0, drop_len)))
+            map_markers.append((u_m, b["col"], b["tag"], is_win_b or is_lead_b, b["hyper_t"] > 0.0))
         frames.append({
             "cam_y": cam_y,
+            "t": t,
             "left_w": left_w,
             "right_w": right_w,
             "finish_y": finish_y,
             "balls": ball_snaps,
+            "map_markers": map_markers,
             "pegs": vis_pegs,
             "spinners": vis_spins,
-            "twist_visual": twist_banner_t > 0,
+            "waves": [w.copy() for w in waves],
+            "twist_visual": twist_flash_t > 0,
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": winner is not None,
@@ -498,18 +552,37 @@ def render_world_plinko(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any]
             cv2.line(canvas, p1, p2, (250, 252, 255), 4, cv2.LINE_AA)
             cv2.circle(canvas, (sx, sy), 9, (255, 255, 255), -1, cv2.LINE_AA)
 
+    # Expanding visual shockwaves (strictly clipped inside viewport [vy_top..vy_bot])
+    for wx_s, wy_s, r_s, _mr, life_s, cr, cg, cb in st.get("waves", []):
+        syi = int(wy_s - cy_cam + oy)
+        ri_s = max(5, int(r_s))
+        if vy_top + ri_s <= syi <= vy_bot - ri_s:
+            sxi = int(wx_s + ox)
+            cw = (int(cr * life_s), int(cg * life_s), int(cb * life_s))
+            cv2.circle(glow, (int(sxi * S), int(syi * S)), max(4, int(ri_s * S)), cw, 2, cv2.LINE_AA)
+            cv2.circle(canvas, (sxi, syi), ri_s, cw, max(2, int(5 * life_s)), cv2.LINE_AA)
+
     # Expressive Character Racers & trails
+    t_now = st.get("t", 0.0)
     for b_item in st["balls"]:
-        bx, by, br, bcol, tr, bvx, bvy, bskin, bmood, bsq, bcrown, bshades = b_item
+        bx, by, br, bcol, tr, bvx, bvy, bskin, bmood, bsq, bcrown, bshades, bhyper, bslip = b_item
         for i in range(1, len(tr)):
             a = (i / len(tr)) ** 1.6
             y1, y2 = int(tr[i - 1][1] - cy_cam + oy), int(tr[i][1] - cy_cam + oy)
             if vy_top <= min(y1, y2) and max(y1, y2) <= vy_bot:
                 x1, x2 = int(tr[i - 1][0] + ox), int(tr[i][0] + ox)
-                ct = tuple(int(bcol[c] * a * 0.85) for c in range(3))
-                cv2.line(canvas, (x1, y1), (x2, y2), ct, max(2, int(br * 0.65 * a)), cv2.LINE_AA)
+                tc_tr = (255, 214, 48) if bhyper else bcol
+                ct = tuple(int(tc_tr[c] * a * 0.85) for c in range(3))
+                cv2.line(canvas, (x1, y1), (x2, y2), ct, max(2, int(br * (0.85 if bhyper else 0.65) * a)), cv2.LINE_AA)
         bxi, byi = int(bx + ox), int(by - cy_cam + oy)
         if vy_top <= byi <= vy_bot:
+            if bhyper:
+                cv2.circle(glow, (int(bxi * S), int(byi * S)), max(5, int((br + 18) * S)), (255, 214, 42), -1, cv2.LINE_AA)
+                cv2.circle(canvas, (bxi, byi), int(br + 14), (255, 224, 68), 4, cv2.LINE_AA)
+            if bslip:
+                for k_st in range(3):
+                    ang_s = t_now * 11.0 + k_st * (2 * math.pi / 3.0)
+                    cv2.circle(canvas, (int(bxi + math.cos(ang_s) * 34), int(byi - 18 + math.sin(ang_s) * 14)), 5, (255, 228, 62), -1, cv2.LINE_AA)
             draw_character_orb(
                 canvas, glow, float(bxi), float(byi), float(br), bcol,
                 vx=bvx, vy=bvy, mood=bmood, skin=bskin, squash=bsq,
@@ -518,16 +591,53 @@ def render_world_plinko(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any]
 
     # Pure visual golden turbo-drop speed lines when late comeback fires (ZERO text!)
     if st.get("twist_visual"):
-        for lx in (lw + 18, rw - 18):
+        for lx in (lw + 16, rw - 16):
             cv2.line(glow, (int(lx * S), int(vy_top * S)), (int(lx * S), int(vy_bot * S)), (255, 214, 48), 3, cv2.LINE_AA)
             cv2.line(canvas, (lx, vy_top + 12), (lx, vy_bot - 12), (255, 224, 68), 3, cv2.LINE_AA)
 
     # Sparks
     for px, py, _vx, _vy, life, psz, cr, cg, cb in st["sparks"]:
         sxi, syi = int(px + ox), int(py - cy_cam + oy)
-        if 0 <= sxi < W and vy_top <= syi <= vy_bot:
+        if 145 <= sxi < W and vy_top <= syi <= vy_bot:
             cp = (int(cr * life), int(cg * life), int(cb * life))
             cv2.circle(canvas, (sxi, syi), max(2, int(psz * life)), cp, -1, cv2.LINE_AA)
+
+    # YouTube-Shorts-Safe LEFT-EDGE LIVE DROP MINIMAP (hides cleanly when Celebration Card appears!)
+    if not st["done"] and st.get("map_markers"):
+        mx1, my1, mx2, my2 = 22, 492, 132, 1536
+        roi = canvas[my1:my2, mx1:mx2]
+        canvas[my1:my2, mx1:mx2] = np.clip(roi.astype(np.float32) * 0.28 + np.array([10, 14, 28], dtype=np.float32) * 0.72, 0, 255).astype(np.uint8)
+        cv2.rectangle(canvas, (mx1, my1), (mx2, my2), (76, 106, 168), 3)
+        cv2.rectangle(canvas, (mx1 + 2, my1 + 2), (mx2 - 2, my1 + 36), (24, 34, 62), -1)
+        cv2.putText(canvas, "MAP", (mx1 + 28, my1 + 27), cv2.FONT_HERSHEY_DUPLEX, 0.70, (230, 240, 255), 2, cv2.LINE_AA)
+
+        mcx = (mx1 + mx2) // 2
+        iy1, iy2 = my1 + 56, my2 - 126
+        cv2.line(canvas, (mcx, iy1), (mcx, iy2), (56, 70, 112), 10, cv2.LINE_AA)
+        markers = st["map_markers"]
+        lead_u = max(m[0] for m in markers)
+        cv2.line(canvas, (mcx, iy1), (mcx, int(iy1 + lead_u * (iy2 - iy1))), (78, 198, 255), 4, cv2.LINE_AA)
+        cv2.circle(canvas, (mcx, iy1), 7, (46, 232, 132), -1, cv2.LINE_AA)
+        for k_c in range(6):
+            cx_c = mcx - 24 + k_c * 8
+            cv2.rectangle(canvas, (cx_c, iy2 - 4), (cx_c + 8, iy2 + 4), (250, 214, 38) if k_c % 2 == 0 else (20, 24, 38), -1)
+            cv2.rectangle(canvas, (cx_c, iy2 + 4), (cx_c + 8, iy2 + 12), (20, 24, 38) if k_c % 2 == 0 else (250, 214, 38), -1)
+
+        ordered = sorted(markers, key=lambda m: m[0])
+        for idx_o, (u_p, col_m, tag_m, is_l_m, is_h_m) in enumerate(ordered):
+            rx_m = mcx + (idx_o - (len(ordered) - 1) * 0.5) * 10
+            ry_m = int(iy1 + u_p * (iy2 - iy1))
+            rad_m = 10 if is_l_m else 8
+            cv2.circle(glow, (int(rx_m * S), int(ry_m * S)), max(3, int((rad_m + 4) * S)), (255, 214, 42) if is_h_m else col_m, -1, cv2.LINE_AA)
+            cv2.circle(canvas, (int(rx_m), ry_m), rad_m, col_m, -1, cv2.LINE_AA)
+            cv2.circle(canvas, (int(rx_m), ry_m), rad_m, (255, 255, 255), 2, cv2.LINE_AA)
+
+        by_t = my2 - 110
+        cv2.line(canvas, (mx1 + 8, by_t - 6), (mx2 - 8, by_t - 6), (62, 84, 134), 2)
+        for r_i, (_u, col_m, tag_m, _il, _ih) in enumerate(list(reversed(ordered))[:3]):
+            ry_r = by_t + r_i * 34
+            cv2.circle(canvas, (mx1 + 17, ry_r + 13), 7, col_m, -1, cv2.LINE_AA)
+            cv2.putText(canvas, f"{r_i + 1}.{tag_m}", (mx1 + 29, ry_r + 19), cv2.FONT_HERSHEY_DUPLEX, 0.52, (255, 224, 72) if r_i == 0 else (200, 214, 240), 2, cv2.LINE_AA)
 
 
 # =============================================================================
