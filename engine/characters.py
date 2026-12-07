@@ -683,6 +683,7 @@ def draw_mini_car(
     scale: float = 1.0,
     nitro: bool = False,
     crown: bool = False,
+    hyper: bool = False,
 ) -> None:
     """Renders a sleek glowing top-down F1/GT racing car facing `angle` (radians)."""
     S = 0.25
@@ -693,16 +694,25 @@ def draw_mini_car(
         return [int(round(x + (ca * fwd + nx * lat) * scale)), int(round(y + (sa * fwd + ny * lat) * scale))]
 
     if glow is not None:
-        gcol = (255, 210, 60) if nitro else col
-        cv2.circle(glow, (int(x * S), int(y * S)), max(5, int(34 * scale * S)), gcol, -1, cv2.LINE_AA)
+        gcol = (255, 210, 42) if hyper else ((56, 224, 255) if nitro else col)
+        grad = 48 if hyper else 34
+        cv2.circle(glow, (int(x * S), int(y * S)), max(5, int(grad * scale * S)), gcol, -1, cv2.LINE_AA)
 
-    # Nitro twin jet flames behind rear wing!
-    if nitro:
+    # Nitro / Hyper-Afterburner twin jet flames behind rear wing!
+    if nitro or hyper:
+        f_len = -96.0 if hyper else -58.0
+        f_in = -68.0 if hyper else -44.0
+        f_w = 8.0 if hyper else 5.0
+        out_c = (255, 196, 36) if hyper else (56, 226, 255)
+        mid_c = (56, 232, 255) if hyper else (255, 250, 210)
         for lat_f in (-9.0, 9.0):
-            pts_f = np.array([_pt(-26, lat_f - 5), _pt(-26, lat_f + 5), _pt(-58, lat_f)], dtype=np.int32)
-            cv2.fillConvexPoly(canvas, pts_f, (56, 226, 255), cv2.LINE_AA)
-            pts_in = np.array([_pt(-26, lat_f - 2.5), _pt(-26, lat_f + 2.5), _pt(-44, lat_f)], dtype=np.int32)
-            cv2.fillConvexPoly(canvas, pts_in, (255, 250, 210), cv2.LINE_AA)
+            pts_f = np.array([_pt(-26, lat_f - f_w), _pt(-26, lat_f + f_w), _pt(f_len, lat_f)], dtype=np.int32)
+            cv2.fillConvexPoly(canvas, pts_f, out_c, cv2.LINE_AA)
+            pts_in = np.array([_pt(-26, lat_f - f_w * 0.52), _pt(-26, lat_f + f_w * 0.52), _pt(f_in, lat_f)], dtype=np.int32)
+            cv2.fillConvexPoly(canvas, pts_in, mid_c, cv2.LINE_AA)
+            if hyper:
+                pts_core = np.array([_pt(-26, lat_f - 2.4), _pt(-26, lat_f + 2.4), _pt(-48, lat_f)], dtype=np.int32)
+                cv2.fillConvexPoly(canvas, pts_core, (255, 255, 245), cv2.LINE_AA)
 
     # 4 Black Rubber Racing Wheels
     for wf, wl in ((16, -18), (16, 18), (-16, -19), (-16, 19)):

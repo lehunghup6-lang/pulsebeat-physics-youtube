@@ -219,17 +219,21 @@ def simulate_plinko_race(
         for spn in spinners:
             spn["angle"] += spn["omega"] * DT
 
-        # Late-game Plinko Comeback Twist around 68% down the board on 50s!
+        # Late-game Plinko Visual Comeback Surge around 68% down the board on 50s (ZERO text!)
         lead_cur = max(racers, key=lambda r: r["y"])
         trail_cur = min(racers, key=lambda r: r["y"])
         lead_pct_f = (lead_cur["y"] - start_y) / max(1.0, finish_y - start_y)
         if is_long and (not twist_triggered) and winner is None and lead_pct_f >= 0.68:
             twist_triggered = True
             twist_banner_t = 2.4
-            twist_text = f"PLOT TWIST! {trail_cur['name']} TURBO DROP!"
             trail_cur["vy"] = max_vy * 1.42
             lead_cur["vy"] = -280.0
+            lead_cur["wince_t"] = 0.65
             shake = 0.62
+            for _ in range(28):
+                pa = float(rng.uniform(0, 2 * math.pi))
+                sp = float(rng.uniform(180, 520))
+                sparks.append([trail_cur["x"], trail_cur["y"], math.cos(pa) * sp, math.sin(pa) * sp - 90, 0.95, float(rng.uniform(4.5, 8.5)), 255, 218, 48])
             events.append({"t": t, "kind": "shatter", "ring": 5, "x": trail_cur["x"], "y": CY, "note": notes[note_idx % len(notes)], "beat_accent": True, "finale": False})
             note_idx += 1
             last_note_t = t
@@ -394,7 +398,7 @@ def simulate_plinko_race(
             "balls": ball_snaps,
             "pegs": vis_pegs,
             "spinners": vis_spins,
-            "twist_banner": twist_text if twist_banner_t > 0 else "",
+            "twist_visual": twist_banner_t > 0,
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": winner is not None,
@@ -512,18 +516,11 @@ def render_world_plinko(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any]
                 crown=bcrown, sunglasses=bshades,
             )
 
-    # Late-game Plot Twist Alert Banner
-    tb_txt = st.get("twist_banner", "")
-    if tb_txt:
-        sc_b = 1.0
-        (tw, th), _ = cv2.getTextSize(tb_txt, cv2.FONT_HERSHEY_DUPLEX, sc_b, 3)
-        if tw > 860:
-            sc_b = 0.80
-            (tw, th), _ = cv2.getTextSize(tb_txt, cv2.FONT_HERSHEY_DUPLEX, sc_b, 3)
-        px, py = CX - tw // 2 + ox, 535 + oy
-        cv2.rectangle(canvas, (px - 20, py - th - 12), (px + tw + 20, py + 12), (226, 38, 72), -1)
-        cv2.rectangle(canvas, (px - 20, py - th - 12), (px + tw + 20, py + 12), (255, 224, 68), 3)
-        cv2.putText(canvas, tb_txt, (px, py), cv2.FONT_HERSHEY_DUPLEX, sc_b, (255, 255, 255), 3, cv2.LINE_AA)
+    # Pure visual golden turbo-drop speed lines when late comeback fires (ZERO text!)
+    if st.get("twist_visual"):
+        for lx in (lw + 18, rw - 18):
+            cv2.line(glow, (int(lx * S), int(vy_top * S)), (int(lx * S), int(vy_bot * S)), (255, 214, 48), 3, cv2.LINE_AA)
+            cv2.line(canvas, (lx, vy_top + 12), (lx, vy_bot - 12), (255, 224, 68), 3, cv2.LINE_AA)
 
     # Sparks
     for px, py, _vx, _vy, life, psz, cr, cg, cb in st["sparks"]:
