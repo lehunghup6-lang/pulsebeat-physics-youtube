@@ -460,5 +460,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-07T16:01:15.401089+00:00"
+  },
+  {
+    "job_id": "20261207_183050_s3_full_50s_glass_floors_drop_la_campanella",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.5,
+    "mode": "glass_floors_drop",
+    "song_id": "la_campanella",
+    "song_title": "La Campanella",
+    "instrument": "celestial_harp",
+    "theme_id": "midnight_gold",
+    "title": "Will Little Seed Survive 2400kg? (La Campanella) #Shorts",
+    "thumb_text": "CAN 15 FLOORS SAVE SEED?",
+    "qc_score": 100,
+    "lufs": -14.4,
+    "youtube_video_id": "-Y913KU4PgA",
+    "youtube_url": "https://youtube.com/shorts/-Y913KU4PgA",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-07T18:32:04.302649+00:00"
   }
 ]
