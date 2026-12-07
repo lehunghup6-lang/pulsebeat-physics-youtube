@@ -482,5 +482,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-07T18:32:04.302649+00:00"
+  },
+  {
+    "job_id": "20261207_210045_s4_ultra_5s_red_vs_blue_territory_swan_lake",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.3,
+    "mode": "red_vs_blue_territory",
+    "song_id": "swan_lake",
+    "song_title": "Swan Lake Theme",
+    "instrument": "woody_marimba",
+    "theme_id": "arctic_aurora",
+    "title": "Every Bounce Seals Space: Red vs Blue (Swan Lake Theme) #Shorts",
+    "thumb_text": "WHO CLAIMS THE ARENA?",
+    "qc_score": 100,
+    "lufs": -13.8,
+    "youtube_video_id": "pMjzpswcZNQ",
+    "youtube_url": "https://youtube.com/shorts/pMjzpswcZNQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-07T21:00:56.641427+00:00"
   }
 ]
