@@ -438,5 +438,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-07T13:01:52.644125+00:00"
+  },
+  {
+    "job_id": "20261207_160101_s2_ultra_5s_weapon_battle_badinerie",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 5.983333333333333,
+    "mode": "weapon_battle",
+    "song_id": "badinerie",
+    "song_title": "Badinerie (Suite No. 2)",
+    "instrument": "neon_synth",
+    "theme_id": "cyber_rainbow",
+    "title": "60fps Weapon Arena Showdown: Badinerie #Shorts",
+    "thumb_text": "WHO WINS IN 6 SECONDS?",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "sN4zXSIF9kY",
+    "youtube_url": "https://youtube.com/shorts/sN4zXSIF9kY",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-07T16:01:15.401089+00:00"
   }
 ]
