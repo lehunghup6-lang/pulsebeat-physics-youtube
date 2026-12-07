@@ -142,7 +142,7 @@ def simulate_weapon_battle(
     box_l, box_r, box_t, box_b = 86.0, float(W - 86), 462.0, 1525.0
     ball_r = 46.0
     max_hp = 115 if is_long else 36
-    base_dmg = 5 if is_long else 6
+    base_dmg = 7 if is_long else 6
 
     # Spawn fighters close enough on opposite sides heading inward -> instant 0.02s clash/hit!
     fighters = [
@@ -153,7 +153,7 @@ def simulate_weapon_battle(
             "hp": max_hp, "max_hp": max_hp, "dmg": base_dmg,
             "w_ang": 0.0, "w_omega": 6.4 if is_long else 8.8,
             "hit_cd": 0.0, "wince_t": 0.0, "squash": 0.0, "w_flash": 0.0,
-            "alive": True, "trail": [],
+            "comeback_t": 0.0, "alive": True, "trail": [],
         },
         {
             **spec2,
@@ -162,7 +162,7 @@ def simulate_weapon_battle(
             "hp": max_hp, "max_hp": max_hp, "dmg": base_dmg,
             "w_ang": math.pi, "w_omega": -(6.2 if is_long else 8.6),
             "hit_cd": 0.0, "wince_t": 0.0, "squash": 0.0, "w_flash": 0.0,
-            "alive": True, "trail": [],
+            "comeback_t": 0.0, "alive": True, "trail": [],
         },
     ]
 
@@ -173,6 +173,7 @@ def simulate_weapon_battle(
     ko_t = None
     winner_idx = 0
     overdrive = False
+    comeback_done = False
     clash_cd = 0.0
 
     note_idx = 0
@@ -209,20 +210,50 @@ def simulate_weapon_battle(
             pop_texts.append([float(CX), 620.0, -35.0, 1.35, "OVERDRIVE 2x DMG!", (255, 214, 48)])
             shake = 0.55
 
+        # Late-game dramatic reversal: UNDERDOG COMEBACK TWIST!
+        if (not comeback_done) and (not ko_done):
+            f0_fr = fighters[0]["hp"] / max(1, fighters[0]["max_hp"])
+            f1_fr = fighters[1]["hp"] / max(1, fighters[1]["max_hp"])
+            low_idx = 0 if f0_fr <= f1_fr else 1
+            hi_idx = 1 - low_idx
+            low_f, hi_f = fighters[low_idx], fighters[hi_idx]
+            low_fr = low_f["hp"] / max(1, low_f["max_hp"])
+            hi_fr = hi_f["hp"] / max(1, hi_f["max_hp"])
+            hp_trigger = (0.0 < low_fr <= (0.35 if is_long else 0.42)) and ((hi_fr - low_fr) >= 0.06)
+            time_trigger = (is_long and t >= 34.0) or ((not is_long) and t >= 3.9)
+            if hp_trigger or time_trigger:
+                comeback_done = True
+                low_f["hp"] = min(low_f["max_hp"], low_f["hp"] + (18 if is_long else 8))
+                low_f["comeback_t"] = 6.5 if is_long else 1.8
+                low_f["w_flash"] = 1.0
+                shake = 0.78
+                pop_texts.append([float(CX), 560.0, -24.0, 2.4 if is_long else 1.1, f"PLOT TWIST! {low_f['name']} 3x COMEBACK!", (255, 224, 52)])
+                events.append({
+                    "t": t, "kind": "shatter", "ring": 6, "x": low_f["x"], "y": low_f["y"],
+                    "note": notes[note_idx % len(notes)], "beat_accent": True, "finale": False,
+                })
+                note_idx += 1
+                last_note_t = t
+                for _ in range(28):
+                    pa = float(rng.uniform(0, 2 * math.pi))
+                    sp = float(rng.uniform(220, 620))
+                    sparks.append([low_f["x"], low_f["y"], math.cos(pa) * sp, math.sin(pa) * sp - 80, 0.95, float(rng.uniform(4.2, 8.2)), 255, 214, 48])
+
         for _ in range(sub_steps):
             clash_cd = max(0.0, clash_cd - sub_dt)
             for f in fighters:
                 if not f["alive"]:
                     continue
                 f["hit_cd"] = max(0.0, f["hit_cd"] - sub_dt)
-                rage_mul = 1.28 if (f["hp"] / max(1, f["max_hp"]) <= 0.35 or overdrive) else 1.0
+                cb_mul = 1.38 if f["comeback_t"] > 0.0 else 1.0
+                rage_mul = (1.28 if (f["hp"] / max(1, f["max_hp"]) <= 0.35 or overdrive) else 1.0) * cb_mul
                 f["w_ang"] += f["w_omega"] * rage_mul * sub_dt
                 # Gentle mutual attraction so fighters aggressively duel instead of hugging opposite corners!
                 if not ko_done:
                     other = fighters[1] if f is fighters[0] else fighters[0]
                     adx, ady = other["x"] - f["x"], other["y"] - f["y"]
                     ad = max(1.0, math.hypot(adx, ady))
-                    pull = (240.0 if is_long else 480.0) * (1.25 if overdrive else 1.0)
+                    pull = (320.0 if is_long else 480.0) * (1.28 if overdrive else 1.0)
                     f["vx"] += (adx / ad) * pull * sub_dt
                     f["vy"] += (ady / ad) * pull * sub_dt
 
@@ -335,12 +366,17 @@ def simulate_weapon_battle(
                     dist_hit, hx, hy = _seg_point_dist(dfn["x"], dfn["y"], bx1, by1, bx2, by2)
                     hit_rad = ball_r + (28.0 if atk["weapon"] in ("hammer", "saw") else 20.0)
                     if dist_hit <= hit_rad:
-                        dfn["hit_cd"] = 0.36 if is_long else 0.16
+                        dfn["hit_cd"] = 0.28 if is_long else 0.16
                         atk["w_flash"] = 1.0
                         dfn["wince_t"] = 0.24
                         dfn["squash"] = 0.30
-                        # Sudden Overdrive & Late-time escalation guarantees decisive K.O. inside target duration!
-                        late_mul = 2 if (overdrive or (is_long and t >= 36.0) or ((not is_long) and t >= 4.2)) else 1
+                        # Sudden Overdrive & Comeback 3x Twist guarantees dramatic reversal & decisive K.O.!
+                        if atk["comeback_t"] > 0.0:
+                            late_mul = 3
+                        elif overdrive or (is_long and t >= 36.0) or ((not is_long) and t >= 4.2):
+                            late_mul = 2
+                        else:
+                            late_mul = 1
                         dealt = int(atk["dmg"] * late_mul)
                         dfn["hp"] = max(0, dfn["hp"] - dealt)
                         # Scaling RPG stat! Every clean hit buffs attacker DMG +1!
@@ -357,8 +393,8 @@ def simulate_weapon_battle(
                         atk["w_omega"] = -atk["w_omega"]
 
                         is_ko = dfn["hp"] <= 0
-                        pop_lbl = "K.O.!!" if is_ko else (f"-{dealt} CRIT!" if late_mul >= 2 else f"-{dealt}")
-                        pop_col = (255, 224, 52) if is_ko else ((255, 86, 86) if late_mul >= 2 else (255, 255, 255))
+                        pop_lbl = "K.O.!!" if is_ko else (f"-{dealt} 3x TWIST!" if late_mul >= 3 else (f"-{dealt} CRIT!" if late_mul >= 2 else f"-{dealt}"))
+                        pop_col = (255, 224, 52) if (is_ko or late_mul >= 3) else ((255, 86, 86) if late_mul >= 2 else (255, 255, 255))
                         pop_texts.append([dfn["x"], dfn["y"] - ball_r - 12.0, -110.0, 0.95 if is_ko else 0.65, pop_lbl, pop_col])
 
                         events.append({
@@ -421,6 +457,7 @@ def simulate_weapon_battle(
             f["wince_t"] = max(0.0, f["wince_t"] - DT)
             f["squash"] = max(0.0, f["squash"] - DT * 2.2)
             f["w_flash"] = max(0.0, f["w_flash"] - DT * 5.0)
+            f["comeback_t"] = max(0.0, f["comeback_t"] - DT)
 
         shake = max(0.0, shake - DT * 4.5)
         wall_flash = max(0.0, wall_flash - DT * 5.5)
@@ -447,7 +484,7 @@ def simulate_weapon_battle(
                 "name": f["name"], "weapon": f["weapon"], "skin": f["skin"], "col": f["col"],
                 "x": f["x"], "y": f["y"], "vx": f["vx"], "vy": f["vy"], "r": ball_r,
                 "hp": f["hp"], "max_hp": f["max_hp"], "dmg": f["dmg"],
-                "w_ang": f["w_ang"], "w_flash": f["w_flash"],
+                "w_ang": f["w_ang"], "w_flash": f["w_flash"], "comeback": (f["comeback_t"] > 0.0),
                 "mood": mood, "squash": f["squash"], "alive": f["alive"],
                 "crown": (ko_done and idx == winner_idx) or ((not ko_done) and f["hp"] > fighters[1 - idx]["hp"]),
                 "sunglasses": (ko_done and idx == winner_idx),
@@ -487,8 +524,11 @@ def simulate_weapon_battle(
         "headline_done": f"{win_name} WINS BY K.O.!",
         "cta_done": f"COMMENT '{win_name}' IF YOUR PICK WON!",
         "quiz_popup": {
+            "pause_badge": "PAUSED  •  CHOOSE YOUR FIGHTER!",
             "header": f"PICK YOUR WINNER:  {spec1['name']}  VS  {spec2['name']}",
             "cta": "DOUBLE TAP TO CHOOSE THE WINNER!",
+            "portrait_a": {"name": spec1["name"], "skin": spec1["skin"], "col": spec1["col"]},
+            "portrait_b": {"name": spec2["name"], "skin": spec2["skin"], "col": spec2["col"]},
             "col_a": spec1["col"],
             "col_b": spec2["col"],
             "show_sec": 3.2 if is_long else 2.0,
@@ -544,6 +584,9 @@ def render_world_weapon_battle(canvas: np.ndarray, glow: np.ndarray, st: dict[st
             p2 = (int(tr[i][0] + ox), int(tr[i][1] + oy))
             cv2.line(canvas, p1, p2, tuple(int(col[c] * a * 0.65) for c in range(3)), max(3, int(20 * a)), cv2.LINE_AA)
         fx, fy = f["x"] + ox, f["y"] + oy
+        if f.get("comeback"):
+            cv2.circle(glow, (int(fx * S), int(fy * S)), max(8, int((f["r"] + 26) * S)), (255, 214, 48), -1, cv2.LINE_AA)
+            cv2.circle(canvas, (int(fx), int(fy)), int(f["r"] + 16), (255, 224, 68), 4, cv2.LINE_AA)
         draw_weapon(canvas, glow, fx, fy, f["r"], f["w_ang"], f["weapon"], col, f["w_flash"])
         draw_character_orb(
             canvas, glow, fx, fy, f["r"], col,
@@ -557,15 +600,23 @@ def render_world_weapon_battle(canvas: np.ndarray, glow: np.ndarray, st: dict[st
         if 0 <= sxi < W and 0 <= syi < H:
             cv2.circle(canvas, (sxi, syi), max(2, int(psz * life)), (int(cr * life), int(cg * life), int(cb * life)), -1, cv2.LINE_AA)
 
-    # Floating RPG combat damage numbers (-8, CRIT!, CLASH!, OVERDRIVE!)
+    # Floating RPG combat damage numbers (-8, CRIT!, CLASH!, OVERDRIVE!, PLOT TWIST!)
     for tx, ty, _vy, life, txt, tcol in st["pop_texts"]:
         a = min(1.0, life * 1.6)
         dc = (int(tcol[0] * a), int(tcol[1] * a), int(tcol[2] * a))
-        scale = 1.05 if ("OVERDRIVE" in txt or "K.O." in txt) else 0.88
-        (tw, _), _ = cv2.getTextSize(txt, cv2.FONT_HERSHEY_DUPLEX, scale, 3)
-        px_i, py_i = int(tx - tw * 0.5 + ox), int(ty + oy)
-        cv2.putText(canvas, txt, (px_i + 2, py_i + 2), cv2.FONT_HERSHEY_DUPLEX, scale, (10, 12, 24), 5, cv2.LINE_AA)
-        cv2.putText(canvas, txt, (px_i, py_i), cv2.FONT_HERSHEY_DUPLEX, scale, dc, 3, cv2.LINE_AA)
+        scale = 1.02 if ("OVERDRIVE" in txt or "K.O." in txt or "TWIST" in txt) else 0.88
+        (tw, th), _ = cv2.getTextSize(txt, cv2.FONT_HERSHEY_DUPLEX, scale, 3)
+        if tw > 880:
+            scale = 0.78
+            (tw, th), _ = cv2.getTextSize(txt, cv2.FONT_HERSHEY_DUPLEX, scale, 3)
+        px_i, py_i = int(max(44, min(W - tw - 44, tx - tw * 0.5 + ox))), int(ty + oy)
+        if "PLOT TWIST" in txt:
+            cv2.rectangle(canvas, (px_i - 18, py_i - th - 12), (px_i + tw + 18, py_i + 12), (218, 36, 68), -1)
+            cv2.rectangle(canvas, (px_i - 18, py_i - th - 12), (px_i + tw + 18, py_i + 12), (255, 224, 68), 3)
+            cv2.putText(canvas, txt, (px_i, py_i), cv2.FONT_HERSHEY_DUPLEX, scale, (255, 255, 255), 3, cv2.LINE_AA)
+        else:
+            cv2.putText(canvas, txt, (px_i + 2, py_i + 2), cv2.FONT_HERSHEY_DUPLEX, scale, (10, 12, 24), 5, cv2.LINE_AA)
+            cv2.putText(canvas, txt, (px_i, py_i), cv2.FONT_HERSHEY_DUPLEX, scale, dc, 3, cv2.LINE_AA)
 
 
 # =============================================================================

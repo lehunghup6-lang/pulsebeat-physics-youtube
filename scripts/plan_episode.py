@@ -45,6 +45,7 @@ INSTRUMENT_LABELS = {
 }
 
 MODE_DESCRIPTIONS = {
+    "winding_race": "a serpentine S-curve asphalt obstacle track where two mini racing cars or country/myth marbles dodge rotating windmills, sliding pistons, bumpers, and nitro pads with a late comeback twist",
     "weapon_battle": "an RPG weapon-ball arena battle where two expressive fighters clash spinning neon blades, hammers, saws, and shields to the melody until K.O.",
     "stickman_parkour": "an articulated neon cyber-runner stickman leaping and performing 360-degree front-flips across glowing musical rooftop beat-pads",
     "fire_vs_water": "a territorial grid battle where blazing fire and electric water fight cell by cell with a live score tug-of-war to the melody",
@@ -196,6 +197,20 @@ def _build_compound_title_and_cover(
         ]
         hook_line = f"Every bounce plays {s_title}—don't blink, it's racing the countdown through {n_r} rotating rings!"
         ending_line = f"Escaped with 0.1s left as all {n_r} rings shattered—did you guess the song before the reveal?"
+    elif mode == "winding_race":
+        cover_text = "WHO SURVIVES THE CURVES?" if is_long else "WHO CROSSES FIRST?"
+        title_opts = [
+            f"Winding Obstacle Track Race Playing {s_title} #Shorts",
+            f"Mini Cars vs Spinning Windmills: {s_title} #Shorts",
+            f"Wait for the Nitro Comeback Twist! ({s_title}) #Shorts",
+            f"Serpentine S-Curve Physics Duel on {inst_short} #Shorts",
+            f"2 Racers Dodge Pistons & Nitro: {composer_last} #Shorts",
+            f"Pause & Pick Your Racer: {s_title} Track #Shorts",
+            f"Wild Obstacle Course Finish Playing {s_title} #Shorts",
+            f"60fps Curving Asphalt Race: {s_title} #Shorts",
+        ]
+        hook_line = f"Pick your racer—don't miss the late nitro twist on {s_title}!"
+        ending_line = "Checkered line crossed after that mega-nitro twist—comment 'I WON' if your racer won!"
     elif mode == "weapon_battle":
         cover_text = "WHO WINS IN 6 SECONDS?" if not is_long else "WHO SURVIVES THIS WEAPON DUEL?"
         title_opts = [
@@ -608,6 +623,8 @@ def build_seo_aeo_description(
             pinned_comment = "Which color did you back through all 6 narrow gates—Cyan, Gold, or Coral? Drop your next classical song request below!"
         else:
             pinned_comment = "Team Cyan or Team Coral? Comment who you picked + the next classical melody you want in 60fps!"
+    elif mode == "winding_race":
+        pinned_comment = f"Did your racer survive the spinning windmills & nitro comeback twist on \"{song['title']}\"? Comment 'I WON' + which two cars or flags should race next!"
     elif mode == "weapon_battle":
         pinned_comment = f"Congrats if your weapon fighter won \"{song['title']}\"! Comment 'I WON' + which weapon matchup you want next!"
     elif mode == "stickman_parkour":

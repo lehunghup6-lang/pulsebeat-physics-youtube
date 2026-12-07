@@ -48,7 +48,7 @@ def main() -> int:
     ap.add_argument(
         "--mode",
         choices=[
-            "weapon_battle", "stickman_parkour",
+            "winding_race", "weapon_battle", "stickman_parkour",
             "fire_vs_water", "split_100_vs_speed", "piano_survival",
             "red_vs_blue_territory", "glass_floors_drop",
             "flag_sound_scanner", "exponential_rays", "side_stealer_morph",

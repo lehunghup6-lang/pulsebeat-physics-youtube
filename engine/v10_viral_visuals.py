@@ -73,16 +73,90 @@ def build_v10_background(bg_style: str) -> np.ndarray | None:
 # WORLD 6: FAMOUS FLAGS SOUND SCANNER (38 MILLION VIEWS FORMAT!)
 # =============================================================================
 _FLAG_ROSTER = [
-    {"code": "JPN", "name": "JAPAN", "accent": (232, 36, 62)},
-    {"code": "CAN", "name": "CANADA", "accent": (235, 42, 54)},
-    {"code": "USA", "name": "USA", "accent": (52, 118, 245)},
-    {"code": "BRA", "name": "BRAZIL", "accent": (32, 188, 92)},
-    {"code": "VNM", "name": "VIETNAM", "accent": (232, 38, 44)},
-    {"code": "MEX", "name": "MEXICO", "accent": (24, 168, 86)},
-    {"code": "FRA", "name": "FRANCE", "accent": (42, 92, 224)},
-    {"code": "GER", "name": "GERMANY", "accent": (248, 198, 24)},
-    {"code": "KOR", "name": "SOUTH KOREA", "accent": (56, 122, 238)},
-    {"code": "UK", "name": "UNITED KINGDOM", "accent": (38, 86, 212)},
+    {
+        "code": "JPN", "name": "JAPAN", "skin": "flag_jpn", "accent": (232, 36, 62),
+        "tune": "SAKURA FOLK", "inst": "koto_harp", "inst_lbl": "KOTO HARP", "bass": 45,
+        # Traditional Sakura Sakura (Japanese Hirajoshi pentatonic: A4-B4-C5-E5-F5!)
+        "notes": [69, 69, 71, 69, 69, 71, 69, 71, 72, 71, 69, 71, 69, 65, 64, 62, 64, 65, 65, 64, 62, 69, 71, 72, 71, 69, 65, 64],
+        "step_s": 0.24,
+    },
+    {
+        "code": "VNM", "name": "VIETNAM", "skin": "flag_vnm", "accent": (232, 38, 44),
+        "tune": "TRONG COM FOLK", "inst": "oud_kalimba", "inst_lbl": "DAN TRANH", "bass": 43,
+        # Traditional Vietnamese Trong Com (bright joyful G-A-C-D-E pentatonic!)
+        "notes": [67, 69, 72, 74, 72, 69, 67, 62, 67, 69, 72, 69, 67, 74, 72, 69, 67, 64, 62, 67, 69, 72, 74, 76, 74, 72, 69, 67],
+        "step_s": 0.22,
+    },
+    {
+        "code": "MEX", "name": "MEXICO", "skin": "flag_mex", "accent": (24, 168, 86),
+        "tune": "HAT DANCE", "inst": "mariachi_pluck", "inst_lbl": "MARIACHI", "bass": 48,
+        # Jarabe Tapatio (Mexican Hat Dance — festive rapid bounce!)
+        "notes": [79, 76, 72, 79, 76, 72, 79, 76, 72, 74, 76, 77, 74, 71, 67, 79, 77, 74, 79, 77, 74, 79, 77, 74, 76, 77, 79, 76, 72],
+        "step_s": 0.19,
+    },
+    {
+        "code": "USA", "name": "USA", "skin": "flag_usa", "accent": (52, 118, 245),
+        "tune": "YANKEE DOODLE", "inst": "brass_fanfare", "inst_lbl": "BRASS HORN", "bass": 48,
+        # Yankee Doodle (1755 Public Domain march fanfare!)
+        "notes": [72, 72, 74, 76, 72, 76, 74, 67, 72, 72, 74, 76, 72, 71, 72, 72, 74, 76, 77, 76, 74, 72, 71, 67, 69, 71, 72, 72],
+        "step_s": 0.21,
+    },
+    {
+        "code": "BRA", "name": "BRAZIL", "skin": "flag_bra", "accent": (32, 188, 92),
+        "tune": "SAMBA GROOVE", "inst": "mariachi_pluck", "inst_lbl": "SAMBA MARIMBA", "bass": 45,
+        # Tico-Tico no Fuba (1917 Public Domain energetic Brazilian choro/samba!)
+        "notes": [76, 75, 76, 77, 76, 72, 69, 72, 76, 79, 77, 74, 71, 74, 76, 75, 76, 77, 76, 72, 69, 71, 72, 74, 76, 77, 76, 74, 72],
+        "step_s": 0.18,
+    },
+    {
+        "code": "KOR", "name": "SOUTH KOREA", "skin": "flag_kor", "accent": (56, 122, 238),
+        "tune": "ARIRANG FOLK", "inst": "koto_harp", "inst_lbl": "GAYAGEUM", "bass": 43,
+        # Traditional Korean Arirang (soulful pentatonic waltz!)
+        "notes": [67, 69, 67, 69, 72, 74, 76, 74, 72, 74, 76, 74, 72, 69, 67, 76, 76, 76, 74, 72, 74, 72, 69, 67, 69, 72, 74, 72],
+        "step_s": 0.25,
+    },
+    {
+        "code": "FRA", "name": "FRANCE", "skin": "flag_fra", "accent": (42, 92, 224),
+        "tune": "MARSEILLAISE", "inst": "brass_fanfare", "inst_lbl": "ORCHESTRA", "bass": 43,
+        # La Marseillaise (1792 Public Domain triumphant fanfare!)
+        "notes": [62, 67, 67, 69, 69, 74, 71, 67, 67, 71, 67, 64, 72, 69, 66, 67, 69, 71, 71, 71, 72, 71, 71, 69, 69, 74, 72, 71],
+        "step_s": 0.23,
+    },
+    {
+        "code": "GER", "name": "GERMANY", "skin": "flag_ger", "accent": (248, 198, 24),
+        "tune": "ODE TO JOY", "inst": "grand_piano", "inst_lbl": "GRAND PIANO", "bass": 48,
+        # Beethoven Symphony No. 9 (1824 Public Domain!)
+        "notes": [64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 64, 62, 62, 64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 62, 60],
+        "step_s": 0.23,
+    },
+    {
+        "code": "UK", "name": "UNITED KINGDOM", "skin": "flag_uk", "accent": (38, 86, 212),
+        "tune": "GREENSLEEVES", "inst": "celestial_harp", "inst_lbl": "CELTIC HARP", "bass": 45,
+        # Greensleeves (1580 Traditional English Folk!)
+        "notes": [69, 72, 74, 76, 77, 76, 74, 71, 67, 69, 71, 72, 69, 69, 68, 69, 71, 68, 64, 69, 72, 74, 76, 77, 76, 74, 71, 69],
+        "step_s": 0.24,
+    },
+    {
+        "code": "ITA", "name": "ITALY", "skin": "flag_ita", "accent": (32, 178, 88),
+        "tune": "TARANTELLA", "inst": "mariachi_pluck", "inst_lbl": "MANDOLIN", "bass": 45,
+        # Tarantella Napoletana (fast festive Italian folk dance!)
+        "notes": [69, 72, 76, 77, 76, 74, 72, 71, 69, 72, 76, 81, 79, 77, 76, 74, 72, 71, 69, 71, 72, 74, 76, 77, 76, 74, 72, 69],
+        "step_s": 0.17,
+    },
+    {
+        "code": "EGY", "name": "EGYPT", "skin": "flag_egy", "accent": (232, 178, 36),
+        "tune": "HIJAZ MAQAM", "inst": "oud_kalimba", "inst_lbl": "DESERT OUD", "bass": 38,
+        # Authentic Egyptian Hijaz Phrygian Dominant scale (D-Eb-F#-G-A-Bb-C#-D!)
+        "notes": [62, 63, 66, 67, 69, 70, 73, 74, 73, 70, 69, 67, 66, 63, 62, 66, 67, 69, 70, 69, 67, 66, 63, 62, 66, 69, 74, 73],
+        "step_s": 0.22,
+    },
+    {
+        "code": "CAN", "name": "CANADA", "skin": "flag_can", "accent": (235, 42, 54),
+        "tune": "O CANADA", "inst": "brass_fanfare", "inst_lbl": "FANFARE", "bass": 48,
+        # O Canada (1880 Public Domain melody!)
+        "notes": [64, 67, 67, 60, 62, 64, 65, 67, 69, 62, 64, 66, 67, 69, 71, 71, 69, 69, 67, 62, 64, 65, 64, 62, 64, 67, 72, 67],
+        "step_s": 0.24,
+    },
 ]
 
 
@@ -147,6 +221,18 @@ def _draw_rect_flag(canvas: np.ndarray, x1: int, y1: int, x2: int, y2: int, code
         patch[:, :t1] = (28, 74, 204)
         patch[:, t1:t2] = (250, 250, 255)
         patch[:, t2:] = (228, 42, 56)
+    elif code == "ITA":
+        t1, t2 = w // 3, (2 * w) // 3
+        patch[:, :t1] = (22, 152, 74)
+        patch[:, t1:t2] = (250, 250, 255)
+        patch[:, t2:] = (224, 38, 52)
+    elif code == "EGY":
+        t1, t2 = h // 3, (2 * h) // 3
+        patch[:t1, :] = (218, 32, 42)
+        patch[t1:t2, :] = (250, 250, 255)
+        patch[t2:, :] = (24, 26, 34)
+        # Golden Eagle of Saladin emblem
+        cv2.circle(patch, (cx, cy), max(5, int(h * 0.11)), (218, 172, 38), -1, cv2.LINE_AA)
     elif code == "GER":
         t1, t2 = h // 3, (2 * h) // 3
         patch[:t1, :] = (26, 28, 36)
@@ -179,47 +265,71 @@ def simulate_flag_sound_scanner(
     duration_tier: str,
     seed: int = 1006,
 ) -> dict[str, Any]:
-    """Sweeps a blazing neon sound-scanner laser across 6 iconic Country Flags (38M-view format!)
-    playing real synchronized melodic phrases + live colored audio oscilloscope waveform!"""
+    """Sweeps a blazing neon sound-scanner laser across 6 iconic Country Flags (38M-view format!),
+    each playing its OWN authentic traditional Public-Domain folk melody & native cultural timbre!"""
     is_long = duration_tier == "full_50s"
-    notes = song["notes"]
     n_flags = 6 if is_long else 3
     start_i = abs(seed) % len(_FLAG_ROSTER)
     flags = [_FLAG_ROSTER[(start_i + k) % len(_FLAG_ROSTER)] for k in range(n_flags)]
 
-    flag_dur = 7.4 if is_long else 1.85
+    flag_dur = 7.2 if is_long else 1.85
     end_pad = 2.0 if is_long else 0.9
     total_dur = n_flags * flag_dur + end_pad
     total_frames = int(round(total_dur * FPS))
 
+    # Build authentic country-by-country melodic events (per-country native scale + native cultural instrument!)
     events: list[dict[str, Any]] = []
-    frames: list[dict[str, Any]] = []
     note_idx = 0
-    note_step = 0.24 if is_long else 0.16
-    next_note_t = 0.0
+    for f_i, fl in enumerate(flags):
+        t0 = f_i * flag_dur
+        t_end = (f_i + 1) * flag_dur
+        f_notes = fl["notes"]
+        step = float(fl["step_s"]) if is_long else max(0.14, float(fl["step_s"]) * 0.72)
+        t_cur = t0
+        k_n = 0
+        while t_cur < t_end - 0.08:
+            is_sw = (k_n == 0)
+            events.append({
+                "t": t_cur,
+                "kind": "shatter" if is_sw else "bounce",
+                "ring": f_i % 8,
+                "x": float(CX),
+                "y": float(CY),
+                "note": f_notes[k_n % len(f_notes)],
+                "instrument": fl["inst"],
+                "bass_midi": fl["bass"],
+                "beat_accent": (k_n % 4 == 0) or is_sw,
+                "finale": False,
+            })
+            note_idx += 1
+            k_n += 1
+            t_cur += step
 
+    # Triumphant finale chord on the final featured country's native instrument & root!
+    last_fl = flags[-1]
+    b_fin = last_fl["bass"]
+    events.append({
+        "t": n_flags * flag_dur,
+        "kind": "shatter",
+        "ring": 7,
+        "x": float(CX),
+        "y": float(CY),
+        "note": last_fl["notes"][0],
+        "instrument": last_fl["inst"],
+        "bass_midi": b_fin,
+        "finale_chord": [b_fin + 12, b_fin + 19, b_fin + 24, b_fin + 28, b_fin + 31],
+        "beat_accent": True,
+        "finale": True,
+    })
+    note_idx += 1
+
+    frames: list[dict[str, Any]] = []
     for fi in range(total_frames):
         t = fi * DT
         done = t >= n_flags * flag_dur
         f_idx = min(n_flags - 1, int(t / flag_dur))
         u_scan = 1.0 if done else ((t - f_idx * flag_dur) / flag_dur)
         cur_flag = flags[f_idx]
-
-        while (not done) and t >= next_note_t:
-            is_switch = (abs(next_note_t - f_idx * flag_dur) < note_step)
-            events.append({
-                "t": next_note_t, "kind": "shatter" if is_switch else "bounce",
-                "ring": f_idx % 8, "x": float(CX), "y": float(CY),
-                "note": notes[note_idx % len(notes)],
-                "beat_accent": (note_idx % 4 == 0) or is_switch, "finale": False,
-            })
-            note_idx += 1
-            next_note_t += note_step
-
-        if done and (not events or not events[-1].get("finale")):
-            events.append({"t": t, "kind": "shatter", "ring": 7, "x": float(CX), "y": float(CY), "note": notes[note_idx % len(notes)], "beat_accent": True, "finale": True})
-            note_idx += 1
-
         frames.append({
             "flags": flags,
             "active_i": f_idx,
@@ -230,35 +340,38 @@ def simulate_flag_sound_scanner(
             "t_since_done": (t - n_flags * flag_dur) if done else -1.0,
             "progress_num": 7 if done else min(6, int(((f_idx + u_scan) / n_flags) * 7)),
             "progress_den": 7,
-            "hud_text": f"ALL {n_flags} FLAGS SCANNED!   |   WHICH WON?" if done else f"SCANNING #{f_idx+1}/{n_flags}:  {cur_flag['name']}",
+            "hud_text": f"ALL {n_flags} NATIONAL FOLK TUNES PLAYED!" if done else f"#{f_idx+1}/{n_flags} {cur_flag['name']}  •  {cur_flag['tune']}",
             "hud_urgency": "gold" if done else ("red" if f_idx == n_flags - 1 else "normal"),
         })
 
     last_f = flags[-1]["name"]
-    print(f"  [World flag_sound_scanner] flags={[f['code'] for f in flags]}, dur={total_dur:.2f}s, notes={note_idx}")
+    print(f"  [World flag_sound_scanner] flags={[f['code'] + ':' + f['inst'] for f in flags]}, dur={total_dur:.2f}s, notes={note_idx}")
     return {
         "mode": "flag_sound_scanner",
         "world_renderer": "flag_scanner",
         "bg_style": "pitch_oled",
+        "skip_chord_pad": True,
         "show_eq": False,
         "duration": total_dur,
-        "subtitle_active": f"FLAG SOUND SCANNER  •  WAIT FOR {last_f}!",
-        "subtitle_done": f"SONG: {song['short_label']}",
-        "headline": f"HOW FLAGS SOUND — WAIT FOR {last_f}!",
+        "subtitle_active": f"NATIONAL FOLK SOUNDS  •  WAIT FOR {last_f}!",
+        "subtitle_done": f"FINALE: {last_f} ({last_fl['tune']})",
+        "headline": f"WAIT FOR {last_f}'S SOUND!",
         "headline_done": "WHICH COUNTRY SOUNDED BEST?",
         "cta_done": "COMMENT YOUR COUNTRY FOR PART 2!",
         "quiz_popup": {
-            "header": f"WHICH FLAG SOUNDS BEST?  WAIT FOR {last_f}!",
-            "cta": "DOUBLE TAP FOR YOUR FAVORITE FLAG!",
+            "pause_badge": "PAUSED  •  WHICH COUNTRY SOUNDS BEST?",
+            "header": f"{flags[0]['name']}  VS  {last_f}",
+            "cta": "DOUBLE TAP TO PICK YOUR FAVORITE FLAG!",
+            "portrait_a": {"name": flags[0]["name"], "skin": flags[0]["skin"], "col": flags[0]["accent"]},
+            "portrait_b": {"name": last_f, "skin": last_fl["skin"], "col": last_fl["accent"]},
             "col_a": flags[0]["accent"],
-            "col_b": flags[-1]["accent"],
-            "y_pos": 1390,
+            "col_b": last_fl["accent"],
         },
         "celebration_popup": {
-            "title": "CONGRATS! ALL FLAGS SCANNED!",
-            "sub": f"MELODY: {song['short_label']}",
-            "badge": "COMMENT YOUR FLAG FOR PART 2!",
-            "accent": flags[-1]["accent"],
+            "title": "CONGRATS! WORLD TOUR COMPLETE!",
+            "sub": f"FINALE: {last_f} — {last_fl['tune']}",
+            "badge": "COMMENT YOUR COUNTRY FOR PART 2!",
+            "accent": last_fl["accent"],
             "y_pos": 1290,
         },
         "events": events,
@@ -305,10 +418,14 @@ def render_world_flag_scanner(canvas: np.ndarray, glow: np.ndarray, st: dict[str
         cv2.line(canvas, (scan_x, fy1 - 20), (scan_x, fy2 + 20), (255, 255, 255), 5, cv2.LINE_AA)
         cv2.circle(canvas, (scan_x, (fy1 + fy2) // 2), 14, cur["accent"], -1, cv2.LINE_AA)
 
-    # Big Crisp Country Name Label under Flag
+    # Big Crisp Country Name + Authentic Folk Song & Native Instrument Label (pure ASCII for cv2!)
     cname = cur["name"]
-    (tw, _), _ = cv2.getTextSize(cname, cv2.FONT_HERSHEY_DUPLEX, 1.85, 3)
-    cv2.putText(canvas, cname, (CX - tw // 2 + ox, 1215 + oy), cv2.FONT_HERSHEY_DUPLEX, 1.85, (255, 255, 255), 3, cv2.LINE_AA)
+    c_sc = 1.85 if len(cname) <= 10 else 1.45
+    (tw, _), _ = cv2.getTextSize(cname, cv2.FONT_HERSHEY_DUPLEX, c_sc, 3)
+    cv2.putText(canvas, cname, (CX - tw // 2 + ox, 1208 + oy), cv2.FONT_HERSHEY_DUPLEX, c_sc, (255, 255, 255), 3, cv2.LINE_AA)
+    sub_folk = f"{cur.get('tune', '')}  |  {cur.get('inst_lbl', '')}"
+    (tw_s, _), _ = cv2.getTextSize(sub_folk, cv2.FONT_HERSHEY_SIMPLEX, 0.92, 2)
+    cv2.putText(canvas, sub_folk, (CX - tw_s // 2 + ox, 1255 + oy), cv2.FONT_HERSHEY_SIMPLEX, 0.92, (255, 224, 96), 2, cv2.LINE_AA)
 
     # Live Colored Audio Oscilloscope Waveform reacting to the scan!
     wy_mid = 1365 + oy

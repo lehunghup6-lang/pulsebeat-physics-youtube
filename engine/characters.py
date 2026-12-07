@@ -33,38 +33,69 @@ WEAPON_LOADOUTS: list[dict[str, Any]] = [
 
 FACTION_MATCHUPS_2P: list[list[dict[str, Any]]] = [
     [
-        {"name": "BLAZE", "skin": "flame", "col": (255, 92, 62)},
-        {"name": "FROST", "skin": "frost", "col": (38, 214, 255)},
+        {"name": "USA", "skin": "flag_usa", "col": (66, 145, 255)},
+        {"name": "JAPAN", "skin": "flag_jpn", "col": (255, 78, 98)},
+    ],
+    [
+        {"name": "ZEUS", "skin": "star", "col": (255, 208, 38)},
+        {"name": "POSEIDON", "skin": "frost", "col": (34, 214, 255)},
+    ],
+    [
+        {"name": "VIETNAM", "skin": "flag_vnm", "col": (245, 58, 62)},
+        {"name": "BRAZIL", "skin": "flag_bra", "col": (46, 214, 118)},
+    ],
+    [
+        {"name": "DRAGON", "skin": "flame", "col": (255, 92, 46)},
+        {"name": "SHADOW", "skin": "horns", "col": (188, 72, 255)},
     ],
     [
         {"name": "CAT", "skin": "cat", "col": (255, 110, 168)},
         {"name": "DOG", "skin": "dog", "col": (250, 196, 48)},
     ],
     [
-        {"name": "USA", "skin": "flag_usa", "col": (66, 145, 255)},
-        {"name": "JAPAN", "skin": "flag_jpn", "col": (255, 78, 98)},
-    ],
-    [
-        {"name": "BRAZIL", "skin": "flag_bra", "col": (46, 214, 118)},
-        {"name": "FRANCE", "skin": "flag_fra", "col": (82, 138, 255)},
-    ],
-    [
         {"name": "KOREA", "skin": "flag_kor", "col": (255, 96, 128)},
         {"name": "GERMANY", "skin": "flag_ger", "col": (250, 204, 28)},
     ],
     [
-        {"name": "VIETNAM", "skin": "flag_vnm", "col": (245, 58, 62)},
-        {"name": "UK", "skin": "flag_uk", "col": (72, 142, 255)},
+        {"name": "SAMURAI", "skin": "cyber", "col": (56, 218, 248)},
+        {"name": "SPARTAN", "skin": "flame", "col": (255, 78, 86)},
     ],
     [
-        {"name": "KNIGHT", "skin": "cyber", "col": (56, 218, 248)},
+        {"name": "FRANCE", "skin": "flag_fra", "col": (82, 138, 255)},
+        {"name": "UK", "skin": "flag_uk", "col": (255, 78, 108)},
+    ],
+    [
+        {"name": "BLAZE", "skin": "flame", "col": (255, 92, 62)},
+        {"name": "FROST", "skin": "frost", "col": (38, 214, 255)},
+    ],
+    [
+        {"name": "TITAN", "skin": "star", "col": (255, 196, 36)},
         {"name": "NINJA", "skin": "horns", "col": (232, 78, 255)},
     ],
+]
+
+CAR_MATCHUPS_2P: list[list[dict[str, Any]]] = [
     [
-        {"name": "SUN", "skin": "star", "col": (255, 202, 34)},
-        {"name": "MOON", "skin": "frost", "col": (132, 146, 255)},
+        {"name": "RED GT", "skin": "car", "col": (255, 62, 78), "accent": (255, 224, 110)},
+        {"name": "CYAN F1", "skin": "car", "col": (34, 214, 255), "accent": (230, 252, 255)},
+    ],
+    [
+        {"name": "USA GT", "skin": "car", "col": (58, 132, 255), "accent": (255, 78, 92)},
+        {"name": "JAPAN F1", "skin": "car", "col": (248, 250, 255), "accent": (235, 38, 62)},
+    ],
+    [
+        {"name": "GOLD TURBO", "skin": "car", "col": (252, 198, 28), "accent": (255, 250, 215)},
+        {"name": "VIPER PURPLE", "skin": "car", "col": (192, 78, 255), "accent": (56, 232, 196)},
+    ],
+    [
+        {"name": "VIETNAM GT", "skin": "car", "col": (238, 42, 52), "accent": (255, 224, 38)},
+        {"name": "BRAZIL F1", "skin": "car", "col": (36, 206, 102), "accent": (255, 218, 34)},
     ],
 ]
+
+
+def pick_car_matchup(seed: int) -> list[dict[str, Any]]:
+    return [dict(item) for item in CAR_MATCHUPS_2P[abs(seed) % len(CAR_MATCHUPS_2P)]]
 
 FACTION_MATCHUPS_3P: list[list[dict[str, Any]]] = [
     [
@@ -207,6 +238,36 @@ def _draw_flag_fill(canvas: np.ndarray, cx: int, cy: int, r: int, skin: str) -> 
         cv2.line(patch, (0, c), (d, c), (248, 249, 255), max(6, r // 3), cv2.LINE_AA)
         cv2.line(patch, (c, 0), (c, d), (228, 36, 54), max(3, r // 5), cv2.LINE_AA)
         cv2.line(patch, (0, c), (d, c), (228, 36, 54), max(3, r // 5), cv2.LINE_AA)
+    elif skin == "flag_mex":
+        t1, t2 = d // 3, (2 * d) // 3
+        patch[:, :t1] = (18, 148, 74)
+        patch[:, t1:t2] = (248, 249, 252)
+        patch[:, t2:] = (222, 36, 48)
+        cv2.circle(patch, (c, c), max(5, int(r * 0.25)), (158, 108, 52), -1, cv2.LINE_AA)
+    elif skin == "flag_ita":
+        t1, t2 = d // 3, (2 * d) // 3
+        patch[:, :t1] = (22, 154, 74)
+        patch[:, t1:t2] = (248, 249, 252)
+        patch[:, t2:] = (226, 38, 52)
+    elif skin == "flag_egy":
+        t1, t2 = d // 3, (2 * d) // 3
+        patch[:t1, :] = (220, 32, 42)
+        patch[t1:t2, :] = (248, 249, 252)
+        patch[t2:, :] = (24, 26, 34)
+        cv2.circle(patch, (c, c), max(5, int(r * 0.22)), (222, 174, 38), -1, cv2.LINE_AA)
+    elif skin == "flag_can":
+        t1, t2 = d // 4, d - d // 4
+        patch[:, :t1] = (226, 32, 46)
+        patch[:, t1:t2] = (248, 249, 252)
+        patch[:, t2:] = (226, 32, 46)
+        mr = max(6, int(r * 0.42))
+        pts = np.array([
+            [c, c - mr], [c + mr // 3, c - mr // 3], [c + mr, c - mr // 4],
+            [c + mr // 2, c + mr // 5], [c + int(mr * 0.7), c + int(mr * 0.65)],
+            [c, c + mr // 2], [c - int(mr * 0.7), c + int(mr * 0.65)],
+            [c - mr // 2, c + mr // 5], [c - mr, c - mr // 4], [c - mr // 3, c - mr // 3],
+        ], dtype=np.int32)
+        cv2.fillPoly(patch, [pts], (226, 32, 46), cv2.LINE_AA)
     else:
         return False
 
@@ -606,6 +667,251 @@ def draw_quiz_popup(
         rip_col = (255, 235, 240) if not light_ui else (255, 255, 255)
         if rip_phase < 0.75:
             cv2.circle(canvas, (rip_x, rip_y), rip_r, rip_col, 2, cv2.LINE_AA)
+
+
+# =============================================================================
+# 5B. TOP-DOWN MINI RACING CAR RENDERER (FOR WINDING TRACK RACE & PORTRAITS!)
+# =============================================================================
+def draw_mini_car(
+    canvas: np.ndarray,
+    glow: np.ndarray | None,
+    x: float,
+    y: float,
+    angle: float,
+    col: tuple[int, int, int],
+    accent: tuple[int, int, int] = (255, 240, 180),
+    scale: float = 1.0,
+    nitro: bool = False,
+    crown: bool = False,
+) -> None:
+    """Renders a sleek glowing top-down F1/GT racing car facing `angle` (radians)."""
+    S = 0.25
+    ca, sa = math.cos(angle), math.sin(angle)
+    nx, ny = -sa, ca  # right-hand lateral vector
+
+    def _pt(fwd: float, lat: float) -> list[int]:
+        return [int(round(x + (ca * fwd + nx * lat) * scale)), int(round(y + (sa * fwd + ny * lat) * scale))]
+
+    if glow is not None:
+        gcol = (255, 210, 60) if nitro else col
+        cv2.circle(glow, (int(x * S), int(y * S)), max(5, int(34 * scale * S)), gcol, -1, cv2.LINE_AA)
+
+    # Nitro twin jet flames behind rear wing!
+    if nitro:
+        for lat_f in (-9.0, 9.0):
+            pts_f = np.array([_pt(-26, lat_f - 5), _pt(-26, lat_f + 5), _pt(-58, lat_f)], dtype=np.int32)
+            cv2.fillConvexPoly(canvas, pts_f, (56, 226, 255), cv2.LINE_AA)
+            pts_in = np.array([_pt(-26, lat_f - 2.5), _pt(-26, lat_f + 2.5), _pt(-44, lat_f)], dtype=np.int32)
+            cv2.fillConvexPoly(canvas, pts_in, (255, 250, 210), cv2.LINE_AA)
+
+    # 4 Black Rubber Racing Wheels
+    for wf, wl in ((16, -18), (16, 18), (-16, -19), (-16, 19)):
+        wpts = np.array([
+            _pt(wf - 7, wl - 4), _pt(wf + 7, wl - 4),
+            _pt(wf + 7, wl + 4), _pt(wf - 7, wl + 4),
+        ], dtype=np.int32)
+        cv2.fillConvexPoly(canvas, wpts, (18, 22, 32), cv2.LINE_AA)
+
+    # Aerodynamic Chassis Body
+    body = np.array([
+        _pt(30, -9), _pt(34, 0), _pt(30, 9),
+        _pt(10, 16), _pt(-24, 16), _pt(-28, 12),
+        _pt(-28, -12), _pt(-24, -16), _pt(10, -16),
+    ], dtype=np.int32)
+    cv2.fillPoly(canvas, [body], col, cv2.LINE_AA)
+    cv2.polylines(canvas, [body], True, (245, 250, 255), max(2, int(2.5 * scale)), cv2.LINE_AA)
+
+    # Center Racing Stripe
+    stripe = np.array([_pt(30, -3.5), _pt(30, 3.5), _pt(-25, 3.5), _pt(-25, -3.5)], dtype=np.int32)
+    cv2.fillConvexPoly(canvas, stripe, accent, cv2.LINE_AA)
+
+    # Glossy Dark Cockpit Windshield
+    glass = np.array([_pt(13, -8), _pt(13, 8), _pt(-7, 10), _pt(-7, -10)], dtype=np.int32)
+    cv2.fillConvexPoly(canvas, glass, (18, 28, 48), cv2.LINE_AA)
+    cv2.line(canvas, tuple(_pt(10, -5)), tuple(_pt(10, 5)), (175, 232, 255), max(2, int(2 * scale)), cv2.LINE_AA)
+
+    # Rear Spoiler Wing
+    wing = np.array([_pt(-22, -19), _pt(-29, -19), _pt(-29, 19), _pt(-22, 19)], dtype=np.int32)
+    cv2.fillConvexPoly(canvas, wing, accent, cv2.LINE_AA)
+    cv2.polylines(canvas, [wing], True, (20, 24, 38), 2, cv2.LINE_AA)
+
+    # Bright LED Headlights
+    for lh in (-9, 9):
+        hl = tuple(_pt(29, lh))
+        cv2.circle(canvas, hl, max(2, int(3.5 * scale)), (255, 252, 220), -1, cv2.LINE_AA)
+
+    if crown:
+        xi, yi = int(round(x)), int(round(y - 34 * scale))
+        pts_c = np.array([
+            [xi - 14, yi], [xi - 16, yi - 12], [xi - 5, yi - 5],
+            [xi, yi - 16], [xi + 5, yi - 5], [xi + 16, yi - 12], [xi + 14, yi],
+        ], dtype=np.int32)
+        cv2.fillPoly(canvas, [pts_c], (255, 214, 38), cv2.LINE_AA)
+
+
+# =============================================================================
+# 5C. CINEMA FREEZE-FRAME PORTRAIT QUIZ OVERLAY (PAUSES GAME 2.6s -> 3..2..1..GO!)
+# =============================================================================
+@lru_cache(maxsize=64)
+def _build_freeze_card_base(
+    top_badge: str,
+    name_a: str,
+    name_b: str,
+    cta_text: str,
+    col_a: tuple[int, int, int],
+    col_b: tuple[int, int, int],
+    has_two_sides: bool,
+    light_ui: bool,
+) -> np.ndarray:
+    """Renders crisp glassmorphic Center-Stage Freeze-Frame Portrait Quiz Card (920x420)."""
+    cw, ch = 920, 420
+    img = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+
+    bg_fill = (255, 255, 255, 245) if light_ui else (12, 16, 36, 242)
+    border_c = (38, 52, 98, 240) if light_ui else (92, 214, 255, 245)
+    d.rounded_rectangle([8, 24, cw - 8, ch - 8], radius=34, fill=bg_fill, outline=border_c, width=5)
+
+    # Top "GAME PAUSED" badge pill (auto-sized to text so it NEVER clips!)
+    f_tag = _font_bold(24)
+    tb = d.textbbox((0, 0), top_badge, font=f_tag)
+    bp_w = max(500, min(cw - 72, (tb[2] - tb[0]) + 68))
+    if (tb[2] - tb[0]) > bp_w - 36:
+        f_tag = _font_bold(21)
+        tb = d.textbbox((0, 0), top_badge, font=f_tag)
+        bp_w = max(500, min(cw - 72, (tb[2] - tb[0]) + 56))
+    bx1 = (cw - bp_w) // 2
+    d.rounded_rectangle([bx1, 2, bx1 + bp_w, 48], radius=24, fill=(255, 208, 36, 255), outline=(255, 252, 225, 255), width=3)
+    d.text(((cw - (tb[2] - tb[0])) // 2, 11), top_badge, font=f_tag, fill=(20, 16, 6, 255))
+
+    txt_col = (20, 28, 48, 255) if light_ui else (246, 250, 255, 255)
+    if has_two_sides:
+        # Left & Right Portrait Medallion Rings + Bold Fighter/Country/Car Names!
+        f_nm = _font_bold(34)
+        for cx_p, nm, col_p in ((220, name_a, col_a), (cw - 220, name_b, col_b)):
+            d.ellipse([cx_p - 76, 76, cx_p + 76, 228], fill=(24, 30, 56, 220), outline=(*col_p, 255), width=6)
+            nb = d.textbbox((0, 0), nm, font=f_nm)
+            if nb[2] - nb[0] > 280:
+                f_nm2 = _font_bold(26)
+                nb = d.textbbox((0, 0), nm, font=f_nm2)
+                d.text((cx_p - (nb[2] - nb[0]) // 2, 242), nm, font=f_nm2, fill=txt_col)
+            else:
+                d.text((cx_p - (nb[2] - nb[0]) // 2, 240), nm, font=f_nm, fill=txt_col)
+    else:
+        # Solo Music Quiz Header inside Center Freeze Card!
+        f_mid = _font_bold(42)
+        mb = d.textbbox((0, 0), name_a, font=f_mid)
+        if mb[2] - mb[0] > cw - 80:
+            f_mid = _font_bold(34)
+            mb = d.textbbox((0, 0), name_a, font=f_mid)
+        d.text(((cw - (mb[2] - mb[0])) // 2, 92), name_a, font=f_mid, fill=txt_col)
+
+    # Bottom Glowing Double-Tap Heart Pill
+    pill_l, pill_t, pill_r, pill_b = 46, 306, cw - 46, 378
+    d.rounded_rectangle([pill_l, pill_t, pill_r, pill_b], radius=34, fill=(238, 44, 96, 248), outline=(255, 224, 234, 245), width=3)
+    f_cta = _font_bold(31)
+    cb = d.textbbox((0, 0), cta_text, font=f_cta)
+    if cb[2] - cb[0] > (pill_r - pill_l - 80):
+        f_cta = _font_bold(26)
+        cb = d.textbbox((0, 0), cta_text, font=f_cta)
+    ctw = cb[2] - cb[0]
+    total_w = ctw + 44
+    start_x = (cw - total_w) // 2
+    hx, hy = start_x + 16, (pill_t + pill_b) // 2
+    d.ellipse([hx - 14, hy - 11, hx + 1, hy + 4], fill=(255, 255, 255, 255))
+    d.ellipse([hx - 1, hy - 11, hx + 14, hy + 4], fill=(255, 255, 255, 255))
+    d.polygon([(hx - 13, hy - 1), (hx + 13, hy - 1), (hx, hy + 14)], fill=(255, 255, 255, 255))
+    d.text((start_x + 42, pill_t + 17), cta_text, font=f_cta, fill=(255, 255, 255, 255))
+    return np.array(img)
+
+
+def draw_freeze_quiz_overlay(
+    canvas: np.ndarray,
+    freeze_lt: float,
+    freeze_dur: float,
+    quiz_cfg: dict[str, Any],
+    light_ui: bool = False,
+) -> None:
+    """Draws full Cinema Freeze-Frame Quiz Overlay while the game is PAUSED for 2.6s!
+    Shows live vector portraits (Characters, Flags, or Mini Cars) + 3..2..1..GO! countdown + Double-Tap Pill!
+    """
+    if freeze_lt < 0.0 or freeze_lt > freeze_dur:
+        return
+
+    # 1. Soft cinematic dim over frozen gameplay frame so paused action stays visible behind the card!
+    if light_ui:
+        canvas[:] = np.clip(canvas.astype(np.float32) * 0.80 + 28.0, 0, 255).astype(np.uint8)
+    else:
+        canvas[:] = (canvas.astype(np.float32) * 0.52).astype(np.uint8)
+
+    # Spring pop-in & crisp exit
+    if freeze_lt < 0.22:
+        p = freeze_lt / 0.22
+        ease = 1.0 - (1.0 - p) ** 3
+        slide_y = int((1.0 - ease) * 55)
+        alpha = min(1.0, p * 1.4)
+    elif freeze_lt > freeze_dur - 0.22:
+        alpha = max(0.0, (freeze_dur - freeze_lt) / 0.22)
+        slide_y = int((1.0 - alpha) * 28)
+    else:
+        slide_y = 0
+        alpha = 1.0
+
+    p_a = quiz_cfg.get("portrait_a")
+    p_b = quiz_cfg.get("portrait_b")
+    has_two = bool(p_a and p_b)
+    top_badge = quiz_cfg.get("pause_badge", "PAUSED  •  CHOOSE YOUR WINNER!" if has_two else "PAUSED  •  MUSIC QUIZ!")
+    name_a = p_a["name"] if has_two else quiz_cfg.get("header", "CAN YOU NAME THIS SONG?")
+    name_b = p_b["name"] if has_two else ""
+    col_a = tuple(p_a["col"]) if has_two else tuple(quiz_cfg.get("col_a", (34, 211, 238)))
+    col_b = tuple(p_b["col"]) if has_two else tuple(quiz_cfg.get("col_b", (255, 86, 118)))
+    cta_text = quiz_cfg.get("cta", "DOUBLE TAP TO CHOOSE THE WINNER!")
+
+    card = _build_freeze_card_base(top_badge, name_a, name_b, cta_text, col_a, col_b, has_two, light_ui)
+    cw, ch = card.shape[1], card.shape[0]
+    x0 = (W - cw) // 2
+    y0 = 735 + slide_y + int(round(math.sin(freeze_lt * 13.0) * 3.0))
+    _alpha_blit(canvas, card, x0, y0, opacity=alpha)
+
+    if alpha > 0.45:
+        # 2. Draw REAL Character / Flag / Mini-Car Portraits live inside the two medallions!
+        if has_two:
+            for cx_off, p_spec, face_dir in ((220, p_a, 1.0), (cw - 220, p_b, -1.0)):
+                px, py = float(x0 + cx_off), float(y0 + 152)
+                sk = str(p_spec.get("skin", "cyber"))
+                col_p = tuple(p_spec["col"])
+                if sk == "car":
+                    draw_mini_car(canvas, None, px, py, -math.pi * 0.5, col_p, tuple(p_spec.get("accent", (255, 240, 180))), scale=1.45, nitro=True)
+                else:
+                    draw_character_orb(canvas, None, px, py, 50.0, col_p, vx=face_dir * 200.0, vy=-40.0, mood="normal", skin=sk, light_ui=False)
+
+        # 3. Giant Center Countdown Circle (3 -> 2 -> 1 -> GO!)
+        rem = max(0.0, freeze_dur - freeze_lt)
+        if freeze_lt >= freeze_dur - 0.35:
+            cd_txt = "GO!"
+            cd_col = (52, 235, 148)
+        else:
+            step = max(1, min(3, int(math.ceil((rem - 0.35) / max(0.1, (freeze_dur - 0.35) / 3.0)))))
+            cd_txt = str(step)
+            cd_col = (255, 214, 48) if step > 1 else (255, 86, 118)
+        ccx = x0 + cw // 2
+        ccy = y0 + (158 if has_two else 222)
+        cv2.circle(canvas, (ccx, ccy), 54, (20, 26, 52), -1, cv2.LINE_AA)
+        cv2.circle(canvas, (ccx, ccy), 54, cd_col, 5, cv2.LINE_AA)
+        sc_t = 1.65 if cd_txt != "GO!" else 1.25
+        (tw, th), _ = cv2.getTextSize(cd_txt, cv2.FONT_HERSHEY_DUPLEX, sc_t, 4)
+        cv2.putText(canvas, cd_txt, (ccx - tw // 2, ccy + th // 2), cv2.FONT_HERSHEY_DUPLEX, sc_t, cd_col, 4, cv2.LINE_AA)
+
+        # 4. Shrinking Gold Countdown Progress Bar + Double-Tap Ripple!
+        rem_frac = max(0.0, 1.0 - freeze_lt / freeze_dur)
+        bl_x, br_x, by_l = x0 + 56, x0 + cw - 56, y0 + ch - 22
+        cv2.line(canvas, (bl_x, by_l), (br_x, by_l), (42, 52, 84), 8, cv2.LINE_AA)
+        bw_n = int((br_x - bl_x) * rem_frac)
+        if bw_n > 4:
+            cv2.line(canvas, (bl_x, by_l), (bl_x + bw_n, by_l), (255, 214, 48), 8, cv2.LINE_AA)
+        rip = (freeze_lt * 2.5) % 1.0
+        if rip < 0.78:
+            cv2.circle(canvas, (x0 + 128, y0 + 342), int(18 + rip * 28), (255, 238, 244), 3, cv2.LINE_AA)
 
 
 # =============================================================================

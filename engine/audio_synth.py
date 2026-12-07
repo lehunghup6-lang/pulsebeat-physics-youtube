@@ -49,6 +49,40 @@ def synth_note(midi: float, instrument: str = "grand_piano", dur: float = 2.0, v
             fk = f0 * k
             if fk < SR * 0.42:
                 sig += amp * np.sin(2 * np.pi * fk * t + k * 0.35) * np.exp(-t * (1.55 * d_mul))
+    elif instrument == "koto_harp":
+        # Crisp Japanese Koto / Korean Gayageum plucked string (distinctive pitch-bend shimmer!)
+        sig = np.zeros(n, dtype=np.float32)
+        pitch_env = 1.0 + 0.018 * np.exp(-t * 28.0)
+        for k, amp, d_mul in [(1, 0.86, 1.15), (2, 0.56, 1.5), (3, 0.34, 2.0), (4, 0.20, 2.6), (5, 0.12, 3.4)]:
+            fk = f0 * k
+            if fk < SR * 0.42:
+                phase = 2 * np.pi * fk * np.cumsum(pitch_env) / SR
+                sig += amp * np.sin(phase + k * 0.2) * np.exp(-t * (2.2 * d_mul))
+    elif instrument == "brass_fanfare":
+        # Triumphant warm orchestral brass horn (for USA / France / Germany national fanfares!)
+        sig = np.zeros(n, dtype=np.float32)
+        swell = 1.0 - 0.55 * np.exp(-t * 14.0)
+        for k, amp, d_mul in [(1, 0.85, 1.0), (2, 0.62, 1.1), (3, 0.42, 1.3), (4, 0.24, 1.6), (5, 0.12, 2.1)]:
+            fk = f0 * k
+            if fk < SR * 0.42:
+                sig += amp * np.sin(2 * np.pi * fk * t) * swell * np.exp(-t * (1.8 * d_mul))
+        sig = np.tanh(sig * 1.15)
+    elif instrument == "mariachi_pluck":
+        # Bright festive Latin guitar / marimba double-pluck (for Mexico / Brazil / Italy!)
+        sig = (
+            0.80 * np.sin(2 * np.pi * f0 * t) * np.exp(-t * 4.5)
+            + 0.42 * np.sin(2 * np.pi * (f0 * 2.0) * t) * np.exp(-t * 7.2)
+            + 0.24 * np.sin(2 * np.pi * (f0 * 3.0) * t) * np.exp(-t * 11.0)
+            + 0.14 * np.sin(2 * np.pi * (f0 * 4.0) * t) * np.exp(-t * 16.0)
+        )
+    elif instrument == "oud_kalimba":
+        # Expressive Vietnamese Dan Tranh / Oud resonant folk string!
+        sig = (
+            0.82 * np.sin(2 * np.pi * f0 * t) * np.exp(-t * 2.6)
+            + 0.36 * np.sin(2 * np.pi * (f0 * 2.0) * t) * np.exp(-t * 4.8)
+            + 0.28 * np.sin(2 * np.pi * (f0 * 3.01) * t) * np.exp(-t * 8.0)
+            + 0.14 * np.sin(2 * np.pi * (f0 * 5.02) * t) * np.exp(-t * 14.0)
+        )
     elif instrument == "neon_synth":
         # Warm lush dreamy synth pluck (softened harmonics, smooth filter envelope)
         sig = (
@@ -209,6 +243,35 @@ def apply_lush_concert_reverb(stereo: np.ndarray) -> np.ndarray:
     return out
 
 
+def synth_freeze_sfx(kind: str = "freeze_tick", step: int = 3) -> np.ndarray:
+    """Crisp cinema quiz countdown SFX during the 2.6s mid-video Freeze-Frame Pause (3.. 2.. 1.. GO!)."""
+    if kind == "freeze_go":
+        dur = 0.42
+        n = int(dur * SR)
+        t = np.linspace(0.0, dur, n, dtype=np.float32)
+        # Bright uplifting major-fifth lock-in chime!
+        sig = (
+            0.55 * np.sin(2 * np.pi * 880.0 * t) * np.exp(-t * 8.0)
+            + 0.45 * np.sin(2 * np.pi * 1318.5 * t) * np.exp(-t * 6.5)
+            + 0.35 * np.sin(2 * np.pi * 1760.0 * t) * np.exp(-t * 9.0)
+        )
+    else:
+        dur = 0.20
+        n = int(dur * SR)
+        t = np.linspace(0.0, dur, n, dtype=np.float32)
+        # Crisp rising woodblock/heartbeat tick for 3 -> 2 -> 1!
+        f_base = {3: 520.0, 2: 620.0, 1: 740.0}.get(step, 580.0)
+        sig = (
+            0.65 * np.sin(2 * np.pi * f_base * t) * np.exp(-t * 24.0)
+            + 0.35 * np.sin(2 * np.pi * (f_base * 1.5) * t) * np.exp(-t * 32.0)
+            + 0.25 * np.sin(2 * np.pi * 92.0 * t) * np.exp(-t * 18.0)
+        )
+    att = min(int(0.004 * SR), n // 8)
+    if att > 1:
+        sig[:att] *= np.linspace(0.0, 1.0, att, dtype=np.float32)
+    return (sig * 0.55).astype(np.float32)
+
+
 def synthesize_track_and_eq(
     events: list[dict[str, Any]],
     song: dict[str, Any],
@@ -218,16 +281,29 @@ def synthesize_track_and_eq(
     cx: int,
     width: int,
     eq_bars: int = 36,
+    skip_chord_pad: bool = False,
+    freeze_window: tuple[float, float] | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Build smooth legato stereo audio mix + per-frame 36-band reactive FFT EQ array."""
-    stereo = build_flowing_chord_pad(song, duration)
+    n_total = int(round(duration * SR))
+    if skip_chord_pad:
+        stereo = np.zeros((n_total, 2), dtype=np.float32)
+    else:
+        stereo = build_flowing_chord_pad(song, duration)
+        # Duck background chord pad cleanly during mid-video Freeze-Frame Quiz pause!
+        if freeze_window is not None:
+            f0_s = max(0, int(freeze_window[0] * SR))
+            f1_s = min(n_total, int(freeze_window[1] * SR))
+            if f1_s > f0_s:
+                stereo[f0_s:f1_s] *= 0.22
     note_cache: dict[tuple[int, str, float], np.ndarray] = {}
     bass_cache: dict[int, np.ndarray] = {}
 
-    def get_cached_note(midi_val: int, dur_r: float) -> np.ndarray:
-        key = (midi_val, instrument, dur_r)
+    def get_cached_note(midi_val: int, dur_r: float, inst_override: str | None = None) -> np.ndarray:
+        use_inst = inst_override or instrument
+        key = (midi_val, use_inst, dur_r)
         if key not in note_cache:
-            note_cache[key] = synth_note(float(midi_val), instrument=instrument, dur=dur_r, velocity=1.0)
+            note_cache[key] = synth_note(float(midi_val), instrument=use_inst, dur=dur_r, velocity=1.0)
         return note_cache[key]
 
     bass_roots = song["bass_roots"]
@@ -236,9 +312,15 @@ def synthesize_track_and_eq(
 
     for ev in events:
         t_ev = float(ev["t"])
+        kind = ev["kind"]
+        if kind in ("freeze_tick", "freeze_go"):
+            place_stereo(stereo, synth_freeze_sfx(kind, int(ev.get("step", 3))), t_ev, pan=0.0, gain=0.95)
+            continue
+
         pan = (ev["x"] - cx) / (width * 0.48)
         midi_val = int(ev["note"])
-        kind = ev["kind"]
+        ev_inst = ev.get("instrument")
+        ev_bass = ev.get("bass_midi")
         dt_prev = t_ev - prev_ev_t if prev_ev_t >= 0 else 0.30
         prev_ev_t = t_ev
 
@@ -246,29 +328,30 @@ def synthesize_track_and_eq(
         dyn_gain = 0.62 if dt_prev < 0.13 else (0.76 if dt_prev < 0.20 else 0.88)
 
         if kind in ("shatter", "win"):
-            bm = int(bass_roots[shatter_count % len(bass_roots)])
+            bm = int(ev_bass) if ev_bass is not None else int(bass_roots[shatter_count % len(bass_roots)])
             if bm not in bass_cache:
                 bass_cache[bm] = synth_warm_bass(float(bm), dur=1.35)
-            place_stereo(stereo, get_cached_note(midi_val, 2.2), t_ev, pan=pan, gain=0.92)
+            place_stereo(stereo, get_cached_note(midi_val, 2.2, ev_inst), t_ev, pan=pan, gain=0.92)
             # Soft warm harmony octave/fifth shimmer
-            place_stereo(stereo, get_cached_note(midi_val - 12, 1.8), t_ev + 0.012, pan=-pan * 0.4, gain=0.35)
+            place_stereo(stereo, get_cached_note(midi_val - 12, 1.8, ev_inst), t_ev + 0.012, pan=-pan * 0.4, gain=0.35)
             place_stereo(stereo, bass_cache[bm], t_ev, pan=0.0, gain=0.62)
             place_stereo(stereo, synth_soft_shimmer(shatter_count, float(bm)), t_ev, pan=pan * 0.6, gain=0.52)
             shatter_count += 1
             if ev.get("finale"):
-                for k, m_ch in enumerate(song["finale_chord"]):
+                fin_chord = ev.get("finale_chord") or song["finale_chord"]
+                for k, m_ch in enumerate(fin_chord):
                     place_stereo(
                         stereo,
-                        get_cached_note(int(m_ch), 2.4),
+                        get_cached_note(int(m_ch), 2.4, ev_inst),
                         t_ev + 0.04 + k * 0.065,
                         pan=(k - 3) * 0.18,
                         gain=0.58,
                     )
         else:
-            place_stereo(stereo, get_cached_note(midi_val, 1.85), t_ev, pan=pan, gain=dyn_gain)
+            place_stereo(stereo, get_cached_note(midi_val, 1.85, ev_inst), t_ev, pan=pan, gain=dyn_gain)
             # Every 4th melody bounce, add a gentle warm root bass pulse for musical groove!
             if ev.get("beat_accent"):
-                bm = int(bass_roots[(shatter_count + int(t_ev // 3.2)) % len(bass_roots)])
+                bm = int(ev_bass) if ev_bass is not None else int(bass_roots[(shatter_count + int(t_ev // 3.2)) % len(bass_roots)])
                 if bm not in bass_cache:
                     bass_cache[bm] = synth_warm_bass(float(bm), dur=1.25)
                 place_stereo(stereo, bass_cache[bm], t_ev, pan=0.0, gain=0.34)

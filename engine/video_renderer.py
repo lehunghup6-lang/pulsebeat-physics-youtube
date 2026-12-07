@@ -158,30 +158,11 @@ def render_episode_video(
     frames_data = sim["frames"]
     total_frames = len(frames_data)
 
-    # 1. Synthesize 48kHz Stereo Audio + 36-band FFT EQ
-    stereo, eq_frames = synthesize_track_and_eq(
-        sim["events"],
-        song=song,
-        instrument=instrument,
-        duration=duration,
-        fps=FPS,
-        cx=CX,
-        width=W,
-        eq_bars=36,
-    )
-    wav_path = out_mp4.with_suffix(".wav")
-    pcm = (stereo * 32767.0).astype(np.int16)
-    with wave.open(str(wav_path), "wb") as wf:
-        wf.setnchannels(2)
-        wf.setsampwidth(2)
-        wf.setframerate(SR)
-        wf.writeframes(pcm.tobytes())
-
-    # 2. Precompute World-Specific Background (8 Distinct Visual Styles — ZERO Monotone Templates!)
+    # 1. Pre-check World Config + Mid-Video 2.6s FREEZE-FRAME Portrait Quiz (ONLY on long videos >= 20s!)
     from engine.characters import (
         SOLO_MASCOT_SKINS,
         draw_character_orb,
-        draw_quiz_popup,
+        draw_freeze_quiz_overlay,
         draw_winner_celebration_popup,
     )
     from engine.visual_worlds import WORLD_RENDERERS, build_world_background
@@ -193,17 +174,18 @@ def render_episode_video(
     light_ui = bool(sim.get("light_ui", False))
     show_eq = bool(sim.get("show_eq", True))
 
-    # Interactive Mid-Video Quiz Popup — ONLY on long videos (>= 20s), appearing cleanly at MID-VIDEO (~36%..47%)!
-    # Short 6s clips stay 100% uncluttered action-first (only versus modes show the concise Winner Congrats banner at K.O.).
     is_long_ep = duration >= 20.0
     is_versus_mode = sim.get("mode") in (
-        "weapon_battle", "plinko_race", "color_race",
+        "weapon_battle", "plinko_race", "color_race", "winding_race",
         "fire_vs_water", "split_100_vs_speed", "piano_survival",
         "red_vs_blue_territory", "glass_floors_drop",
     )
 
     if not is_long_ep:
         quiz_popup = None
+        freeze_idx = -1
+        freeze_n = 0
+        freeze_dur = 0.0
     else:
         raw_q = sim.get("quiz_popup")
         if raw_q is None:
@@ -213,20 +195,61 @@ def render_episode_video(
                     "cta": "DOUBLE TAP TO CHOOSE THE WINNER!",
                     "col_a": (34, 211, 238),
                     "col_b": (255, 86, 118),
-                    "y_pos": 1350,
+                    "portrait_a": {"name": "CYAN", "skin": "frost", "col": (34, 211, 238)},
+                    "portrait_b": {"name": "CORAL", "skin": "flame", "col": (255, 86, 118)},
                 }
             else:
                 raw_q = {
-                    "header": "MUSIC QUIZ: CAN YOU NAME THIS SONG?",
+                    "header": "CAN YOU NAME THIS SONG?",
                     "cta": "DOUBLE TAP IF YOU KNOW THIS SONG!",
                     "col_a": palette[0],
                     "col_b": palette[min(3, len(palette) - 1)],
-                    "y_pos": 1340,
                 }
         quiz_popup = dict(raw_q)
-        # Trigger cleanly in the middle of the video (~36% mark, lasting 4.8s) so viewers see the action first!
-        quiz_popup["start_sec"] = round(duration * 0.36, 2)
-        quiz_popup["dur_sec"] = 4.8
+        freeze_idx = max(1, min(total_frames - 30, int(round(total_frames * 0.365))))
+        freeze_dur = 2.6
+        freeze_n = int(round(freeze_dur * FPS))
+
+    freeze_t0 = (freeze_idx / FPS) if freeze_n > 0 else -1.0
+    duration_render = duration + freeze_dur
+    total_out_frames = total_frames + freeze_n
+
+    # Shift post-freeze audio events seamlessly by +freeze_dur & inject 3..2..1..GO! countdown SFX!
+    audio_events: list[dict[str, Any]] = []
+    for ev in sim["events"]:
+        ev_c = dict(ev)
+        if freeze_n > 0 and float(ev_c["t"]) >= freeze_t0:
+            ev_c["t"] = float(ev_c["t"]) + freeze_dur
+        audio_events.append(ev_c)
+    if freeze_n > 0:
+        audio_events.extend([
+            {"t": freeze_t0 + 0.06, "kind": "freeze_tick", "step": 3, "x": float(CX), "note": 60},
+            {"t": freeze_t0 + 0.82, "kind": "freeze_tick", "step": 2, "x": float(CX), "note": 62},
+            {"t": freeze_t0 + 1.58, "kind": "freeze_tick", "step": 1, "x": float(CX), "note": 64},
+            {"t": freeze_t0 + 2.26, "kind": "freeze_go", "step": 0, "x": float(CX), "note": 67},
+        ])
+        audio_events.sort(key=lambda e: float(e["t"]))
+
+    # 2. Synthesize 48kHz Stereo Audio + 36-band FFT EQ (100% locked to Freeze-Frame timeline!)
+    stereo, eq_frames = synthesize_track_and_eq(
+        audio_events,
+        song=song,
+        instrument=instrument,
+        duration=duration_render,
+        fps=FPS,
+        cx=CX,
+        width=W,
+        eq_bars=36,
+        skip_chord_pad=bool(sim.get("skip_chord_pad", False)),
+        freeze_window=(freeze_t0, freeze_t0 + freeze_dur) if freeze_n > 0 else None,
+    )
+    wav_path = out_mp4.with_suffix(".wav")
+    pcm = (stereo * 32767.0).astype(np.int16)
+    with wave.open(str(wav_path), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(pcm.tobytes())
 
     celebration_popup = sim.get("celebration_popup")
     if not is_long_ep and not is_versus_mode:
@@ -290,8 +313,9 @@ def render_episode_video(
         eq_colors.append(tuple(int(palette[i0][k] * (1 - u) + palette[i1][k] * u) for k in range(3)))
 
     # 4. Stream RGB24 Frames to FFmpeg (Broadcast 60fps H.264 + 48kHz -14 LUFS Stereo AAC)
-    sample_indices = set(np.linspace(0, total_frames - 1, 9, dtype=int).tolist())
+    sample_indices = set(np.linspace(0, total_out_frames - 1, 9, dtype=int).tolist())
     sampled: list[tuple[float, np.ndarray]] = []
+    out_fi = 0
     log_path = out_mp4.with_suffix(".ffmpeg.log")
 
     cmd = [
@@ -456,7 +480,7 @@ def render_episode_video(
 
             # Reactive 36-Bar EQ Spectrum (ONLY on selected worlds so channel thumbnails look 100% diverse!)
             if show_eq:
-                eq_v = eq_frames[fi]
+                eq_v = eq_frames[min(out_fi, len(eq_frames) - 1)]
                 for bi in range(eq_bars):
                     bc = eq_colors[bi]
                     bh = max(8, int(eq_v[bi] * 140))
@@ -489,9 +513,6 @@ def render_episode_video(
             f_rgb, f_a = ftr_done if st["done"] else ftr_active
             _blend_rgba_strip(out, f_rgb, f_a, 1638)
 
-            # Interactive Opening Quiz Popup ("DOUBLE TAP TO CHOOSE THE WINNER!")
-            draw_quiz_popup(out, t, quiz_popup, light_ui=light_ui)
-
             # End-of-Video Winner Celebration Popup ("CONGRATS! [WINNER] WINS!")
             if st["done"]:
                 if first_done_t is None:
@@ -501,9 +522,21 @@ def render_episode_video(
                     t_sd = max(0.0, t - first_done_t)
                 draw_winner_celebration_popup(out, t_sd, celebration_popup, light_ui=light_ui)
 
+            # Mid-Video 2.6s TRUE GAME-PAUSE FREEZE-FRAME PORTRAIT QUIZ (long videos only!)
+            if freeze_n > 0 and fi == freeze_idx and quiz_popup is not None:
+                frozen_frame = out.copy()
+                for fk in range(freeze_n):
+                    f_out = frozen_frame.copy()
+                    draw_freeze_quiz_overlay(f_out, fk / FPS, freeze_dur, quiz_popup, light_ui=light_ui)
+                    proc.stdin.write(f_out.tobytes())
+                    if out_fi in sample_indices:
+                        sampled.append((out_fi / FPS, f_out.copy()))
+                    out_fi += 1
+
             proc.stdin.write(out.tobytes())
-            if fi in sample_indices:
-                sampled.append((t, out.copy()))
+            if out_fi in sample_indices:
+                sampled.append((out_fi / FPS, out.copy()))
+            out_fi += 1
 
         proc.stdin.close()
         rc = proc.wait()
@@ -521,7 +554,7 @@ def render_episode_video(
     tw, th, pad, hdr_h = 360, 640, 16, 74
     sheet = Image.new("RGB", (tw * 3 + pad * 4, th * 3 + pad * 4 + hdr_h), (10, 13, 20))
     sd = ImageDraw.Draw(sheet)
-    title_str = f"{sim['mode'].upper()}  •  {song['title']}  |  {duration:.1f}s @ {FPS}fps"
+    title_str = f"{sim['mode'].upper()}  •  {song['title']}  |  {duration_render:.1f}s @ {FPS}fps"
     f_sh = _fit_font(sd, title_str, "BeVietnamPro-ExtraBold.ttf", sheet.width - pad * 2, 26, 16)
     sd.text((pad, 24), title_str, font=f_sh, fill=(248, 250, 252))
     f_ts = _font("JetBrainsMono-Bold.ttf", 22)
@@ -539,7 +572,7 @@ def render_episode_video(
         "mp4_path": str(out_mp4),
         "preview_png": str(preview_png),
         "cover_png": str(cover_png),
-        "duration_sec": duration,
+        "duration_sec": duration_render,
         "fps": FPS,
         "notes_total": sim["notes_total"],
         "hud_cache_entries": len(hud_cache),

@@ -33,8 +33,9 @@ CHANNEL_ID = os.environ.get("YT_CHANNEL_ID", "UCZGLbsHNOb1oZgu5m3rxFjA")
 YT_CATEGORY_ID = "24"  # Entertainment (highest global Shorts discovery for musical physics)
 MADE_FOR_KIDS = False
 
-# 21 Visual Physics Worlds -> Mapped cleanly to our 11 Pre-Cached YouTube Playlists (0 extra playlist quota!)
+# 22 Visual Physics Worlds -> Mapped cleanly to our 11 Pre-Cached YouTube Playlists (0 extra playlist quota!)
 MODE_PLAYLISTS = {
+    "winding_race": "Pinball & Plinko 1v1 Drop Races",
     "weapon_battle": "Weapon Ball Musical Battles",
     "fire_vs_water": "Weapon Ball Musical Battles",
     "split_100_vs_speed": "Weapon Ball Musical Battles",
@@ -58,10 +59,10 @@ MODE_PLAYLISTS = {
     "duplicating_balls": "Duplicating Ball Musical Chaos",
 }
 
-# Sequential Round-Robin Rotation per Slot (v10: tests EVERY Outlier World sequentially without repeating!)
+# Sequential Round-Robin Rotation per Slot (v11: prioritizes Winding Track Race + tests EVERY World sequentially!)
 SLOT_ROTATION_POOLS = {
-    1: ["weapon_battle", "fire_vs_water", "split_100_vs_speed", "piano_survival"],
-    2: ["plinko_race", "weapon_battle", "fire_vs_water"],
+    1: ["winding_race", "weapon_battle", "fire_vs_water", "split_100_vs_speed", "piano_survival"],
+    2: ["winding_race", "plinko_race", "weapon_battle", "fire_vs_water"],
     3: ["flag_sound_scanner", "glass_floors_drop", "emotional_xylophone", "stickman_parkour"],
     4: ["exponential_rays", "red_vs_blue_territory", "side_stealer_morph"],
     5: ["brick_breaker", "side_stealer_morph", "exponential_rays", "sierpinski_fractal"],

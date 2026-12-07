@@ -31,6 +31,10 @@ from engine.v10_viral_visuals import (
     V10_WORLD_RENDERERS,
     build_v10_background,
 )
+from engine.v11_winding_race import (
+    render_world_winding_race,
+    simulate_winding_race,
+)
 
 
 # =============================================================================
@@ -187,12 +191,15 @@ def simulate_plinko_race(
 
     gravity = 680.0 if is_long else 1120.0
     max_vy = 455.0 if is_long else 700.0
-    max_frames = int(round((54.0 if is_long else 7.8) * FPS))
+    max_frames = int(round((50.0 if is_long else 7.6) * FPS))
     finale_end_frame = max_frames
     cam_y = start_y - 360.0
 
     winner = None
     win_t = None
+    twist_triggered = False
+    twist_banner_t = 0.0
+    twist_text = ""
     note_idx = 0
     last_note_t = -1.0
     min_note_gap = 0.11 if is_long else 0.075
@@ -211,6 +218,21 @@ def simulate_plinko_race(
         t = fi * DT
         for spn in spinners:
             spn["angle"] += spn["omega"] * DT
+
+        # Late-game Plinko Comeback Twist around 68% down the board on 50s!
+        lead_cur = max(racers, key=lambda r: r["y"])
+        trail_cur = min(racers, key=lambda r: r["y"])
+        lead_pct_f = (lead_cur["y"] - start_y) / max(1.0, finish_y - start_y)
+        if is_long and (not twist_triggered) and winner is None and lead_pct_f >= 0.68:
+            twist_triggered = True
+            twist_banner_t = 2.4
+            twist_text = f"PLOT TWIST! {trail_cur['name']} TURBO DROP!"
+            trail_cur["vy"] = max_vy * 1.42
+            lead_cur["vy"] = -280.0
+            shake = 0.62
+            events.append({"t": t, "kind": "shatter", "ring": 5, "x": trail_cur["x"], "y": CY, "note": notes[note_idx % len(notes)], "beat_accent": True, "finale": False})
+            note_idx += 1
+            last_note_t = t
 
         for _ in range(sub_steps):
             for b in racers:
@@ -349,6 +371,7 @@ def simulate_plinko_race(
             if spn["flash"] > 0:
                 spn["flash"] = max(0.0, spn["flash"] - DT * 5.0)
         shake = max(0.0, shake - DT * 4.5)
+        twist_banner_t = max(0.0, twist_banner_t - DT)
         sparks = _update_sparks(sparks, DT)
 
         pct = min(100, max(0, int(((lead["y"] - start_y) / max(1.0, finish_y - start_y)) * 100)))
@@ -371,6 +394,7 @@ def simulate_plinko_race(
             "balls": ball_snaps,
             "pegs": vis_pegs,
             "spinners": vis_spins,
+            "twist_banner": twist_text if twist_banner_t > 0 else "",
             "sparks": [s.copy() for s in sparks],
             "shake": shake,
             "done": winner is not None,
@@ -398,8 +422,11 @@ def simulate_plinko_race(
         "headline_done": f"{win_name} WINS THE DROP!",
         "cta_done": f"COMMENT '{win_name}' IF YOUR PICK WON!",
         "quiz_popup": {
+            "pause_badge": "PAUSED  •  CHOOSE YOUR WINNER!",
             "header": f"PICK YOUR WINNER:  {names_vs}",
             "cta": "DOUBLE TAP TO CHOOSE THE WINNER!",
+            "portrait_a": {"name": racers_spec[0]["name"], "skin": racers_spec[0]["skin"], "col": racers_spec[0]["col"]},
+            "portrait_b": {"name": racers_spec[-1]["name"], "skin": racers_spec[-1]["skin"], "col": racers_spec[-1]["col"]},
             "col_a": racers_spec[0]["col"],
             "col_b": racers_spec[-1]["col"],
             "show_sec": 3.0 if is_long else 1.95,
@@ -484,6 +511,19 @@ def render_world_plinko(canvas: np.ndarray, glow: np.ndarray, st: dict[str, Any]
                 vx=bvx, vy=bvy, mood=bmood, skin=bskin, squash=bsq,
                 crown=bcrown, sunglasses=bshades,
             )
+
+    # Late-game Plot Twist Alert Banner
+    tb_txt = st.get("twist_banner", "")
+    if tb_txt:
+        sc_b = 1.0
+        (tw, th), _ = cv2.getTextSize(tb_txt, cv2.FONT_HERSHEY_DUPLEX, sc_b, 3)
+        if tw > 860:
+            sc_b = 0.80
+            (tw, th), _ = cv2.getTextSize(tb_txt, cv2.FONT_HERSHEY_DUPLEX, sc_b, 3)
+        px, py = CX - tw // 2 + ox, 535 + oy
+        cv2.rectangle(canvas, (px - 20, py - th - 12), (px + tw + 20, py + 12), (226, 38, 72), -1)
+        cv2.rectangle(canvas, (px - 20, py - th - 12), (px + tw + 20, py + 12), (255, 224, 68), 3)
+        cv2.putText(canvas, tb_txt, (px, py), cv2.FONT_HERSHEY_DUPLEX, sc_b, (255, 255, 255), 3, cv2.LINE_AA)
 
     # Sparks
     for px, py, _vx, _vy, life, psz, cr, cg, cb in st["sparks"]:
@@ -1646,6 +1686,7 @@ NEW_WORLD_MODES = {
     "pendulum_wave": simulate_pendulum_wave,
     "weapon_battle": simulate_weapon_battle,
     "stickman_parkour": simulate_stickman_parkour,
+    "winding_race": simulate_winding_race,
     **V10_WORLD_MODES,
 }
 
@@ -1657,5 +1698,6 @@ WORLD_RENDERERS = {
     "pendulum": render_world_pendulum,
     "weapon_battle": render_world_weapon_battle,
     "stickman": render_world_stickman,
+    "winding_race": render_world_winding_race,
     **V10_WORLD_RENDERERS,
 }
