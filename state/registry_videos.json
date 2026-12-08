@@ -614,5 +614,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-08T18:32:14.561436+00:00"
+  },
+  {
+    "job_id": "20261208_210100_s4_ultra_5s_side_stealer_morph_ode_to_joy",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.75,
+    "mode": "side_stealer_morph",
+    "song_id": "ode_to_joy",
+    "song_title": "Ode to Joy (Symphony No. 9)",
+    "instrument": "woody_marimba",
+    "theme_id": "arctic_aurora",
+    "title": "Pastel Pink Geometry Thief on Marimba #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "qc_score": 100,
+    "lufs": -13.7,
+    "youtube_video_id": "Qys049u8aSQ",
+    "youtube_url": "https://youtube.com/shorts/Qys049u8aSQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-08T21:01:16.016598+00:00"
   }
 ]
