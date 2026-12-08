@@ -548,5 +548,27 @@
     "likes": 16,
     "comments": 3,
     "created_utc": "2026-12-08T03:01:10.205649+00:00"
+  },
+  {
+    "job_id": "20261208_130058_s1_full_50s_fire_vs_water_fur_elise",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 43.083333333333336,
+    "mode": "fire_vs_water",
+    "song_id": "fur_elise",
+    "song_title": "Für Elise",
+    "instrument": "crystal_kalimba",
+    "theme_id": "arctic_aurora",
+    "title": "Watch Fire Battle Water Cell by Cell: Für Elise #Shorts",
+    "thumb_text": "FIRE OR WATER — WHO WINS?",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "eWcD14HA2lM",
+    "youtube_url": "https://youtube.com/shorts/eWcD14HA2lM",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-08T13:02:35.570773+00:00"
   }
 ]
