@@ -25,6 +25,7 @@ REGISTRY_VIDEOS_JSON = STATE_DIR / "registry_videos.json"
 PLAYLIST_CACHE_JSON = STATE_DIR / "playlist_cache.json"
 GROWTH_INSIGHTS_JSON = STATE_DIR / "growth_insights.json"
 CROSSPOST_LOG_JSON = STATE_DIR / "crosspost_log.json"
+WARMUP_STATE_JSON = STATE_DIR / "warmup_state.json"
 
 # Channel Identity (Clean Global Brand Channel)
 CHANNEL_NAME = os.environ.get("YT_CHANNEL_NAME", "PulseBeat Physics")
@@ -59,14 +60,14 @@ MODE_PLAYLISTS = {
     "duplicating_balls": "Duplicating Ball Musical Chaos",
 }
 
-# v13 YPP-Safe Quality Rotation per Active Slot (drops low-view geometric fillers; focuses on top-performing & tournament worlds!)
+# v13.1 Full 6-Slot Pure-Shorts Rotation (3x 50s + 3x 6s strictly alternating; low-view geometric fillers stay retired!)
 SLOT_ROTATION_POOLS = {
     1: ["winding_race", "weapon_battle", "split_100_vs_speed", "fire_vs_water", "piano_survival"],
-    2: ["winding_race", "plinko_race", "weapon_battle", "fire_vs_water"],
+    2: ["flag_sound_scanner", "side_stealer_morph", "plinko_race", "winding_race", "weapon_battle"],
     3: ["flag_sound_scanner", "emotional_xylophone", "side_stealer_morph", "glass_floors_drop"],
-    4: ["red_vs_blue_territory", "side_stealer_morph", "winding_race"],
-    5: ["flag_sound_scanner", "side_stealer_morph", "winding_race", "red_vs_blue_territory", "plinko_race"],
-    6: ["flag_sound_scanner", "side_stealer_morph", "winding_race"],
+    4: ["red_vs_blue_territory", "fire_vs_water", "side_stealer_morph", "plinko_race", "winding_race"],
+    5: ["weapon_battle", "winding_race", "flag_sound_scanner", "piano_survival", "split_100_vs_speed", "fire_vs_water"],
+    6: ["flag_sound_scanner", "side_stealer_morph", "red_vs_blue_territory", "winding_race", "plinko_race"],
 }
 
 DURATION_TIERS = {
@@ -101,7 +102,7 @@ DAILY_SLOTS_6 = [
         "label_est": "01:30 PM EST / 10:30 AM PST",
         "label_vn": "01:30 GMT+7",
         "duration_tier": "full_50s",
-        "mode": "stickman_parkour",
+        "mode": "flag_sound_scanner",
         "audience_wave": "US East Lunch Break + UK Prime Evening",
     },
     {
@@ -110,7 +111,7 @@ DAILY_SLOTS_6 = [
         "label_est": "04:00 PM EST / 01:00 PM PST",
         "label_vn": "04:00 GMT+7",
         "duration_tier": "ultra_5s",
-        "mode": "weapon_battle",
+        "mode": "red_vs_blue_territory",
         "audience_wave": "US East After-School + US West Lunch",
     },
     {
@@ -118,8 +119,8 @@ DAILY_SLOTS_6 = [
         "time_utc": "00:00",
         "label_est": "07:00 PM EST / 04:00 PM PST",
         "label_vn": "07:00 GMT+7",
-        "duration_tier": "ultra_5s",
-        "mode": "flag_sound_scanner",
+        "duration_tier": "full_50s",
+        "mode": "winding_race",
         "audience_wave": "US East Prime Dinner + US West Commute",
     },
     {
@@ -128,17 +129,20 @@ DAILY_SLOTS_6 = [
         "label_est": "10:00 PM EST / 07:00 PM PST",
         "label_vn": "10:00 GMT+7",
         "duration_tier": "ultra_5s",
-        "mode": "pendulum_wave",
+        "mode": "side_stealer_morph",
         "audience_wave": "US West Prime Evening + US East Bedtime Scroll",
     },
 ]
 
-# v13 Anti-Spam / YPP-Safe Cadence: 3 high-craft videos/day (2x 50s Tournament/Story + 1x 6s Outlier = 4,950/10,000 units/day!)
+# Full 6-Shorts/day Production Ceiling (1 Free GCP Project: 6 x 1,650 = 9,900/10,000 API units/day)
+# Paired with automatic 48h View-Health Safety Brake (auto steps down to brake4 [1,2,3,5] ONLY if 3 mature >24h vids stall <150 avg views!)
 WARMUP_ACTIVE_SLOTS = {
     "warmup1": [1, 3],                 # 2 Shorts/day (both 50s)
-    "warmup2": [1, 3, 5],              # 3 Shorts/day (2x 50s + 1x 6s)
-    "full": [1, 3, 5],                 # Default Production v13: 3 Shorts/day (20:00, 01:30, 07:00 VN — spaced 5.5h-13h apart!)
-    "max6": [1, 2, 3, 4, 5, 6],        # Optional high-volume override (6/day)
+    "warmup2": [1, 3, 5],              # 3 Shorts/day (all 50s)
+    "brake4": [1, 2, 3, 5],            # 4 Shorts/day (Auto 48h Safety Brake: 3x 50s + 1x 6s, 6,600 units/day)
+    "ramp5": [1, 2, 3, 4, 5],          # 5 Shorts/day (3x 50s + 2x 6s, 8,250 units/day)
+    "full": [1, 2, 3, 4, 5, 6],        # FULL CEILING: 6 Shorts/day (3x 50s + 3x 6s alternating, 9,900/10,000 units/day!)
+    "max6": [1, 2, 3, 4, 5, 6],        # Explicit 6/day alias
 }
 
 # 5 Distinct Multi-Color Neon Spectrum Themes (8 Vibrant Hues Each — Zero Monochrome!)

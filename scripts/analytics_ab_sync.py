@@ -74,10 +74,20 @@ def sync_ab_analytics() -> dict[str, Any]:
     }
     GROWTH_INSIGHTS_JSON.write_text(json.dumps(insights, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    from scripts.run_pipeline import evaluate_view_health_brake
+
+    brake = evaluate_view_health_brake(persist=True, notify=True)
+    cadence_line = (
+        f"SAFETY BRAKE 4/day [1,2,3,5] until {str(brake.get('brake_until_utc') or '')[:16]} UTC ({brake.get('reason')})"
+        if brake.get("brake_active")
+        else f"FULL 6/day [1..6] (last 3 mature avg={brake.get('mature_avg_3')})"
+    )
+
     ab_lines = [f"  • {x['id']}: avg {x['avg_views']} views ({x['videos']} vids)" for x in insights["ab_duration_5s_vs_50s"]]
     summary = (
         f"PulseBeat Physics A/B Sync\n"
         f"Subs: {insights['channel_snapshot']['subscribers']} | Total Views: {insights['channel_snapshot']['total_views']}\n"
+        f"Cadence: {cadence_line}\n"
         f"A/B 5s vs 50s:\n" + ("\n".join(ab_lines) or "  (no uploaded videos yet)")
     )
     print(summary)

@@ -38,6 +38,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           [ -f state/growth_insights.json ] && git add state/growth_insights.json
           [ -f state/registry_videos.json ] && git add state/registry_videos.json
+          [ -f state/warmup_state.json ] && git add state/warmup_state.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(analytics): update 5s vs 50s A/B insights [skip ci]"
             git pull --rebase origin main || true
