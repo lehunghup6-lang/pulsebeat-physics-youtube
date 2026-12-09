@@ -636,5 +636,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-08T21:01:16.016598+00:00"
+  },
+  {
+    "job_id": "20261209_000054_s5_full_50s_sierpinski_fractal_turkish_march",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.300000000000004,
+    "mode": "sierpinski_fractal",
+    "song_id": "turkish_march",
+    "song_title": "Turkish March (Rondo Alla Turca)",
+    "instrument": "neon_synth",
+    "theme_id": "midnight_gold",
+    "title": "Watch 1 Shape Become 59,049 (Turkish March) #Shorts",
+    "thumb_text": "1 TRIANGLE INTO 59,049!",
+    "qc_score": 100,
+    "lufs": -14.6,
+    "youtube_video_id": "ALyd7qSjPyY",
+    "youtube_url": "https://youtube.com/shorts/ALyd7qSjPyY",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-09T00:02:22.366041+00:00"
   }
 ]
