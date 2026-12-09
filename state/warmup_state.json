@@ -1,0 +1,25 @@
+{
+  "brake_active": false,
+  "stage_override": null,
+  "brake_until_utc": null,
+  "reason": "healthy",
+  "mature_avg_3": 3400.7,
+  "mature_sample": [
+    {
+      "created_utc": "2026-12-08T03:01:10.205649+00:00",
+      "views": 7336,
+      "mode": "flag_sound_scanner"
+    },
+    {
+      "created_utc": "2026-12-08T00:02:04.434330+00:00",
+      "views": 1349,
+      "mode": "exponential_rays"
+    },
+    {
+      "created_utc": "2026-12-07T21:00:56.641427+00:00",
+      "views": 1517,
+      "mode": "red_vs_blue_territory"
+    }
+  ],
+  "last_checked_utc": "2026-12-09T18:32:14.868170+00:00"
+}

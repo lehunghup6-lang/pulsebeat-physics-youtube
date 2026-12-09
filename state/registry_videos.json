@@ -702,5 +702,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-09T13:02:31.650554+00:00"
+  },
+  {
+    "job_id": "20261209_183214_s3_full_50s_flag_sound_scanner_sugar_plum",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 47.800000000000004,
+    "mode": "flag_sound_scanner",
+    "song_id": "sugar_plum",
+    "song_title": "Dance of the Sugar Plum Fairy",
+    "instrument": "neon_synth",
+    "theme_id": "synthwave_violet",
+    "title": "Canada to Brazil: Authentic Country Flag Sounds #Shorts",
+    "thumb_text": "WAIT FOR THE FINAL FLAG!",
+    "qc_score": 100,
+    "lufs": -15.1,
+    "youtube_video_id": "GoknMOPQqOs",
+    "youtube_url": "https://youtube.com/shorts/GoknMOPQqOs",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-09T18:33:30.498544+00:00"
   }
 ]
