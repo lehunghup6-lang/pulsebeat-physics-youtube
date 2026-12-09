@@ -33,6 +33,8 @@ from config.settings import (
     VISUAL_THEMES,
 )
 from engine.melodies import PUBLIC_DOMAIN_SONGS, get_song_by_id
+from engine.tournament import peek_next_match
+from engine.v10_viral_visuals import _FLAG_ROSTER
 
 INSTRUMENTS = ["grand_piano", "woody_marimba", "crystal_kalimba", "celestial_harp", "neon_synth"]
 
@@ -101,22 +103,25 @@ def _choose_next_combo(
     forced_instrument: str | None = None,
     forced_theme: str | None = None,
 ) -> tuple[dict[str, Any], str, str, int]:
-    """3-Layer Anti-Dup selector: exact (song,mode,tier) lock + recent song cooldown + 70/30 insights."""
+    """v13 Hard Anti-Dup selector: global (song, mode) lock across ALL tiers + 12-song cooldown + 70/30 insights."""
+    used_pairs = {(r.get("song_id"), r.get("mode")) for r in registry}
     used_triples = {(r.get("song_id"), r.get("mode"), r.get("duration_tier")) for r in registry}
-    recent_songs = [r.get("song_id") for r in registry[-10:]]
+    recent_songs = [r.get("song_id") for r in registry[-12:]]
     recent_insts = [r.get("instrument") for r in registry[-2:]]
     recent_themes = [r.get("theme_id") for r in registry[-2:]]
 
     if forced_song:
         song = get_song_by_id(forced_song)
     else:
-        # Prioritize songs never used with this (mode, duration_tier) AND not used in last 10 videos
+        # Strictest tier: NEVER reuse same (song, mode) even at different durations, AND not in last 12 uploads!
         candidates = [
             s for s in PUBLIC_DOMAIN_SONGS
-            if (s["id"], mode, duration_tier) not in used_triples and s["id"] not in recent_songs
+            if (s["id"], mode) not in used_pairs and s["id"] not in recent_songs
         ]
         if not candidates:
-            candidates = [s for s in PUBLIC_DOMAIN_SONGS if s["id"] not in recent_songs[-6:]]
+            candidates = [s for s in PUBLIC_DOMAIN_SONGS if (s["id"], mode) not in used_pairs]
+        if not candidates:
+            candidates = [s for s in PUBLIC_DOMAIN_SONGS if (s["id"], mode, duration_tier) not in used_triples and s["id"] not in recent_songs[-8:]]
         if not candidates:
             candidates = list(PUBLIC_DOMAIN_SONGS)
 
@@ -166,12 +171,20 @@ def _prefix2(title: str) -> str:
     return " ".join(toks[:2])
 
 
+def _get_flag_lineup(seed: int, is_long: bool) -> list[dict[str, Any]]:
+    n_flags = 6 if is_long else 3
+    start_i = abs(seed) % len(_FLAG_ROSTER)
+    return [_FLAG_ROSTER[(start_i + k) % len(_FLAG_ROSTER)] for k in range(n_flags)]
+
+
 def _build_compound_title_and_cover(
     song: dict[str, Any],
     mode: str,
     duration_tier: str,
     instrument: str,
     existing_titles: list[str],
+    tournament_ctx: dict[str, Any] | None = None,
+    flag_lineup: list[dict[str, Any]] | None = None,
 ) -> tuple[str, str, str, str]:
     """Return (title, cover_thumb_text, hook_line, ending_line) with <65% Title-Thumb overlap,
     ZERO repetitive title prefixes across consecutive videos, and ZERO < or > chars!"""
@@ -180,7 +193,53 @@ def _build_compound_title_and_cover(
     composer_last = song["composer"].split("(")[0].strip().split()[-1]
     inst_short = INSTRUMENT_LABELS[instrument].split()[-1]  # Piano / Marimba / Kalimba / Harp / Pluck
 
-    if mode == "shatter_rings":
+    def _pretty_name(raw: str) -> str:
+        _acronyms = {"GT", "F1", "USA", "UK", "QF1", "QF2", "QF3", "QF4", "SF1", "SF2", "HP"}
+        return " ".join(w.upper() if w.upper() in _acronyms else w.capitalize() for w in raw.split())
+
+    if tournament_ctx is not None:
+        s_num = tournament_ctx["season"]
+        rd_lbl = _pretty_name(tournament_ctx["round_label"])
+        mc = tournament_ctx["match_code"]
+        ta = _pretty_name(tournament_ctx["team_a"]["name"])
+        tb = _pretty_name(tournament_ctx["team_b"]["name"])
+        if mode == "winding_race":
+            cover_text = "WHO TAKES THE SEMIFINAL?" if mc.startswith("QF") else ("WHO WINS THE TROPHY?" if mc == "FINAL" else "WHO MAKES THE FINAL?")
+            title_opts = [
+                f"S{s_num} {mc}: {ta} vs {tb} Winding Track Cup #Shorts",
+                f"{ta} vs {tb} — Season {s_num} {rd_lbl} Race #Shorts",
+                f"Knockout Track Duel: {ta} vs {tb} (S{s_num} {mc}) #Shorts",
+                f"World Grand Prix S{s_num}: {ta} vs {tb} #Shorts",
+            ]
+            hook_line = f"{ta} faces {tb} in {rd_lbl}—don't miss the last-lap comeback on this track!"
+            ending_line = f"Bracket updated! Comment who you want winning Season {s_num} next!"
+        else:
+            cover_text = "WHO SURVIVES KNOCKOUT?" if mc != "FINAL" else "WHO WINS THE CUP?"
+            title_opts = [
+                f"S{s_num} {mc}: {ta} vs {tb} Weapon Arena Cup #Shorts",
+                f"{ta} vs {tb} — Season {s_num} {rd_lbl} Duel #Shorts",
+                f"Knockout Weapon Clash: {ta} vs {tb} (S{s_num}) #Shorts",
+                f"Arena Cup S{s_num} {mc}: {ta} vs {tb} #Shorts",
+            ]
+            hook_line = f"{ta} clashes with {tb} in {rd_lbl}—it's coming down to 12 HP!"
+            ending_line = f"Knockout locked into Season {s_num}'s bracket—who takes the next round?"
+    elif mode == "flag_sound_scanner" and flag_lineup:
+        f_first = _pretty_name(flag_lineup[0]["name"])
+        f_second = _pretty_name(flag_lineup[1]["name"])
+        f_last = _pretty_name(flag_lineup[-1]["name"])
+        n_fl = len(flag_lineup)
+        cover_text = "WAIT FOR THE FINAL FLAG!"
+        title_opts = [
+            f"How {f_first}, {f_second} & {f_last} Flags Sound #Shorts",
+            f"{n_fl} Country Flags Playing Their Native Folk Music #Shorts",
+            f"Wait For {f_last}'s Folk Sound ({n_fl} Countries) #Shorts",
+            f"{f_first} to {f_last}: Authentic Country Flag Sounds #Shorts",
+            f"Which Flag Sounds Best? {f_first} vs {f_last} #Shorts",
+            f"Laser Scanner Plays {n_fl} National Folk Tunes #Shorts",
+        ]
+        hook_line = f"Every flag triggers its real native folk melody—wait till it's scanning {f_last}!"
+        ending_line = f"All {n_fl} national folk tunes scanned—drop your country for our next world tour!"
+    elif mode == "shatter_rings":
         n_r = 8 if is_long else 4
         cover_text = "CAN IT BEAT THE CLOCK?" if is_long else "ONLY 1% WATCH TO 0:00"
         title_opts = [
@@ -531,142 +590,17 @@ def build_seo_aeo_description(
     theme_id: str,
     duration_sec: float,
     notes_total: int,
+    seed: int = 101,
+    tournament_ctx: dict[str, Any] | None = None,
+    winner_name: str | None = None,
 ) -> tuple[str, list[str], str, str]:
-    """Generate 5-Layer SEO + AEO Description, Tags, Pinned Comment & English SRT Captions."""
+    """v13 Anti-Template Natural Creator Description, Targeted Tags, Pinned Comment & Dynamic SRT.
+    6 distinct editorial styles — ZERO cloned 'What song is playing... KEY SIMULATION FACTS ... QUICK FAQ' bot blocks!
+    """
     is_long = duration_tier == "full_50s"
     inst_name = INSTRUMENT_LABELS[instrument]
     mode_desc = MODE_DESCRIPTIONS[mode]
-    theme_name = VISUAL_THEMES[theme_id]["name"]
     playlist_name = MODE_PLAYLISTS[mode]
-
-    # Layer 1: Direct Answer Lead (first 2 lines before "...more")
-    direct_lead = (
-        f"What song is playing in this 60fps bouncing ball physics video? "
-        f"Every collision triggers the next note of \"{song['title']}\" by {song['composer']} "
-        f"(100% Public Domain melody), performed live by real-time 2D physics inside {mode_desc} "
-        f"with custom stereo {inst_name} synthesis."
-    )
-
-    # Layer 2: Structured Entity & Key Facts
-    entity_block = "\n".join(
-        [
-            "KEY SIMULATION FACTS:",
-            f"- Featured Classical Melody: {song['title']} — {song['composer']} (Public Domain)",
-            f"- Physics Mode: {playlist_name} ({'Full ~50s Escalation' if is_long else 'Ultra-Short 6s Blitz'})",
-            f"- Audio Synthesis: Original 48kHz Stereo {inst_name} with Spatial L/R Panning (-14 LUFS)",
-            f"- Visual Profile: 1080x1920 60fps CFR Neon Physics ({theme_name} theme)",
-            f"- Total Notes Triggered: {notes_total} real-time physics collisions in {duration_sec:.1f}s",
-        ]
-    )
-
-    # Layer 3: Exact 00:00 Timestamps / Key Moments
-    if is_long:
-        t1 = int(duration_sec * 0.25)
-        t2 = int(duration_sec * 0.55)
-        t3 = int(duration_sec * 0.88)
-        chapters = "\n".join(
-            [
-                "TIMESTAMPS:",
-                f"00:00 Opening Bounce & {song['title']} Motif",
-                f"00:{t1:02d} Momentum & Speed Escalation",
-                f"00:{t2:02d} Rapid Melodic Cascade",
-                f"00:{t3:02d} Final Shatter & Grand Chord Finale",
-            ]
-        )
-    else:
-        t_end = max(3, int(duration_sec - 1.2))
-        chapters = "\n".join(
-            [
-                "TIMESTAMPS:",
-                f"00:00 Instant 60fps Launch ({song['title']})",
-                f"00:{t_end:02d} Final Impact & Loop Seam",
-            ]
-        )
-
-    # Layer 4: Quick FAQ Block (3 Voice/AI Search Questions for Google AI Overviews & YouTube Ask AI)
-    faq_block = "\n".join(
-        [
-            "QUICK FAQ:",
-            f"Q: What classical piece are the neon balls playing?",
-            f"A: They're playing \"{song['title']}\" composed by {song['composer']}, mapped note-by-note to real physics bounces.",
-            f"Q: Is the audio copyrighted or taken from another recording?",
-            f"A: No—the melody is Public Domain and every {inst_name} note is synthesized from mathematical waveforms in stereo.",
-            f"Q: Why does the tempo speed up toward the finale?",
-            f"A: Each bounce adds slight kinetic momentum and tightens collision spacing, naturally accelerating the melody.",
-        ]
-    )
-
-    # Layer 5: Playlist & Engagement CTA (Zero email, zero COPPA terms)
-    hashtags = f"#Shorts #OddlySatisfying #MusicalPhysics #BouncingBall #{song['id'].replace('_', '')} #60fps"
-    description = f"{direct_lead}\n\n{entity_block}\n\n{chapters}\n\n{faq_block}\n\nPlaylist: {playlist_name} | Channel: {CHANNEL_NAME}\n{hashtags}"
-
-    # SEO Tags (12-14 targeted Global English search terms)
-    tags = [
-        "bouncing ball music",
-        "satisfying physics",
-        "musical physics simulation",
-        "oddly satisfying 60fps",
-        song["title"].lower(),
-        song["composer"].split("(")[0].strip().lower(),
-        f"{song['title'].lower()} bouncing ball",
-        f"{inst_name.lower()} physics",
-        playlist_name.lower(),
-        "satisfying neon loop",
-        "classical music physics",
-        "pulsebeat physics",
-        "youtube shorts satisfying",
-    ]
-
-    # Pinned Comment (Comment Bait for Watch Time / APV boost)
-    if mode == "color_race":
-        if is_long:
-            pinned_comment = "Which color did you back through all 6 narrow gates—Cyan, Gold, or Coral? Drop your next classical song request below!"
-        else:
-            pinned_comment = "Team Cyan or Team Coral? Comment who you picked + the next classical melody you want in 60fps!"
-    elif mode == "winding_race":
-        pinned_comment = f"Did your racer survive the spinning windmills & nitro comeback twist on \"{song['title']}\"? Comment 'I WON' + which two cars or flags should race next!"
-    elif mode == "weapon_battle":
-        pinned_comment = f"Congrats if your weapon fighter won \"{song['title']}\"! Comment 'I WON' + which weapon matchup you want next!"
-    elif mode == "stickman_parkour":
-        pinned_comment = f"Did you recognize \"{song['title']}\" during the 360 parkour flips? Drop the next classical track you want our runner to jump!"
-    elif mode == "fire_vs_water":
-        pinned_comment = f"Team Fire or Team Water on \"{song['title']}\"? Comment 'I WON' if your side pulled off the comeback!"
-    elif mode == "split_100_vs_speed":
-        pinned_comment = f"Did you back +100 Swarm Balls or 2x Turbo Speed on \"{song['title']}\"? Comment who won your pick!"
-    elif mode == "piano_survival":
-        pinned_comment = f"Which color survived the cracking piano keys in \"{song['title']}\"? Comment 'I WON' if your color stayed up!"
-    elif mode == "red_vs_blue_territory":
-        pinned_comment = f"Red or Blue in the No Room Left laser arena for \"{song['title']}\"? Comment your winning color!"
-    elif mode == "glass_floors_drop":
-        pinned_comment = f"Did you think the rainbow glass floors would save little Seed from 2400kg during \"{song['title']}\"? Comment YES or NO!"
-    elif mode == "flag_sound_scanner":
-        pinned_comment = f"Which country flag sounded best playing \"{song['title']}\"? Comment your country for Part 2!"
-    elif mode == "exponential_rays":
-        pinned_comment = f"Rate this 5x exponential rainbow laser sculpture for \"{song['title']}\" from 1 to 10!"
-    elif mode == "side_stealer_morph":
-        pinned_comment = f"How satisfying was that full shape swap on \"{song['title']}\"? Comment which geometry rule we should simulate next!"
-    elif mode == "sierpinski_fractal":
-        pinned_comment = f"Did you watch all the way to 59,049 rainbow triangles on \"{song['title']}\"? Rate it 1 to 10 below!"
-    elif mode == "emotional_xylophone":
-        pinned_comment = f"Drop a heart below if seeing cracked Bar #7 finally heal on \"{song['title']}\" made you smile!"
-    elif mode == "plinko_race":
-        pinned_comment = "Congrats if your character won the pinball drop! Comment 'I WON' + the next matchup or classical melody you want in 60fps!"
-    elif mode == "marble_xylophone":
-        pinned_comment = f"Could you recognize \"{song['title']}\" on the glass xylophone steps before the final drop? Request the next song below!"
-    elif mode == "polygon_spiro":
-        pinned_comment = f"Rate this rainbow laser web for \"{song['title']}\" from 1 to 10! Which classic piece should we weave next?"
-    elif mode == "brick_breaker":
-        pinned_comment = f"Did you catch the multiball twist halfway through \"{song['title']}\"? Comment the next pixel-art shape or melody!"
-    elif mode == "pendulum_wave":
-        pinned_comment = f"How hypnotic was that 16-orb alignment on \"{song['title']}\" from 1 to 10? Drop your next classical song request below!"
-    elif mode == "growing_ball":
-        pinned_comment = f"Did you watch all the way to 100% overload on \"{song['title']}\"? Comment which classic song we should simulate next!"
-    else:
-        pinned_comment = f"Could you recognize \"{song['title']}\" in the first 3 bounces? Comment the next classical melody you want in 60fps!"
-
-    # Layer 5: English .srt Captions for 100% YouTube Search & AI Indexing
-    t_mid = duration_sec * 0.45
-    t_fin = max(duration_sec - 1.4, duration_sec * 0.78)
 
     def _fmt_srt(sec: float) -> str:
         ms = int(round((sec - int(sec)) * 1000))
@@ -674,13 +608,172 @@ def build_seo_aeo_description(
         m = (int(sec) // 60) % 60
         return f"00:{m:02d}:{s:02d},{ms:03d}"
 
+    def _pretty_name(raw: str) -> str:
+        _acronyms = {"GT", "F1", "USA", "UK", "QF1", "QF2", "QF3", "QF4", "SF1", "SF2", "HP"}
+        return " ".join(w.upper() if w.upper() in _acronyms else w.capitalize() for w in raw.split())
+
+    # --- STYLE 1: AUTHENTIC 12-COUNTRY FOLK SOUND SCANNER (100% country-accurate!) ---
+    if mode == "flag_sound_scanner":
+        lineup = _get_flag_lineup(seed, is_long)
+        names_list = ", ".join(_pretty_name(f["name"]) for f in lineup)
+        flag_dur = 7.2 if is_long else 1.85
+        ts_lines = []
+        srt_blocks = []
+        for idx_f, fl in enumerate(lineup):
+            t_start = idx_f * flag_dur
+            if is_long and t_start >= duration_sec * 0.34:
+                t_start += 2.6
+            t_end = min(duration_sec, t_start + flag_dur)
+            c_name = _pretty_name(fl["name"])
+            ts_lines.append(f"00:{int(t_start):02d} {c_name} — {fl['tune'].title()} ({fl['inst_lbl'].title()})")
+            srt_blocks.append(f"{idx_f + 1}\n{_fmt_srt(t_start)} --> {_fmt_srt(t_end)}\n{c_name}: {fl['tune'].title()} played on synthesized {fl['inst_lbl'].title()}.")
+        description = (
+            f"Scanning {len(lineup)} national flags in 60fps — each country triggers its own traditional Public Domain folk melody on a custom-synthesized native instrument: {names_list}.\n\n"
+            f"Featured Countries & Folk Melodies:\n" + "\n".join(ts_lines) + "\n\n"
+            f"Which country's traditional sound stood out most to you? Drop your flag in the comments for the next episode!\n\n"
+            f"Series: {playlist_name} | {CHANNEL_NAME}\n"
+            f"#Shorts #Flags #WorldMusic #SoundDesign #PhysicsSimulation #60fps"
+        )
+        tags = [
+            "flag sound scanner", "how countries sound", "country flags music",
+            "national folk melodies", "satisfying sound simulation", "pulsebeat physics",
+            "60fps audio visualizer",
+        ] + [f"{fl['name'].lower()} flag sound" for fl in lineup]
+        pinned_comment = f"Between {names_list}, which country sounded best? Comment your country for the next world tour!"
+        srt = "\n\n".join(srt_blocks) + "\n"
+        return description, tags[:14], pinned_comment, srt
+
+    # --- STYLE 2: WORLD CUP / ARENA KNOCKOUT TOURNAMENT EPISODE ---
+    if tournament_ctx is not None:
+        s_num = tournament_ctx["season"]
+        rd = _pretty_name(tournament_ctx["round_label"])
+        mc = tournament_ctx["match_code"]
+        ta = _pretty_name(tournament_ctx["team_a"]["name"])
+        tb = _pretty_name(tournament_ctx["team_b"]["name"])
+        cup = _pretty_name(tournament_ctx["cup_title"])
+        br = tournament_ctx["bracket"]
+        done_qfs = [f"{m['code']}: {_pretty_name(m['winner'])} won" for m in br["qf"] if m.get("winner")]
+        bracket_note = ("Previous Season Results: " + " | ".join(done_qfs) + "\n\n") if done_qfs else ""
+        if mode == "winding_race":
+            lead = f"{cup} — Season {s_num} {rd}: {ta} takes on {tb} down a winding S-curve obstacle course packed with spinning windmills, sliding gates, bumpers, and nitro pads."
+            notes_line = f"Dev Note: Tuned tight wheel-to-wheel slipstream physics and added a live left-side minimap so you can track every overtake to \"{song['title']}\" ({inst_name})."
+        else:
+            lead = f"{cup} — Season {s_num} {rd}: {ta} and {tb} clash inside the neon weapon colosseum until knockout — every sword parry and impact drives \"{song['title']}\" on {inst_name}."
+            notes_line = "Dev Note: Balanced close-quarters weapon pull so both fighters trade lead swings down to a low-HP finish, with a 2.6-second mid-match freeze to lock your pick."
+        t_freeze = int(duration_sec * 0.37)
+        t_climax = int(duration_sec * 0.78)
+        description = (
+            f"{lead}\n\n"
+            f"{bracket_note}"
+            f"{notes_line}\n\n"
+            f"Match Timeline:\n"
+            f"00:00 Season {s_num} Knockout Bracket & Matchup\n"
+            f"00:02 Green Light — {ta} vs {tb}\n"
+            f"00:{t_freeze:02d} Mid-Match Freeze Quiz (Lock Your Winner)\n"
+            f"00:{t_climax:02d} Final Comeback Surge & Finish\n\n"
+            f"Who are you backing to lift the Season {s_num} trophy? Comment your prediction below!\n"
+            f"#Shorts #Tournament #{mode.replace('_', '')} #PhysicsRace #60fps"
+        )
+        tags = [
+            f"{ta.lower()} vs {tb.lower()}", f"{cup.lower()}", "knockout tournament shorts",
+            "satisfying physics battle", "bouncing ball music", song["title"].lower(),
+            f"{inst_name.lower()} physics", "pulsebeat physics", "60fps simulation",
+        ]
+        pinned_comment = f"Season {s_num} {rd}: Did {ta} or {tb} win your bracket pick? Comment who takes the {cup} trophy!"
+        srt = (
+            f"1\n{_fmt_srt(0.0)} --> {_fmt_srt(2.2)}\n{cup} Season {s_num} {rd}: {ta} versus {tb}.\n\n"
+            f"2\n{_fmt_srt(max(2.3, duration_sec * 0.36))} --> {_fmt_srt(min(duration_sec - 1.5, duration_sec * 0.44))}\nPaused! Double tap to lock your pick between {ta} and {tb}.\n\n"
+            f"3\n{_fmt_srt(max(duration_sec - 2.2, duration_sec * 0.80))} --> {_fmt_srt(duration_sec)}\nMatch complete! Winner advances in the Season {s_num} bracket.\n"
+        )
+        return description, tags, pinned_comment, srt
+
+    # --- STYLES 3..6: VARIED CREATOR-WRITTEN EDITORIAL LAYOUTS BY GENRE ---
+    style_idx = (seed + len(mode)) % 4
+    s_short = song["title"].split("(")[0].strip()
+    comp = song["composer"].split("(")[0].strip()
+    t_mid = max(2, int(duration_sec * 0.45))
+    t_end = max(3, int(duration_sec - 1.5))
+
+    if style_idx == 0:
+        description = (
+            f"Built a 60fps real-time simulation of {mode_desc}, wired note-for-note to {comp}'s \"{s_short}\" on stereo {inst_name} ({notes_total} physics hits in {duration_sec:.1f}s).\n\n"
+            f"00:00 Opening Setup ({s_short})\n"
+            f"00:{t_mid:02d} Momentum Shift & Escalation\n"
+            f"00:{t_end:02d} Final Payoff\n\n"
+            f"Did the ending match what you predicted at the start? Tell us what simulation rule to test next!\n"
+            f"#Shorts #PhysicsSimulation #MusicalPhysics #{song['id'].replace('_', '')} #60fps"
+        )
+    elif style_idx == 1:
+        description = (
+            f"Every impact you hear is generated live by 2D collision math playing \"{s_short}\" ({comp}, Public Domain) through custom {inst_name} synthesis — zero AI video, pure procedural physics inside {mode_desc}.\n\n"
+            f"Audio & Render Specs: 1080x1920 @ 60fps | 48kHz Stereo {inst_name} | {notes_total} triggered notes.\n\n"
+            f"Could you name \"{s_short}\" before the finale, or did the physics distract you? Drop your next track request!\n"
+            f"#Shorts #OddlySatisfying #ProceduralAudio #{mode.replace('_', '')} #60fps"
+        )
+    elif style_idx == 2:
+        description = (
+            f"Testing {mode_desc} paired with \"{s_short}\" by {comp} on {inst_name}. Every bounce, shatter, and comeback shift is driven directly by our custom Python physics loop.\n\n"
+            f"Highlights:\n"
+            f"- Melody: {song['title']} ({comp})\n"
+            f"- Sound Engine: Synthesized Stereo {inst_name} ({notes_total} notes)\n"
+            f"- Playlist: {playlist_name}\n\n"
+            f"How would you rate this simulation from 1 to 10? Comment which matchup or melody we should build next!\n"
+            f"#Shorts #SatisfyingPhysics #BouncingBallMusic #60fps"
+        )
+    else:
+        description = (
+            f"Watch how {mode_desc} plays out across {duration_sec:.1f} seconds of 60fps physics synced to \"{s_short}\" ({comp}) on {inst_name}.\n\n"
+            f"All visuals and stereo {inst_name} waveforms are computed from scratch per episode (Public Domain score, {notes_total} real-time collision events).\n\n"
+            f"Which side or twist surprised you most? Let us know in the comments!\n"
+            f"More episodes in: {playlist_name} ({CHANNEL_NAME})\n"
+            f"#Shorts #MusicalPhysics #SatisfyingLoop #{song['id'].replace('_', '')}"
+        )
+
+    tags = [
+        "satisfying physics simulation",
+        "musical physics",
+        "oddly satisfying 60fps",
+        s_short.lower(),
+        comp.lower(),
+        f"{inst_name.lower()} physics",
+        playlist_name.lower(),
+        mode.replace("_", " "),
+        "pulsebeat physics",
+        "procedural music animation",
+    ]
+
+    if mode == "color_race":
+        pinned_comment = "Which color did you back through the gates? Drop your next track request below!"
+    elif mode == "winding_race":
+        pinned_comment = f"Did your racer pull off the late comeback on \"{s_short}\"? Comment which two cars or flags should race next!"
+    elif mode == "weapon_battle":
+        pinned_comment = f"Who did you pick before the low-HP K.O. on \"{s_short}\"? Suggest our next weapon duel!"
+    elif mode == "fire_vs_water":
+        pinned_comment = f"Team Fire or Team Water on \"{s_short}\"? Did you think that late comeback was even possible?"
+    elif mode == "split_100_vs_speed":
+        pinned_comment = f"Swarm Balls or 2x Turbo Speed on Floor #12? Comment who won your pick!"
+    elif mode == "piano_survival":
+        pinned_comment = f"Which color survived the cracking piano keys during \"{s_short}\"? Comment if your pick made it!"
+    elif mode == "red_vs_blue_territory":
+        pinned_comment = f"Red or Blue in the laser arena for \"{s_short}\"? Comment your winning color!"
+    elif mode == "glass_floors_drop":
+        pinned_comment = f"Did you think the last glass floor would save Seed from 2400kg during \"{s_short}\"? Comment YES or NO!"
+    elif mode == "side_stealer_morph":
+        pinned_comment = f"How satisfying was that full shape swap on \"{s_short}\"? Suggest the next geometry twist!"
+    elif mode == "emotional_xylophone":
+        pinned_comment = f"Drop a heart if seeing cracked Bar #7 finally play and heal on \"{s_short}\" made your day!"
+    elif mode == "plinko_race":
+        pinned_comment = f"Did your pick survive the pinball drop on \"{s_short}\"? Comment the next matchup you want!"
+    else:
+        pinned_comment = f"Could you recognize \"{s_short}\" right away? Drop the next classic piece you want in 60fps!"
+
     srt = (
-        f"1\n{_fmt_srt(0.0)} --> {_fmt_srt(min(2.2, t_mid))}\n"
-        f"{song['title']} by {song['composer']} — 60fps Musical Physics.\n\n"
-        f"2\n{_fmt_srt(t_mid)} --> {_fmt_srt(t_fin)}\n"
-        f"Every real-time bounce triggers a stereo {inst_name} note.\n\n"
-        f"3\n{_fmt_srt(t_fin)} --> {_fmt_srt(duration_sec)}\n"
-        f"Grand finale! Comment which classical melody you want next.\n"
+        f"1\n{_fmt_srt(0.0)} --> {_fmt_srt(min(2.4, duration_sec * 0.35))}\n"
+        f"{s_short} ({comp}) performed live by 60fps physics.\n\n"
+        f"2\n{_fmt_srt(duration_sec * 0.42)} --> {_fmt_srt(min(duration_sec - 1.2, duration_sec * 0.72))}\n"
+        f"Synthesized {inst_name} reacts to every real-time collision.\n\n"
+        f"3\n{_fmt_srt(max(duration_sec - 1.8, duration_sec * 0.78))} --> {_fmt_srt(duration_sec)}\n"
+        f"Finale complete! Comment what we should simulate next.\n"
     )
     return description, tags, pinned_comment, srt
 
@@ -702,7 +795,7 @@ def plan_episode(
     else:
         # Sequential Round-Robin Rotation ("cứ lần lượt thôi") so every Outlier World gets tested in order!
         pool = SLOT_ROTATION_POOLS.get(slot, [slot_cfg["mode"]])
-        recent_modes = {r.get("mode") for r in registry[-4:]}
+        recent_modes = {r.get("mode") for r in registry[-5:]}
         slot_counts = {
             m: sum(1 for r in registry if r.get("mode") == m and r.get("duration_tier") == tier)
             for m in pool
@@ -722,8 +815,14 @@ def plan_episode(
         forced_theme=theme_id,
     )
 
+    # Check if this episode is a Knockout Tournament Match (50s winding_race / weapon_battle)
+    tournament_ctx = peek_next_match(chosen_mode, tier)
+    flag_lineup = _get_flag_lineup(seed, tier == "full_50s") if chosen_mode == "flag_sound_scanner" else None
+
     title, cover_text, hook_line, ending_line = _build_compound_title_and_cover(
-        song, chosen_mode, tier, chosen_inst, existing_titles
+        song, chosen_mode, tier, chosen_inst, existing_titles,
+        tournament_ctx=tournament_ctx,
+        flag_lineup=flag_lineup,
     )
 
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -734,7 +833,8 @@ def plan_episode(
     target_dur = DURATION_TIERS[tier]["target_sec"]
     est_notes = 120 if tier == "full_50s" else 24
     description, tags, pinned_comment, srt_text = build_seo_aeo_description(
-        song, chosen_mode, tier, chosen_inst, chosen_theme, target_dur, est_notes
+        song, chosen_mode, tier, chosen_inst, chosen_theme, target_dur, est_notes,
+        seed=seed, tournament_ctx=tournament_ctx,
     )
 
     plan = {
@@ -750,6 +850,7 @@ def plan_episode(
         "instrument": chosen_inst,
         "theme_id": chosen_theme,
         "seed": seed,
+        "tournament_ctx": tournament_ctx,
         "playlist": MODE_PLAYLISTS[chosen_mode],
         "title": title,
         "thumb_text": cover_text,

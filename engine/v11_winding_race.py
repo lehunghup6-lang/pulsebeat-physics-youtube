@@ -94,14 +94,19 @@ def simulate_winding_race(
     palette: list[tuple[int, int, int]],
     duration_tier: str,
     seed: int = 1101,
+    tournament_ctx: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """2 Mini Cars or 2 Expressive Marbles duel wheel-to-wheel with continuous lead swaps, minimap & visual twist!"""
     is_long = duration_tier == "full_50s"
     notes = song["notes"]
     rng = np.random.default_rng(seed)
 
-    use_cars = (seed % 2 == 0)
-    specs = pick_car_matchup(seed // 2) if use_cars else pick_faction_matchup(seed // 2, count=2)
+    if tournament_ctx:
+        use_cars = bool(tournament_ctx.get("use_cars", True))
+        specs = [dict(tournament_ctx["team_a"]), dict(tournament_ctx["team_b"])]
+    else:
+        use_cars = (seed % 2 == 0)
+        specs = pick_car_matchup(seed // 2) if use_cars else pick_faction_matchup(seed // 2, count=2)
     half_w = 188.0
     start_y = 540.0
     track_len = 16400.0 if is_long else 2950.0
@@ -572,18 +577,22 @@ def simulate_winding_race(
     dur_actual = len(frames) / FPS
     veh_tag = "CAR RACE" if use_cars else "MARBLE TRACK"
     print(f"  [World winding_race] ({veh_tag}) {names_vs} -> WINNER={win_name}, dur={dur_actual:.2f}s, swaps={lead_changes}, max_gap={max_gap_seen:.0f}px, notes={note_idx}")
+    sub_act = f"S{tournament_ctx['season']} {tournament_ctx['round_label']}  •  {tournament_ctx['cup_title']}" if tournament_ctx else f"WINDING {veh_tag}  •  {names_vs}"
+    hdr_done = (f"{win_name} WINS SEASON {tournament_ctx['season']}!" if tournament_ctx["match_code"] == "FINAL" else f"{win_name} ADVANCES TO NEXT ROUND!") if tournament_ctx else f"{win_name} WINS THE TRACK!"
     return {
         "mode": "winding_race",
         "world_renderer": "winding_race",
         "bg_style": "synthwave_grid",
+        "ui_skin": "broadcast_sport",
         "show_eq": False,
         "duration": dur_actual,
         "lead_changes": lead_changes,
         "max_gap_px": max_gap_seen,
-        "subtitle_active": f"WINDING {veh_tag}  •  {names_vs}",
+        "tournament_ctx": tournament_ctx,
+        "subtitle_active": sub_act,
         "subtitle_done": f"SONG: {song['short_label']}",
         "headline": f"{names_vs} — WHO WINS?",
-        "headline_done": f"{win_name} WINS THE TRACK!",
+        "headline_done": hdr_done,
         "cta_done": f"COMMENT '{win_name}' IF YOUR RACER WON!",
         "quiz_popup": {
             "pause_badge": "PAUSED  •  WHO WINS THIS RACE?",

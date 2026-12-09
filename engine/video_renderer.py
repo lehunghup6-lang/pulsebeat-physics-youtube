@@ -68,8 +68,9 @@ def _prerender_header(
     headline_col: tuple[int, int, int],
     accent: tuple[int, int, int],
     light_ui: bool = False,
+    ui_skin: str = "clean_minimal",
 ) -> np.ndarray:
-    """Pre-render 100% FRAMELESS top band (Y = 115..305 -> 190px tall) once as RGBA (no box/pill!)."""
+    """Pre-render distinct non-template top typography band per UI skin (Y = 115..305 -> 190px tall)."""
     bh = 190
     im = Image.new("RGBA", (W, bh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -85,13 +86,42 @@ def _prerender_header(
         hdr_c = headline_col + (255,)
         sf_c = (0, 0, 0, 255)
         sh_c = (0, 0, 0, 220)
-    f_tag = _fit_font(d, song_label, "JetBrainsMono-Bold.ttf", 780, 32, 20, sw=3)
-    _draw_centered(d, song_label, W // 2, 34, f_tag, tag_c, sw=3, sf=sf_c)
-    d.rounded_rectangle([W // 2 - 84, 60, W // 2 + 84, 65], radius=3, fill=bar_c)
 
-    f_hdr = _fit_font(d, headline, "BeVietnamPro-ExtraBold.ttf", 920, 74, 42, sw=7 if light_ui else 9)
-    _draw_centered(d, headline, W // 2 + 4, 134, f_hdr, sh_c, sw=7 if light_ui else 9, sf=sh_c)
-    _draw_centered(d, headline, W // 2, 128, f_hdr, hdr_c, sw=7 if light_ui else 9, sf=sf_c)
+    if ui_skin == "clean_minimal":
+        # Ultra-clean organic viral Shorts aesthetic (no subtitle bar, bold punchy headline centered!)
+        f_hdr = _fit_font(d, headline, "Montserrat-ExtraBold.ttf", 940, 76, 42, sw=6 if light_ui else 8)
+        _draw_centered(d, headline, W // 2 + 3, 108, f_hdr, sh_c, sw=6 if light_ui else 8, sf=sh_c)
+        _draw_centered(d, headline, W // 2, 102, f_hdr, hdr_c, sw=6 if light_ui else 8, sf=sf_c)
+        return np.array(im)
+
+    if ui_skin == "broadcast_sport":
+        # F1 / Tournament Sports Broadcast Pill + crisp bold matchup headline
+        f_pill = _fit_font(d, song_label, "JetBrainsMono-Bold.ttf", 760, 28, 18, sw=0)
+        pb = d.textbbox((0, 0), song_label, font=f_pill)
+        pw = min(900, (pb[2] - pb[0]) + 56)
+        px1 = (W - pw) // 2
+        d.rounded_rectangle([px1, 14, px1 + pw, 58], radius=22, fill=(22, 30, 56, 235), outline=accent + (245,), width=3)
+        _draw_centered(d, song_label, W // 2, 36, f_pill, (255, 228, 92, 255))
+        f_hdr = _fit_font(d, headline, "BeVietnamPro-ExtraBold.ttf", 920, 68, 38, sw=8)
+        _draw_centered(d, headline, W // 2 + 3, 128, f_hdr, sh_c, sw=8, sf=sh_c)
+        _draw_centered(d, headline, W // 2, 122, f_hdr, hdr_c, sw=8, sf=sf_c)
+        return np.array(im)
+
+    if ui_skin == "arcade_hud":
+        # Fighting / Arcade Arena tag + sharp condensed headline
+        f_tag = _fit_font(d, song_label, "Montserrat-SemiBold.ttf", 800, 30, 18, sw=2)
+        _draw_centered(d, song_label, W // 2, 36, f_tag, tag_c, sw=2, sf=sf_c)
+        f_hdr = _fit_font(d, headline, "Montserrat-ExtraBold.ttf", 930, 72, 40, sw=8)
+        _draw_centered(d, headline, W // 2 + 4, 124, f_hdr, sh_c, sw=8, sf=sh_c)
+        _draw_centered(d, headline, W // 2, 118, f_hdr, hdr_c, sw=8, sf=sf_c)
+        return np.array(im)
+
+    # "versus_clean": sleek minimalist tag + bold headline (no repetitive accent bar)
+    f_tag = _fit_font(d, song_label, "JetBrainsMono-Bold.ttf", 780, 28, 18, sw=2)
+    _draw_centered(d, song_label, W // 2, 38, f_tag, tag_c, sw=2, sf=sf_c)
+    f_hdr = _fit_font(d, headline, "BeVietnamPro-ExtraBold.ttf", 920, 72, 40, sw=7 if light_ui else 8)
+    _draw_centered(d, headline, W // 2 + 3, 128, f_hdr, sh_c, sw=7 if light_ui else 8, sf=sh_c)
+    _draw_centered(d, headline, W // 2, 122, f_hdr, hdr_c, sw=7 if light_ui else 8, sf=sf_c)
     return np.array(im)
 
 
@@ -115,32 +145,40 @@ def _render_hud_strip(
     palette: list[tuple[int, int, int]],
     urgency: str = "normal",
     light_ui: bool = False,
+    ui_skin: str = "clean_minimal",
 ) -> np.ndarray:
-    """Render dynamic progress dots + high-contrast countdown/scoreboard strip (Y = 308..404 -> 96px tall)."""
+    """Render skin-matched minimalist scoreboard/status strip (NO repetitive 7-dot template across all videos!)."""
     bh = 96
     im = Image.new("RGBA", (W, bh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    dots = 7
-    filled = min(dots, int(round((prog_num / max(1, prog_den)) * dots)))
-    spacing = 46
-    dx0 = W // 2 - ((dots - 1) * spacing) // 2
-    for di in range(dots):
-        px = dx0 + di * spacing
-        c_d = palette[min(di, len(palette) - 1)]
-        if di < filled:
-            d.ellipse([px - 11, 10, px + 11, 32], fill=c_d + (255,), outline=((30, 38, 56, 255) if light_ui else (255, 255, 255, 255)), width=2)
-        elif di == filled:
-            d.ellipse([px - 13, 8, px + 13, 34], fill=((24, 30, 48, 255) if light_ui else (255, 255, 255, 255)), outline=c_d + (255,), width=4)
-        else:
-            d.ellipse([px - 9, 12, px + 9, 30], fill=((215, 222, 236, 230) if light_ui else (24, 32, 52, 220)), outline=((150, 162, 184, 220) if light_ui else (71, 85, 105, 220)), width=2)
     if light_ui:
         hud_col = (218, 42, 78, 255) if urgency == "red" else ((202, 114, 14, 255) if urgency == "gold" else (46, 58, 86, 255))
         sf_c = (255, 255, 255, 240)
     else:
-        hud_col = (255, 86, 108, 255) if urgency == "red" else ((250, 214, 38, 255) if urgency == "gold" else (212, 228, 248, 255))
+        hud_col = (255, 86, 108, 255) if urgency == "red" else ((250, 214, 38, 255) if urgency == "gold" else (218, 232, 252, 255))
         sf_c = (0, 0, 0, 240)
+
+    if ui_skin == "broadcast_sport":
+        # Sleek horizontal F1-style progress rail + crisp sports telemetry text
+        frac = max(0.0, min(1.0, prog_num / max(1, prog_den)))
+        bl, br = 220, W - 220
+        d.rounded_rectangle([bl, 14, br, 24], radius=5, fill=(28, 36, 62, 210))
+        bw = int((br - bl) * frac)
+        if bw > 8:
+            d.rounded_rectangle([bl, 14, bl + bw, 24], radius=5, fill=(palette[0] if urgency != "red" else (255, 86, 108)) + (255,))
+        f_hud = _fit_font(d, hud_text, "JetBrainsMono-Bold.ttf", 900, 34, 22, sw=3)
+        _draw_centered(d, hud_text, W // 2, 62, f_hud, hud_col, sw=3, sf=sf_c)
+        return np.array(im)
+
+    if ui_skin in ("clean_minimal", "arcade_hud", "versus_clean"):
+        # Clean frameless status text ONLY (zero repetitive 7-dot chrome!)
+        if hud_text.strip():
+            f_hud = _fit_font(d, hud_text, "Montserrat-ExtraBold.ttf" if ui_skin == "clean_minimal" else "JetBrainsMono-Bold.ttf", 900, 38 if ui_skin == "clean_minimal" else 34, 22, sw=3)
+            _draw_centered(d, hud_text, W // 2, 48, f_hud, hud_col, sw=3, sf=sf_c)
+        return np.array(im)
+
     f_hud = _fit_font(d, hud_text, "JetBrainsMono-Bold.ttf", 900, 36, 22, sw=3)
-    _draw_centered(d, hud_text, W // 2, 66, f_hud, hud_col, sw=3, sf=sf_c)
+    _draw_centered(d, hud_text, W // 2, 54, f_hud, hud_col, sw=3, sf=sf_c)
     return np.array(im)
 
 
@@ -174,12 +212,30 @@ def render_episode_video(
     light_ui = bool(sim.get("light_ui", False))
     show_eq = bool(sim.get("show_eq", True))
 
+    # v13 Anti-Template UI Skin Assignment (4 completely distinct visual chrome styles — ZERO uniform template!)
+    mode_name = str(sim.get("mode") or "")
+    ui_skin = sim.get("ui_skin")
+    if not ui_skin:
+        if mode_name in ("flag_sound_scanner", "side_stealer_morph", "emotional_xylophone", "marble_xylophone", "exponential_rays", "sierpinski_fractal", "polygon_spiro"):
+            ui_skin = "clean_minimal"
+        elif mode_name in ("winding_race", "plinko_race"):
+            ui_skin = "broadcast_sport"
+        elif mode_name in ("weapon_battle", "split_100_vs_speed", "glass_floors_drop", "brick_breaker", "stickman_parkour"):
+            ui_skin = "arcade_hud"
+        else:
+            ui_skin = "versus_clean"
+
     is_long_ep = duration >= 20.0
-    is_versus_mode = sim.get("mode") in (
+    is_versus_mode = mode_name in (
         "weapon_battle", "plinko_race", "color_race", "winding_race",
         "fire_vs_water", "split_100_vs_speed", "piano_survival",
         "red_vs_blue_territory", "glass_floors_drop",
     )
+
+    # Optional 2.1s Animated World Cup Tournament Bracket Intro (only on 50s Tournament matches!)
+    tournament_ctx = sim.get("tournament_ctx") if is_long_ep else None
+    intro_dur = 2.1 if tournament_ctx else 0.0
+    intro_n = int(round(intro_dur * FPS)) if tournament_ctx else 0
 
     if not is_long_ep:
         quiz_popup = None
@@ -210,16 +266,26 @@ def render_episode_video(
         freeze_dur = 2.6
         freeze_n = int(round(freeze_dur * FPS))
 
-    freeze_t0 = (freeze_idx / FPS) if freeze_n > 0 else -1.0
-    duration_render = duration + freeze_dur
-    total_out_frames = total_frames + freeze_n
+    freeze_t0_sim = (freeze_idx / FPS) if freeze_n > 0 else -1.0
+    freeze_t0 = (intro_dur + freeze_t0_sim) if freeze_n > 0 else -1.0
+    duration_render = intro_dur + duration + freeze_dur
+    total_out_frames = intro_n + total_frames + freeze_n
 
-    # Shift post-freeze audio events seamlessly by +freeze_dur & inject 3..2..1..GO! countdown SFX!
+    # Shift audio seamlessly by +intro_dur and post-freeze by +freeze_dur + inject Bracket Intro & 3..2..1..GO! cues!
     audio_events: list[dict[str, Any]] = []
+    if intro_n > 0:
+        audio_events.extend([
+            {"t": 0.04, "kind": "shatter", "ring": 0, "x": float(CX), "y": float(CY), "note": song["notes"][0], "beat_accent": True, "finale": False},
+            {"t": 0.55, "kind": "freeze_tick", "step": 2, "x": float(CX), "note": 62},
+            {"t": 1.15, "kind": "freeze_tick", "step": 1, "x": float(CX), "note": 64},
+            {"t": intro_dur - 0.16, "kind": "freeze_go", "step": 0, "x": float(CX), "note": 67},
+        ])
     for ev in sim["events"]:
         ev_c = dict(ev)
-        if freeze_n > 0 and float(ev_c["t"]) >= freeze_t0:
-            ev_c["t"] = float(ev_c["t"]) + freeze_dur
+        t_ev = float(ev_c["t"])
+        if freeze_n > 0 and t_ev >= freeze_t0_sim:
+            t_ev += freeze_dur
+        ev_c["t"] = intro_dur + t_ev
         audio_events.append(ev_c)
     if freeze_n > 0:
         audio_events.extend([
@@ -228,7 +294,7 @@ def render_episode_video(
             {"t": freeze_t0 + 1.58, "kind": "freeze_tick", "step": 1, "x": float(CX), "note": 64},
             {"t": freeze_t0 + 2.26, "kind": "freeze_go", "step": 0, "x": float(CX), "note": 67},
         ])
-        audio_events.sort(key=lambda e: float(e["t"]))
+    audio_events.sort(key=lambda e: float(e["t"]))
 
     # 2. Synthesize 48kHz Stereo Audio + 36-band FFT EQ (100% locked to Freeze-Frame timeline!)
     stereo, eq_frames = synthesize_track_and_eq(
@@ -288,12 +354,13 @@ def render_episode_video(
             for gx in range(54, W, 96):
                 cv2.circle(base_bg, (gx, gy), 1, (40, 50, 78), -1)
 
-    # 3. Pre-render Header / Footer Overlays (ONLY 4 PIL CALLS TOTAL — Mystery Song Reveal on Finale!)
+    # 3. Pre-render Skin-Matched Header / Footer Overlays (NO uniform 'SOUND ON • 60FPS' bot footer!)
     sub_active = sim.get("subtitle_active", song["short_label"])
     sub_done = sim.get("subtitle_done", song["short_label"])
-    hdr_active = _split_overlay(_prerender_header(sub_active, sim["headline"], (255, 255, 255), theme["accent"], light_ui=light_ui))
-    hdr_done = _split_overlay(_prerender_header(sub_done, sim["headline_done"], (250, 214, 38), (250, 214, 38), light_ui=light_ui))
-    ftr_active = _split_overlay(_prerender_footer(f"SOUND ON  •  60FPS  •  {instrument.replace('_', ' ').upper()}", (155, 174, 204), bold_cta=False, light_ui=light_ui))
+    hdr_active = _split_overlay(_prerender_header(sub_active, sim["headline"], (255, 255, 255), theme["accent"], light_ui=light_ui, ui_skin=ui_skin))
+    hdr_done = _split_overlay(_prerender_header(sub_done, sim["headline_done"], (250, 214, 38), (250, 214, 38), light_ui=light_ui, ui_skin=ui_skin))
+    # Active footer stays 100% CLEAN (transparent) across all v13 skins so videos NEVER look templated!
+    ftr_active = None
     ftr_done = _split_overlay(_prerender_footer(sim["cta_done"], (250, 214, 38), bold_cta=True, light_ui=light_ui))
     hud_cache: dict[tuple[str, int, str], tuple[np.ndarray, np.ndarray]] = {}
 
@@ -351,6 +418,18 @@ def render_episode_video(
     with open(log_path, "wb") as lf:
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=lf)
         assert proc.stdin is not None
+
+        # Optional 2.1s Animated World Cup Tournament Bracket Intro (50s Tournament matches!)
+        if intro_n > 0 and tournament_ctx:
+            from engine.tournament import build_tournament_bracket_card, render_tournament_intro_frame
+
+            intro_base = build_tournament_bracket_card(tournament_ctx)
+            for ik in range(intro_n):
+                f_in = render_tournament_intro_frame(intro_base, ik / FPS, intro_dur)
+                proc.stdin.write(f_in.tobytes())
+                if out_fi in sample_indices:
+                    sampled.append((out_fi / FPS, f_in.copy()))
+                out_fi += 1
 
         for fi in range(total_frames):
             t = fi / FPS
@@ -501,17 +580,19 @@ def render_episode_video(
                 bloom_full = cv2.resize(bloom_s, (W, H), interpolation=cv2.INTER_LINEAR)
                 out = cv2.add(canvas, bloom_full)
 
-            # Blit Cached Header, HUD & Footer Strips (Ultra-Fast Integer ROI Blend!)
+            # Blit Cached Skin-Matched Header, HUD & Finale-Only Footer Strips!
             h_rgb, h_a = hdr_done if st["done"] else hdr_active
             _blend_rgba_strip(out, h_rgb, h_a, 115)
             if hud_style != "rpg_vs":
                 urg = st.get("hud_urgency", "normal")
                 hkey = (st["hud_text"], st["progress_num"], urg)
                 if hkey not in hud_cache:
-                    hud_cache[hkey] = _split_overlay(_render_hud_strip(st["hud_text"], st["progress_num"], st["progress_den"], palette, urgency=urg, light_ui=light_ui))
+                    hud_cache[hkey] = _split_overlay(_render_hud_strip(st["hud_text"], st["progress_num"], st["progress_den"], palette, urgency=urg, light_ui=light_ui, ui_skin=ui_skin))
                 _blend_rgba_strip(out, hud_cache[hkey][0], hud_cache[hkey][1], 308)
-            f_rgb, f_a = ftr_done if st["done"] else ftr_active
-            _blend_rgba_strip(out, f_rgb, f_a, 1638)
+            if st["done"]:
+                _blend_rgba_strip(out, ftr_done[0], ftr_done[1], 1638)
+            elif ftr_active is not None:
+                _blend_rgba_strip(out, ftr_active[0], ftr_active[1], 1638)
 
             # End-of-Video Winner Celebration Popup ("CONGRATS! [WINNER] WINS!")
             if st["done"]:

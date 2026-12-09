@@ -108,6 +108,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           [ -f state/registry_videos.json ] && git add state/registry_videos.json
           [ -f state/playlist_cache.json ] && git add state/playlist_cache.json
+          [ -f state/tournament_state.json ] && git add state/tournament_state.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(state): sync registry after slot ${{ steps.run_pipe.outputs.slot || '1' }} [skip ci]"
             git pull --rebase origin main || true

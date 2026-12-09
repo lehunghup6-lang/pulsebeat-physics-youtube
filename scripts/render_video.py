@@ -24,6 +24,7 @@ def render_job(job_dir: Path) -> dict[str, Any]:
         palette=theme["palette"],
         duration_tier=plan["duration_tier"],
         seed=int(plan["seed"]),
+        tournament_ctx=plan.get("tournament_ctx"),
     )
 
     out_mp4 = job_dir / f"{plan['job_id']}.mp4"
@@ -37,7 +38,7 @@ def render_job(job_dir: Path) -> dict[str, Any]:
         preview_png=preview_png,
     )
 
-    # Refresh description & SRT with exact rendered duration and exact triggered note count!
+    # Refresh description & SRT with exact rendered duration, note count, seed & tournament bracket!
     desc, tags, pinned, srt_text = build_seo_aeo_description(
         song=song,
         mode=plan["mode"],
@@ -46,6 +47,9 @@ def render_job(job_dir: Path) -> dict[str, Any]:
         theme_id=plan["theme_id"],
         duration_sec=res["duration_sec"],
         notes_total=res["notes_total"],
+        seed=int(plan["seed"]),
+        tournament_ctx=plan.get("tournament_ctx"),
+        winner_name=sim.get("winner_name"),
     )
     plan["description"] = desc
     plan["tags"] = tags

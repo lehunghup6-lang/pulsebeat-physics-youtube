@@ -59,14 +59,14 @@ MODE_PLAYLISTS = {
     "duplicating_balls": "Duplicating Ball Musical Chaos",
 }
 
-# Sequential Round-Robin Rotation per Slot (v11: prioritizes Winding Track Race + tests EVERY World sequentially!)
+# v13 YPP-Safe Quality Rotation per Active Slot (drops low-view geometric fillers; focuses on top-performing & tournament worlds!)
 SLOT_ROTATION_POOLS = {
-    1: ["winding_race", "weapon_battle", "fire_vs_water", "split_100_vs_speed", "piano_survival"],
+    1: ["winding_race", "weapon_battle", "split_100_vs_speed", "fire_vs_water", "piano_survival"],
     2: ["winding_race", "plinko_race", "weapon_battle", "fire_vs_water"],
-    3: ["flag_sound_scanner", "glass_floors_drop", "emotional_xylophone", "stickman_parkour"],
-    4: ["exponential_rays", "red_vs_blue_territory", "side_stealer_morph"],
-    5: ["brick_breaker", "side_stealer_morph", "exponential_rays", "sierpinski_fractal"],
-    6: ["pendulum_wave", "sierpinski_fractal", "flag_sound_scanner"],
+    3: ["flag_sound_scanner", "emotional_xylophone", "side_stealer_morph", "glass_floors_drop"],
+    4: ["red_vs_blue_territory", "side_stealer_morph", "winding_race"],
+    5: ["flag_sound_scanner", "side_stealer_morph", "winding_race", "red_vs_blue_territory", "plinko_race"],
+    6: ["flag_sound_scanner", "side_stealer_morph", "winding_race"],
 }
 
 DURATION_TIERS = {
@@ -118,8 +118,8 @@ DAILY_SLOTS_6 = [
         "time_utc": "00:00",
         "label_est": "07:00 PM EST / 04:00 PM PST",
         "label_vn": "07:00 GMT+7",
-        "duration_tier": "full_50s",
-        "mode": "brick_breaker",
+        "duration_tier": "ultra_5s",
+        "mode": "flag_sound_scanner",
         "audience_wave": "US East Prime Dinner + US West Commute",
     },
     {
@@ -133,12 +133,12 @@ DAILY_SLOTS_6 = [
     },
 ]
 
-# Warm-up ramp for brand-new clean channel (controlled by PULSE_WARMUP_STAGE repo variable)
-# Guarantees alternating 50s & 5s even during Week 1 warm-up!
+# v13 Anti-Spam / YPP-Safe Cadence: 3 high-craft videos/day (2x 50s Tournament/Story + 1x 6s Outlier = 4,950/10,000 units/day!)
 WARMUP_ACTIVE_SLOTS = {
-    "warmup1": [1, 2],           # Days 1-7:  2 Shorts/day (1x 50s + 1x 6s)
-    "warmup2": [1, 2, 3, 4],     # Days 8-14: 4 Shorts/day (2x 50s + 2x 6s)
-    "full": [1, 2, 3, 4, 5, 6],  # Day 15+:   6 Shorts/day (3x 50s + 3x 6s = 9,900/10,000 units)
+    "warmup1": [1, 3],                 # 2 Shorts/day (both 50s)
+    "warmup2": [1, 3, 5],              # 3 Shorts/day (2x 50s + 1x 6s)
+    "full": [1, 3, 5],                 # Default Production v13: 3 Shorts/day (20:00, 01:30, 07:00 VN — spaced 5.5h-13h apart!)
+    "max6": [1, 2, 3, 4, 5, 6],        # Optional high-volume override (6/day)
 }
 
 # 5 Distinct Multi-Color Neon Spectrum Themes (8 Vibrant Hues Each — Zero Monochrome!)

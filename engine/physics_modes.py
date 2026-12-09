@@ -1242,10 +1242,13 @@ def run_simulation(
     palette: list[tuple[int, int, int]],
     duration_tier: str,
     seed: int = 101,
+    tournament_ctx: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     from engine.visual_worlds import NEW_WORLD_MODES
 
     if mode in NEW_WORLD_MODES:
+        if tournament_ctx and mode in ("winding_race", "weapon_battle"):
+            return NEW_WORLD_MODES[mode](song, palette, duration_tier, seed=seed, tournament_ctx=tournament_ctx)
         return NEW_WORLD_MODES[mode](song, palette, duration_tier, seed=seed)
     if mode == "growing_ball":
         sim = simulate_growing_ball(song, palette, duration_tier, seed=seed)

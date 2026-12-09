@@ -206,6 +206,16 @@ def publish_job(job_dir: Path, backend: str = "dry-run", publish_mode: str = "pu
                 ).execute()
             except Exception as exc:
                 print(f"[Captions] Non-fatal warning: {exc}")
+
+        # Advance live Knockout Tournament Bracket ONLY after a real API upload succeeds!
+        t_ctx = plan.get("tournament_ctx")
+        if t_ctx and plan.get("winner_name"):
+            try:
+                from engine.tournament import record_match_winner
+
+                record_match_winner(t_ctx["cup_id"], t_ctx["match_code"], plan["winner_name"])
+            except Exception as exc:
+                print(f"[Tournament] Non-fatal state update warning: {exc}")
     else:
         print(f"[Stage 4] DRY-RUN complete -> {plan['mp4_path']}")
 

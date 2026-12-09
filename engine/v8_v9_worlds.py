@@ -130,6 +130,7 @@ def simulate_weapon_battle(
     palette: list[tuple[int, int, int]],
     duration_tier: str,
     seed: int = 801,
+    tournament_ctx: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """2 Expressive Character Orbs armed with spinning neon weapons battle inside an arcade colosseum!
     Every hit, parry clash, and wall rebound plays the next note of the melody until K.O.!
@@ -138,7 +139,10 @@ def simulate_weapon_battle(
     notes = song["notes"]
     rng = np.random.default_rng(seed)
 
-    spec1, spec2 = pick_weapon_duel(seed)
+    if tournament_ctx:
+        spec1, spec2 = dict(tournament_ctx["team_a"]), dict(tournament_ctx["team_b"])
+    else:
+        spec1, spec2 = pick_weapon_duel(seed)
     box_l, box_r, box_t, box_b = 136.0, float(W - 136), 510.0, 1465.0
     ball_r = 46.0
     max_hp = 96 if is_long else 28
@@ -537,17 +541,21 @@ def simulate_weapon_battle(
     win_name = win_f["name"]
     dur_actual = len(frames) / FPS
     print(f"  [World weapon_battle] {spec1['name']} vs {spec2['name']} -> WINNER={win_name}, dur={dur_actual:.2f}s, notes={note_idx}")
+    sub_act = f"S{tournament_ctx['season']} {tournament_ctx['round_label']}  •  {tournament_ctx['cup_title']}" if tournament_ctx else f"WEAPON ARENA  •  {spec1['name']} VS {spec2['name']}"
+    hdr_done = (f"{win_name} WINS SEASON {tournament_ctx['season']}!" if tournament_ctx["match_code"] == "FINAL" else f"{win_name} ADVANCES BY K.O.!") if tournament_ctx else f"{win_name} WINS BY K.O.!"
     return {
         "mode": "weapon_battle",
         "world_renderer": "weapon_battle",
         "bg_style": "battle_arena",
         "hud_style": "rpg_vs",
+        "ui_skin": "arcade_hud",
         "show_eq": False,
         "duration": dur_actual,
-        "subtitle_active": f"WEAPON ARENA  •  {spec1['name']} VS {spec2['name']}",
+        "tournament_ctx": tournament_ctx,
+        "subtitle_active": sub_act,
         "subtitle_done": f"SONG: {song['short_label']}",
         "headline": f"{spec1['name']} VS {spec2['name']} — WHO WINS?",
-        "headline_done": f"{win_name} WINS BY K.O.!",
+        "headline_done": hdr_done,
         "cta_done": f"COMMENT '{win_name}' IF YOUR PICK WON!",
         "quiz_popup": {
             "pause_badge": "PAUSED  •  CHOOSE YOUR FIGHTER!",

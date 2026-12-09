@@ -164,17 +164,19 @@ def audit_job(job_dir: Path) -> dict[str, Any]:
     else:
         bd["anti_repeat_ending"] = 10
 
-    # 6. 5-Layer SEO + AEO Completeness (15)
+    # 6. Natural Editorial SEO + Anti-Template Metadata Completeness (15)
     seo_pts = 0
     lines = [ln.strip() for ln in desc.splitlines() if ln.strip()]
     if lines and len(lines[0]) >= 35:
-        seo_pts += 4  # Direct Answer Lead
-    if "KEY SIMULATION FACTS:" in desc and "00:00" in desc:
-        seo_pts += 4  # Structured Entity + Chapters
-    if "QUICK FAQ:" in desc and desc.count("Q:") >= 3:
-        seo_pts += 4  # 3 Voice/AI Search FAQs
+        seo_pts += 4  # Natural opening summary line
+    if "KEY SIMULATION FACTS:" in desc or "QUICK FAQ:" in desc:
+        warnings.append("Legacy repetitive bot-template block detected in description")
+    elif len(lines) >= 3 and len(desc) >= 160:
+        seo_pts += 4  # Varied natural creator-written structure (zero boilerplate)
+    if "?" in desc and len(pinned) >= 20:
+        seo_pts += 4  # Natural viewer engagement prompt + pinned comment
     if len(tags) >= 8 and (job_dir / "captions_en.srt").exists():
-        seo_pts += 3  # Tags + SRT captions
+        seo_pts += 3  # Targeted tags + dynamic SRT captions
     bd["seo_and_aeo_5layer"] = min(15, seo_pts)
 
     score = sum(bd.values())
