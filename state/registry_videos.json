@@ -658,5 +658,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-09T00:02:22.366041+00:00"
+  },
+  {
+    "job_id": "20261209_030046_s6_ultra_5s_pendulum_wave_korobeiniki",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.300000000000001,
+    "mode": "pendulum_wave",
+    "song_id": "korobeiniki",
+    "song_title": "Korobeiniki (1861 Folk Melody)",
+    "instrument": "grand_piano",
+    "theme_id": "cyber_rainbow",
+    "title": "Laser Beam Pendulum Music: Korobeiniki #Shorts",
+    "thumb_text": "WAIT FOR ALL 16 TO SYNC!",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "s7gvtn2VMEE",
+    "youtube_url": "https://youtube.com/shorts/s7gvtn2VMEE",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-09T03:01:00.840072+00:00"
   }
 ]
