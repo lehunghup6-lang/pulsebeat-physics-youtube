@@ -680,5 +680,27 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-09T03:01:00.840072+00:00"
+  },
+  {
+    "job_id": "20261209_130100_s1_full_50s_split_100_vs_speed_vivaldi_winter",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.083333333333336,
+    "mode": "split_100_vs_speed",
+    "song_id": "vivaldi_winter",
+    "song_title": "Four Seasons: Winter (Allegro)",
+    "instrument": "crystal_kalimba",
+    "theme_id": "arctic_aurora",
+    "title": "+100 Swarm Balls vs 2x Speed: Four Seasons: Winter #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "qc_score": 100,
+    "lufs": -13.9,
+    "youtube_video_id": "G4HnuQLWiqM",
+    "youtube_url": "https://youtube.com/shorts/G4HnuQLWiqM",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-09T13:02:31.650554+00:00"
   }
 ]
