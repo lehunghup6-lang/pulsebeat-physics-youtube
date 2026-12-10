@@ -184,16 +184,20 @@ def publish_job(job_dir: Path, backend: str = "dry-run", publish_mode: str = "pu
         status = "uploaded"
         print(f"[Stage 4] Uploaded: {video_url}")
 
-        # Add to pillar playlist (50 units)
-        try:
-            pid = _ensure_playlist(yt, plan["playlist"])
-            if pid:
-                yt.playlistItems().insert(
-                    part="snippet",
-                    body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
-                ).execute()
-        except Exception as exc:
-            print(f"[Playlist] Non-fatal warning: {exc}")
+        # Defer playlist assignment by default (saves 50u x 6 = 300u/day for Priority Comment Replies!).
+        # Leftover daily quota automatically backfills playlists in scripts/engage_and_playlists.py!
+        playlist_added = False
+        if os.environ.get("PULSE_ATTACH_PLAYLIST_ON_UPLOAD", "0").strip() == "1":
+            try:
+                pid = _ensure_playlist(yt, plan["playlist"])
+                if pid:
+                    yt.playlistItems().insert(
+                        part="snippet",
+                        body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+                    ).execute()
+                    playlist_added = True
+            except Exception as exc:
+                print(f"[Playlist] Non-fatal warning: {exc}")
 
         # Upload English SRT caption for full SEO/AEO search indexing (400 units -> optional via env PULSE_UPLOAD_SRT=1)
         if os.environ.get("PULSE_UPLOAD_SRT", "0") == "1" and (job_dir / "captions_en.srt").exists():
@@ -233,6 +237,9 @@ def publish_job(job_dir: Path, backend: str = "dry-run", publish_mode: str = "pu
         "theme_id": plan["theme_id"],
         "title": plan["title"],
         "thumb_text": plan["thumb_text"],
+        "playlist": plan.get("playlist", ""),
+        "playlist_added": bool(playlist_added) if backend == "api" else False,
+        "winner_name": plan.get("winner_name") or "",
         "qc_score": qc["score"],
         "lufs": qc["tech_qc"]["lufs"],
         "youtube_video_id": video_id,

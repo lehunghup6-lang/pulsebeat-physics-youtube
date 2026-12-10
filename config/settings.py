@@ -26,6 +26,7 @@ PLAYLIST_CACHE_JSON = STATE_DIR / "playlist_cache.json"
 GROWTH_INSIGHTS_JSON = STATE_DIR / "growth_insights.json"
 CROSSPOST_LOG_JSON = STATE_DIR / "crosspost_log.json"
 WARMUP_STATE_JSON = STATE_DIR / "warmup_state.json"
+REPLIED_COMMENTS_JSON = STATE_DIR / "replied_comments.json"
 
 # Channel Identity (Clean Global Brand Channel)
 CHANNEL_NAME = os.environ.get("YT_CHANNEL_NAME", "PulseBeat Physics")
