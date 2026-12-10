@@ -868,5 +868,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-10T18:31:47.975836+00:00"
+  },
+  {
+    "job_id": "20261210_210054_s4_ultra_5s_fire_vs_water_eine_kleine",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 5.783333333333333,
+    "mode": "fire_vs_water",
+    "song_id": "eine_kleine",
+    "song_title": "Eine kleine Nachtmusik",
+    "instrument": "grand_piano",
+    "theme_id": "midnight_gold",
+    "title": "It Came Down to One Flame: Eine kleine Nachtmusik #Shorts",
+    "thumb_text": "FIRE OR WATER — WHO WINS?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "WATER",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "QKTStUFsmNU",
+    "youtube_url": "https://youtube.com/shorts/QKTStUFsmNU",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-10T21:01:13.531525+00:00"
   }
 ]
