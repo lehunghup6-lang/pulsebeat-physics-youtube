@@ -768,5 +768,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-10T00:02:24.658357+00:00"
+  },
+  {
+    "job_id": "20261210_030052_s6_ultra_5s_side_stealer_morph_william_tell",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.75,
+    "mode": "side_stealer_morph",
+    "song_id": "william_tell",
+    "song_title": "William Tell Overture (Finale)",
+    "instrument": "neon_synth",
+    "theme_id": "midnight_gold",
+    "title": "Every Hit Steals 1 Side Until Swap: William Tell Overture #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 95,
+    "lufs": -14.0,
+    "youtube_video_id": "anX2prVWsqk",
+    "youtube_url": "https://youtube.com/shorts/anX2prVWsqk",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-10T03:01:05.711340+00:00"
   }
 ]
