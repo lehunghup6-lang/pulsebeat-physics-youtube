@@ -793,5 +793,30 @@
     "likes": 4,
     "comments": 0,
     "created_utc": "2026-12-10T03:01:05.711340+00:00"
+  },
+  {
+    "job_id": "20261210_130100_s1_full_50s_winding_race_toccata_dm",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.06666666666667,
+    "mode": "winding_race",
+    "song_id": "toccata_dm",
+    "song_title": "Toccata and Fugue in D Minor",
+    "instrument": "woody_marimba",
+    "theme_id": "synthwave_violet",
+    "title": "World Grand Prix S1: Vietnam GT vs Brazil F1 #Shorts",
+    "thumb_text": "WHO TAKES THE SEMIFINAL?",
+    "playlist": "Pinball & Plinko 1v1 Drop Races",
+    "playlist_added": false,
+    "winner_name": "VIETNAM GT",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "7t6_2pwf1Zo",
+    "youtube_url": "https://youtube.com/shorts/7t6_2pwf1Zo",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-10T13:02:35.465563+00:00"
   }
 ]

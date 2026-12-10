@@ -1,0 +1,352 @@
+{
+  "world_grand_prix": {
+    "cup_id": "world_grand_prix",
+    "cup_title": "WORLD CAR GRAND PRIX",
+    "season": 1,
+    "use_cars": true,
+    "teams": [
+      {
+        "name": "VIETNAM GT",
+        "skin": "car",
+        "col": [
+          238,
+          42,
+          52
+        ],
+        "accent": [
+          255,
+          224,
+          38
+        ]
+      },
+      {
+        "name": "BRAZIL F1",
+        "skin": "car",
+        "col": [
+          36,
+          206,
+          102
+        ],
+        "accent": [
+          255,
+          218,
+          34
+        ]
+      },
+      {
+        "name": "USA GT",
+        "skin": "car",
+        "col": [
+          58,
+          132,
+          255
+        ],
+        "accent": [
+          255,
+          78,
+          92
+        ]
+      },
+      {
+        "name": "JAPAN F1",
+        "skin": "car",
+        "col": [
+          246,
+          248,
+          255
+        ],
+        "accent": [
+          235,
+          38,
+          62
+        ]
+      },
+      {
+        "name": "KOREA GT",
+        "skin": "car",
+        "col": [
+          255,
+          92,
+          138
+        ],
+        "accent": [
+          72,
+          184,
+          255
+        ]
+      },
+      {
+        "name": "GERMANY F1",
+        "skin": "car",
+        "col": [
+          252,
+          198,
+          28
+        ],
+        "accent": [
+          228,
+          42,
+          54
+        ]
+      },
+      {
+        "name": "FRANCE GT",
+        "skin": "car",
+        "col": [
+          72,
+          118,
+          255
+        ],
+        "accent": [
+          245,
+          248,
+          255
+        ]
+      },
+      {
+        "name": "UK F1",
+        "skin": "car",
+        "col": [
+          196,
+          78,
+          255
+        ],
+        "accent": [
+          255,
+          86,
+          112
+        ]
+      }
+    ],
+    "qf": [
+      {
+        "code": "QF1",
+        "a": "VIETNAM GT",
+        "b": "BRAZIL F1",
+        "winner": "VIETNAM GT"
+      },
+      {
+        "code": "QF2",
+        "a": "USA GT",
+        "b": "JAPAN F1",
+        "winner": null
+      },
+      {
+        "code": "QF3",
+        "a": "KOREA GT",
+        "b": "GERMANY F1",
+        "winner": null
+      },
+      {
+        "code": "QF4",
+        "a": "FRANCE GT",
+        "b": "UK F1",
+        "winner": null
+      }
+    ],
+    "sf": [
+      {
+        "code": "SF1",
+        "a": "VIETNAM GT",
+        "b": null,
+        "winner": null
+      },
+      {
+        "code": "SF2",
+        "a": null,
+        "b": null,
+        "winner": null
+      }
+    ],
+    "final": {
+      "code": "FINAL",
+      "a": null,
+      "b": null,
+      "winner": null
+    },
+    "champions_history": []
+  },
+  "weapon_arena_cup": {
+    "cup_id": "weapon_arena_cup",
+    "cup_title": "WEAPON ARENA CUP",
+    "season": 1,
+    "use_cars": false,
+    "teams": [
+      {
+        "id": "blade",
+        "name": "BLADE",
+        "weapon": "blade",
+        "skin": "cyber",
+        "col": [
+          34,
+          211,
+          238
+        ],
+        "accent": [
+          180,
+          248,
+          255
+        ]
+      },
+      {
+        "id": "hammer",
+        "name": "HAMMER",
+        "weapon": "hammer",
+        "skin": "flame",
+        "col": [
+          250,
+          195,
+          28
+        ],
+        "accent": [
+          255,
+          240,
+          165
+        ]
+      },
+      {
+        "id": "saw",
+        "name": "BUZZSAW",
+        "weapon": "saw",
+        "skin": "horns",
+        "col": [
+          255,
+          76,
+          118
+        ],
+        "accent": [
+          255,
+          195,
+          210
+        ]
+      },
+      {
+        "id": "spear",
+        "name": "LANCE",
+        "weapon": "spear",
+        "skin": "star",
+        "col": [
+          178,
+          102,
+          255
+        ],
+        "accent": [
+          235,
+          205,
+          255
+        ]
+      },
+      {
+        "id": "shield",
+        "name": "AEGIS",
+        "weapon": "shield",
+        "skin": "frost",
+        "col": [
+          52,
+          224,
+          148
+        ],
+        "accent": [
+          195,
+          255,
+          228
+        ]
+      },
+      {
+        "id": "katana",
+        "name": "KATANA",
+        "weapon": "blade",
+        "skin": "cat",
+        "col": [
+          255,
+          112,
+          178
+        ],
+        "accent": [
+          255,
+          220,
+          240
+        ]
+      },
+      {
+        "id": "titan",
+        "name": "TITAN",
+        "weapon": "hammer",
+        "skin": "star",
+        "col": [
+          255,
+          136,
+          46
+        ],
+        "accent": [
+          255,
+          230,
+          165
+        ]
+      },
+      {
+        "id": "viper",
+        "name": "VIPER",
+        "weapon": "spear",
+        "skin": "horns",
+        "col": [
+          132,
+          238,
+          68
+        ],
+        "accent": [
+          220,
+          255,
+          185
+        ]
+      }
+    ],
+    "qf": [
+      {
+        "code": "QF1",
+        "a": "BLADE",
+        "b": "HAMMER",
+        "winner": null
+      },
+      {
+        "code": "QF2",
+        "a": "BUZZSAW",
+        "b": "LANCE",
+        "winner": null
+      },
+      {
+        "code": "QF3",
+        "a": "AEGIS",
+        "b": "KATANA",
+        "winner": null
+      },
+      {
+        "code": "QF4",
+        "a": "TITAN",
+        "b": "VIPER",
+        "winner": null
+      }
+    ],
+    "sf": [
+      {
+        "code": "SF1",
+        "a": null,
+        "b": null,
+        "winner": null
+      },
+      {
+        "code": "SF2",
+        "a": null,
+        "b": null,
+        "winner": null
+      }
+    ],
+    "final": {
+      "code": "FINAL",
+      "a": null,
+      "b": null,
+      "winner": null
+    },
+    "champions_history": []
+  }
+}
