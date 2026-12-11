@@ -893,5 +893,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-10T21:01:13.531525+00:00"
+  },
+  {
+    "job_id": "20261211_000056_s5_full_50s_weapon_battle_mountain_king",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.46666666666667,
+    "mode": "weapon_battle",
+    "song_id": "mountain_king",
+    "song_title": "In the Hall of the Mountain King",
+    "instrument": "crystal_kalimba",
+    "theme_id": "solar_inferno",
+    "title": "Arena Cup S1 QF1: Blade vs Hammer #Shorts",
+    "thumb_text": "WHO SURVIVES KNOCKOUT?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BLADE",
+    "qc_score": 100,
+    "lufs": -14.4,
+    "youtube_video_id": "EeEk8eicozo",
+    "youtube_url": "https://youtube.com/shorts/EeEk8eicozo",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-11T00:02:24.187024+00:00"
   }
 ]

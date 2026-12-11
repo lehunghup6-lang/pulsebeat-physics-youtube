@@ -306,7 +306,7 @@
         "code": "QF1",
         "a": "BLADE",
         "b": "HAMMER",
-        "winner": null
+        "winner": "BLADE"
       },
       {
         "code": "QF2",
@@ -330,7 +330,7 @@
     "sf": [
       {
         "code": "SF1",
-        "a": null,
+        "a": "BLADE",
         "b": null,
         "winner": null
       },
