@@ -993,5 +993,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-11T16:01:01.440567+00:00"
+  },
+  {
+    "job_id": "20261211_183047_s3_full_50s_side_stealer_morph_symphony_5",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.800000000000004,
+    "mode": "side_stealer_morph",
+    "song_id": "symphony_5",
+    "song_title": "Symphony No. 5 (Fate Motif)",
+    "instrument": "neon_synth",
+    "theme_id": "solar_inferno",
+    "title": "Satisfying Side-Stealer Physics: Symphony No. 5 #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.6,
+    "youtube_video_id": "wLM_VWU2cuU",
+    "youtube_url": "https://youtube.com/shorts/wLM_VWU2cuU",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-11T18:31:43.275028+00:00"
   }
 ]
