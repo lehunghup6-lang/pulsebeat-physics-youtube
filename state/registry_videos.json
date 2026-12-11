@@ -943,5 +943,30 @@
     "likes": 3,
     "comments": 0,
     "created_utc": "2026-12-11T03:02:36.336364+00:00"
+  },
+  {
+    "job_id": "20261211_130111_s1_full_50s_split_100_vs_speed_the_entertainer",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.03333333333333,
+    "mode": "split_100_vs_speed",
+    "song_id": "the_entertainer",
+    "song_title": "The Entertainer (Ragtime)",
+    "instrument": "grand_piano",
+    "theme_id": "midnight_gold",
+    "title": "Can 1 Turbo Ball Beat 100 Balls to The Entertainer? #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "SWARM",
+    "qc_score": 100,
+    "lufs": -13.9,
+    "youtube_video_id": "W34BPO38V2A",
+    "youtube_url": "https://youtube.com/shorts/W34BPO38V2A",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-11T13:02:36.756661+00:00"
   }
 ]
