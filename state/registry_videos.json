@@ -1018,5 +1018,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-11T18:31:43.275028+00:00"
+  },
+  {
+    "job_id": "20261211_210050_s4_ultra_5s_red_vs_blue_territory_paganini_24",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.3,
+    "mode": "red_vs_blue_territory",
+    "song_id": "paganini_24",
+    "song_title": "Caprice No. 24",
+    "instrument": "grand_piano",
+    "theme_id": "cyber_rainbow",
+    "title": "No Room Left Inside Caprice No. 24 on Piano #Shorts",
+    "thumb_text": "WHO CLAIMS THE ARENA?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BLUE",
+    "qc_score": 100,
+    "lufs": -14.0,
+    "youtube_video_id": "zI7jSBGqKY0",
+    "youtube_url": "https://youtube.com/shorts/zI7jSBGqKY0",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-11T21:01:03.916897+00:00"
   }
 ]
