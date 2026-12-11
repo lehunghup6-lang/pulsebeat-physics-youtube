@@ -918,5 +918,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-11T00:02:24.187024+00:00"
+  },
+  {
+    "job_id": "20261211_030217_s6_ultra_5s_flag_sound_scanner_ode_to_joy",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.450000000000001,
+    "mode": "flag_sound_scanner",
+    "song_id": "ode_to_joy",
+    "song_title": "Ode to Joy (Symphony No. 9)",
+    "instrument": "woody_marimba",
+    "theme_id": "synthwave_violet",
+    "title": "Which Flag Sounds Best? Germany vs Italy #Shorts",
+    "thumb_text": "WAIT FOR THE FINAL FLAG!",
+    "playlist": "Harmonic Pendulum Wave Melodies",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -15.4,
+    "youtube_video_id": "sv6X2O1RBRA",
+    "youtube_url": "https://youtube.com/shorts/sv6X2O1RBRA",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-11T03:02:36.336364+00:00"
   }
 ]
