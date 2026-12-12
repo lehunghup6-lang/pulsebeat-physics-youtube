@@ -1143,5 +1143,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-12T16:01:16.832601+00:00"
+  },
+  {
+    "job_id": "20261212_183054_s3_full_50s_glass_floors_drop_can_can",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.5,
+    "mode": "glass_floors_drop",
+    "song_id": "can_can",
+    "song_title": "Can-Can (Galop Infernal)",
+    "instrument": "woody_marimba",
+    "theme_id": "midnight_gold",
+    "title": "2400kg Sphere vs Rainbow Glass: Can-Can #Shorts",
+    "thumb_text": "CAN 15 FLOORS SAVE SEED?",
+    "playlist": "Neon Pixel Brick Breaker Beats",
+    "playlist_added": false,
+    "winner_name": "SEED SURVIVED",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "WmrTuKfOam0",
+    "youtube_url": "https://youtube.com/shorts/WmrTuKfOam0",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-12T18:32:31.069142+00:00"
   }
 ]
