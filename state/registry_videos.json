@@ -1118,5 +1118,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-12T13:02:09.864836+00:00"
+  },
+  {
+    "job_id": "20261212_160103_s2_ultra_5s_weapon_battle_vivaldi_spring",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 5.733333333333333,
+    "mode": "weapon_battle",
+    "song_id": "vivaldi_spring",
+    "song_title": "Four Seasons: Spring",
+    "instrument": "celestial_harp",
+    "theme_id": "cyber_rainbow",
+    "title": "Spinning Blades & Hammers Duel to Four Seasons: Spring #Shorts",
+    "thumb_text": "WHO WINS IN 6 SECONDS?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BUZZSAW",
+    "qc_score": 100,
+    "lufs": -12.9,
+    "youtube_video_id": "Sss1c2EO25s",
+    "youtube_url": "https://youtube.com/shorts/Sss1c2EO25s",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-12T16:01:16.832601+00:00"
   }
 ]
