@@ -1168,5 +1168,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-12T18:32:31.069142+00:00"
+  },
+  {
+    "job_id": "20261212_210103_s4_ultra_5s_side_stealer_morph_canon_in_d",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.75,
+    "mode": "side_stealer_morph",
+    "song_id": "canon_in_d",
+    "song_title": "Canon in D",
+    "instrument": "grand_piano",
+    "theme_id": "arctic_aurora",
+    "title": "Every Hit Steals 1 Side Until Swap: Canon in D #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 95,
+    "lufs": -13.2,
+    "youtube_video_id": "K_HngzOfhSw",
+    "youtube_url": "https://youtube.com/shorts/K_HngzOfhSw",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-12T21:01:15.843741+00:00"
   }
 ]
