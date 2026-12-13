@@ -1243,5 +1243,30 @@
     "likes": 1,
     "comments": 0,
     "created_utc": "2026-12-13T03:01:25.284700+00:00"
+  },
+  {
+    "job_id": "20261213_130111_s1_full_50s_split_100_vs_speed_ode_to_joy",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.18333333333334,
+    "mode": "split_100_vs_speed",
+    "song_id": "ode_to_joy",
+    "song_title": "Ode to Joy (Symphony No. 9)",
+    "instrument": "grand_piano",
+    "theme_id": "cyber_rainbow",
+    "title": "12 Rainbow HP Floors Test: Ode to Joy #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "SWARM",
+    "qc_score": 100,
+    "lufs": -13.9,
+    "youtube_video_id": "mi64Z8CpRvg",
+    "youtube_url": "https://youtube.com/shorts/mi64Z8CpRvg",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-13T13:02:13.897254+00:00"
   }
 ]
