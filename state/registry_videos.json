@@ -1293,5 +1293,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-13T16:01:07.244173+00:00"
+  },
+  {
+    "job_id": "20261213_183058_s3_full_50s_flag_sound_scanner_the_entertainer",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 47.800000000000004,
+    "mode": "flag_sound_scanner",
+    "song_id": "the_entertainer",
+    "song_title": "The Entertainer (Ragtime)",
+    "instrument": "neon_synth",
+    "theme_id": "midnight_gold",
+    "title": "6 Country Flags Playing Their Native Folk Music #Shorts",
+    "thumb_text": "WAIT FOR THE FINAL FLAG!",
+    "playlist": "Harmonic Pendulum Wave Melodies",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "XlHha3h6njk",
+    "youtube_url": "https://youtube.com/shorts/XlHha3h6njk",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-13T18:32:36.700630+00:00"
   }
 ]
