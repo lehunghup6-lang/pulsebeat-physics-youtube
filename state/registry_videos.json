@@ -1318,5 +1318,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-13T18:32:36.700630+00:00"
+  },
+  {
+    "job_id": "20261213_210051_s4_ultra_5s_fire_vs_water_la_campanella",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 5.45,
+    "mode": "fire_vs_water",
+    "song_id": "la_campanella",
+    "song_title": "La Campanella",
+    "instrument": "grand_piano",
+    "theme_id": "cyber_rainbow",
+    "title": "Who Conquers 100% First? (La Campanella) #Shorts",
+    "thumb_text": "FIRE OR WATER — WHO WINS?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "WATER",
+    "qc_score": 100,
+    "lufs": -14.0,
+    "youtube_video_id": "jpnp5F28dLo",
+    "youtube_url": "https://youtube.com/shorts/jpnp5F28dLo",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-13T21:01:03.101057+00:00"
   }
 ]
