@@ -129,7 +129,7 @@
         "code": "QF2",
         "a": "USA GT",
         "b": "JAPAN F1",
-        "winner": null
+        "winner": "JAPAN F1"
       },
       {
         "code": "QF3",
@@ -148,7 +148,7 @@
       {
         "code": "SF1",
         "a": "VIETNAM GT",
-        "b": null,
+        "b": "JAPAN F1",
         "winner": null
       },
       {
