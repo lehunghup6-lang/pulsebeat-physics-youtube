@@ -1393,5 +1393,30 @@
     "likes": 0,
     "comments": 2,
     "created_utc": "2026-12-14T03:01:34.936479+00:00"
+  },
+  {
+    "job_id": "20261214_130054_s1_full_50s_split_100_vs_speed_mountain_king",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.11666666666667,
+    "mode": "split_100_vs_speed",
+    "song_id": "mountain_king",
+    "song_title": "In the Hall of the Mountain King",
+    "instrument": "grand_piano",
+    "theme_id": "solar_inferno",
+    "title": "Which Side Smashes Floor 12 First? (Grieg) #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "SWARM",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "YBPf2nm-pWQ",
+    "youtube_url": "https://youtube.com/shorts/YBPf2nm-pWQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-14T13:02:30.034642+00:00"
   }
 ]
