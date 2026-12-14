@@ -1443,5 +1443,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-14T16:01:11.372705+00:00"
+  },
+  {
+    "job_id": "20261214_183058_s3_full_50s_emotional_xylophone_carmen_habanera",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.7,
+    "mode": "emotional_xylophone",
+    "song_id": "carmen_habanera",
+    "song_title": "Carmen (Habanera)",
+    "instrument": "neon_synth",
+    "theme_id": "midnight_gold",
+    "title": "Watch Bar #7 Finally Heal to Carmen #Shorts",
+    "thumb_text": "WAIT FOR BROKEN BAR #7!",
+    "playlist": "Glass Xylophone Marble Runs",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "2lN3W5FzJKU",
+    "youtube_url": "https://youtube.com/shorts/2lN3W5FzJKU",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-14T18:31:54.992842+00:00"
   }
 ]
