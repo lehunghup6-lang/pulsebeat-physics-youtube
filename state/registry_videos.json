@@ -1468,5 +1468,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-14T18:31:54.992842+00:00"
+  },
+  {
+    "job_id": "20261214_210101_s4_ultra_5s_red_vs_blue_territory_badinerie",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.3,
+    "mode": "red_vs_blue_territory",
+    "song_id": "badinerie",
+    "song_title": "Badinerie (Suite No. 2)",
+    "instrument": "crystal_kalimba",
+    "theme_id": "cyber_rainbow",
+    "title": "Sealing the Neon Arena to Badinerie #Shorts",
+    "thumb_text": "WHO CLAIMS THE ARENA?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BLUE",
+    "qc_score": 100,
+    "lufs": -13.4,
+    "youtube_video_id": "SejmDQ0MGPg",
+    "youtube_url": "https://youtube.com/shorts/SejmDQ0MGPg",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-14T21:01:15.048453+00:00"
   }
 ]
