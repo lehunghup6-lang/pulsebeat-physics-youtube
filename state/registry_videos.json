@@ -1368,5 +1368,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-14T00:02:01.925600+00:00"
+  },
+  {
+    "job_id": "20261214_030115_s6_ultra_5s_winding_race_sugar_plum",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.483333333333333,
+    "mode": "winding_race",
+    "song_id": "sugar_plum",
+    "song_title": "Dance of the Sugar Plum Fairy",
+    "instrument": "crystal_kalimba",
+    "theme_id": "synthwave_violet",
+    "title": "2 Racers Dodge Pistons & Nitro: Tchaikovsky #Shorts",
+    "thumb_text": "WHO CROSSES FIRST?",
+    "playlist": "Pinball & Plinko 1v1 Drop Races",
+    "playlist_added": false,
+    "winner_name": "CYAN F1",
+    "qc_score": 100,
+    "lufs": -13.9,
+    "youtube_video_id": "wcWCuUXpQII",
+    "youtube_url": "https://youtube.com/shorts/wcWCuUXpQII",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-14T03:01:34.936479+00:00"
   }
 ]
