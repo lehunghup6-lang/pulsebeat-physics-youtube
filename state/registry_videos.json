@@ -1518,5 +1518,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-15T00:02:18.826779+00:00"
+  },
+  {
+    "job_id": "20261215_030055_s6_ultra_5s_flag_sound_scanner_canon_in_d",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.450000000000001,
+    "mode": "flag_sound_scanner",
+    "song_id": "canon_in_d",
+    "song_title": "Canon in D",
+    "instrument": "celestial_harp",
+    "theme_id": "midnight_gold",
+    "title": "Laser Scanner Plays 3 National Folk Tunes #Shorts",
+    "thumb_text": "WAIT FOR THE FINAL FLAG!",
+    "playlist": "Harmonic Pendulum Wave Melodies",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -15.0,
+    "youtube_video_id": "hZKrQNC9Tpk",
+    "youtube_url": "https://youtube.com/shorts/hZKrQNC9Tpk",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-15T03:01:10.339664+00:00"
   }
 ]
