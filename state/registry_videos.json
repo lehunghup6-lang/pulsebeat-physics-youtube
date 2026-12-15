@@ -1593,5 +1593,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-15T16:01:38.862111+00:00"
+  },
+  {
+    "job_id": "20261215_183100_s3_full_50s_side_stealer_morph_eine_kleine",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.800000000000004,
+    "mode": "side_stealer_morph",
+    "song_id": "eine_kleine",
+    "song_title": "Eine kleine Nachtmusik",
+    "instrument": "neon_synth",
+    "theme_id": "midnight_gold",
+    "title": "Watch Two Shapes Swap Places (Mozart) #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.3,
+    "youtube_video_id": "pQgbWoLzd4k",
+    "youtube_url": "https://youtube.com/shorts/pQgbWoLzd4k",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-15T18:32:20.007558+00:00"
   }
 ]
