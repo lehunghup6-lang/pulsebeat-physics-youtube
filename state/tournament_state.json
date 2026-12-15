@@ -312,7 +312,7 @@
         "code": "QF2",
         "a": "BUZZSAW",
         "b": "LANCE",
-        "winner": null
+        "winner": "BUZZSAW"
       },
       {
         "code": "QF3",
@@ -331,7 +331,7 @@
       {
         "code": "SF1",
         "a": "BLADE",
-        "b": null,
+        "b": "BUZZSAW",
         "winner": null
       },
       {

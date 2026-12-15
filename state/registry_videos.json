@@ -1493,5 +1493,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-14T21:01:15.048453+00:00"
+  },
+  {
+    "job_id": "20261215_000053_s5_full_50s_weapon_battle_can_can",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.66666666666667,
+    "mode": "weapon_battle",
+    "song_id": "can_can",
+    "song_title": "Can-Can (Galop Infernal)",
+    "instrument": "woody_marimba",
+    "theme_id": "arctic_aurora",
+    "title": "S1 QF2: Buzzsaw vs Lance Weapon Arena Cup #Shorts",
+    "thumb_text": "WHO SURVIVES KNOCKOUT?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BUZZSAW",
+    "qc_score": 100,
+    "lufs": -14.4,
+    "youtube_video_id": "BePT-Q0Wa8I",
+    "youtube_url": "https://youtube.com/shorts/BePT-Q0Wa8I",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-15T00:02:18.826779+00:00"
   }
 ]
