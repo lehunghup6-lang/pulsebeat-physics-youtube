@@ -1543,5 +1543,30 @@
     "likes": 2,
     "comments": 0,
     "created_utc": "2026-12-15T03:01:10.339664+00:00"
+  },
+  {
+    "job_id": "20261215_130055_s1_full_50s_fire_vs_water_moonlight_3rd",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 42.733333333333334,
+    "mode": "fire_vs_water",
+    "song_id": "moonlight_3rd",
+    "song_title": "Moonlight Sonata (3rd Movement)",
+    "instrument": "grand_piano",
+    "theme_id": "synthwave_violet",
+    "title": "It Came Down to One Flame: Moonlight Sonata #Shorts",
+    "thumb_text": "FIRE OR WATER — WHO WINS?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "FIRE",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "0eNKUiMHjRQ",
+    "youtube_url": "https://youtube.com/shorts/0eNKUiMHjRQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-15T13:02:26.389230+00:00"
   }
 ]
