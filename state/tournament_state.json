@@ -318,7 +318,7 @@
         "code": "QF3",
         "a": "AEGIS",
         "b": "KATANA",
-        "winner": null
+        "winner": "KATANA"
       },
       {
         "code": "QF4",
@@ -336,7 +336,7 @@
       },
       {
         "code": "SF2",
-        "a": null,
+        "a": "KATANA",
         "b": null,
         "winner": null
       }

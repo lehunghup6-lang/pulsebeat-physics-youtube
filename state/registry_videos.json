@@ -1643,5 +1643,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-15T21:01:14.426195+00:00"
+  },
+  {
+    "job_id": "20261216_000045_s5_full_50s_weapon_battle_hungarian_dance_5",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 51.1,
+    "mode": "weapon_battle",
+    "song_id": "hungarian_dance_5",
+    "song_title": "Hungarian Dance No. 5",
+    "instrument": "crystal_kalimba",
+    "theme_id": "arctic_aurora",
+    "title": "Aegis vs Katana — Season 1 Quarterfinal 3 Duel #Shorts",
+    "thumb_text": "WHO SURVIVES KNOCKOUT?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "KATANA",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "et4VQKpQfXU",
+    "youtube_url": "https://youtube.com/shorts/et4VQKpQfXU",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-16T00:01:39.791146+00:00"
   }
 ]
