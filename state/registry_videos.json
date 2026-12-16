@@ -1768,5 +1768,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-16T18:32:06.106734+00:00"
+  },
+  {
+    "job_id": "20261216_210113_s4_ultra_5s_red_vs_blue_territory_carmen_habanera",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.3,
+    "mode": "red_vs_blue_territory",
+    "song_id": "carmen_habanera",
+    "song_title": "Carmen (Habanera)",
+    "instrument": "grand_piano",
+    "theme_id": "solar_inferno",
+    "title": "Who Claims More Rays During Bizet? #Shorts",
+    "thumb_text": "WHO CLAIMS THE ARENA?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BLUE",
+    "qc_score": 95,
+    "lufs": -13.5,
+    "youtube_video_id": "J8cShhH76Uo",
+    "youtube_url": "https://youtube.com/shorts/J8cShhH76Uo",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-16T21:01:26.604059+00:00"
   }
 ]
