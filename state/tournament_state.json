@@ -135,7 +135,7 @@
         "code": "QF3",
         "a": "KOREA GT",
         "b": "GERMANY F1",
-        "winner": null
+        "winner": "KOREA GT"
       },
       {
         "code": "QF4",
@@ -153,7 +153,7 @@
       },
       {
         "code": "SF2",
-        "a": null,
+        "a": "KOREA GT",
         "b": null,
         "winner": null
       }
