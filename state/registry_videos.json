@@ -1818,5 +1818,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-17T00:02:03.876632+00:00"
+  },
+  {
+    "job_id": "20261217_030048_s6_ultra_5s_side_stealer_morph_can_can",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.75,
+    "mode": "side_stealer_morph",
+    "song_id": "can_can",
+    "song_title": "Can-Can (Galop Infernal)",
+    "instrument": "woody_marimba",
+    "theme_id": "midnight_gold",
+    "title": "45 Stolen Sides Later They Swapped: Can-Can #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -13.8,
+    "youtube_video_id": "qppYnfIZ_NA",
+    "youtube_url": "https://youtube.com/shorts/qppYnfIZ_NA",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-17T03:00:59.814861+00:00"
   }
 ]
