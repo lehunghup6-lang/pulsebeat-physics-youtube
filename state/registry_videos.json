@@ -1868,5 +1868,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-17T13:02:24.096804+00:00"
+  },
+  {
+    "job_id": "20261217_160112_s2_ultra_5s_weapon_battle_sugar_plum",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.9,
+    "mode": "weapon_battle",
+    "song_id": "sugar_plum",
+    "song_title": "Dance of the Sugar Plum Fairy",
+    "instrument": "crystal_kalimba",
+    "theme_id": "synthwave_violet",
+    "title": "Last Fighter Standing Wins Dance of the Sugar Plum Fairy #Shorts",
+    "thumb_text": "WHO WINS IN 6 SECONDS?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BLADE",
+    "qc_score": 100,
+    "lufs": -15.4,
+    "youtube_video_id": "xPns6iALotg",
+    "youtube_url": "https://youtube.com/shorts/xPns6iALotg",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-17T16:01:27.513793+00:00"
   }
 ]
