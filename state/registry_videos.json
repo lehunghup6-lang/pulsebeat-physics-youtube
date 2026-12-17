@@ -1843,5 +1843,30 @@
     "likes": 2,
     "comments": 0,
     "created_utc": "2026-12-17T03:00:59.814861+00:00"
+  },
+  {
+    "job_id": "20261217_130119_s1_full_50s_piano_survival_canon_in_d",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.13333333333333,
+    "mode": "piano_survival",
+    "song_id": "canon_in_d",
+    "song_title": "Canon in D",
+    "instrument": "grand_piano",
+    "theme_id": "arctic_aurora",
+    "title": "4 Colors Hop Over Breaking Keys (Canon in D) #Shorts",
+    "thumb_text": "WHO SURVIVES CRACKING PIANO?",
+    "playlist": "Neon Color Ball Races",
+    "playlist_added": false,
+    "winner_name": "CYAN",
+    "qc_score": 100,
+    "lufs": -15.3,
+    "youtube_video_id": "OuTVtvrd0Yw",
+    "youtube_url": "https://youtube.com/shorts/OuTVtvrd0Yw",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-17T13:02:24.096804+00:00"
   }
 ]
