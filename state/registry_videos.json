@@ -1918,5 +1918,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-17T18:32:28.200702+00:00"
+  },
+  {
+    "job_id": "20261218_000129_s5_full_50s_split_100_vs_speed_moonlight_3rd",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.13333333333333,
+    "mode": "split_100_vs_speed",
+    "song_id": "moonlight_3rd",
+    "song_title": "Moonlight Sonata (3rd Movement)",
+    "instrument": "grand_piano",
+    "theme_id": "solar_inferno",
+    "title": "Swarm vs Turbo Speed on Piano (Moonlight Sonata) #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "SWARM",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "nNFpRu4Q5bk",
+    "youtube_url": "https://youtube.com/shorts/nNFpRu4Q5bk",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-18T00:02:33.515187+00:00"
   }
 ]
