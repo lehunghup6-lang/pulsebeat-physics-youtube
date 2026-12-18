@@ -141,7 +141,7 @@
         "code": "QF4",
         "a": "FRANCE GT",
         "b": "UK F1",
-        "winner": null
+        "winner": "FRANCE GT"
       }
     ],
     "sf": [
@@ -154,7 +154,7 @@
       {
         "code": "SF2",
         "a": "KOREA GT",
-        "b": null,
+        "b": "FRANCE GT",
         "winner": null
       }
     ],
