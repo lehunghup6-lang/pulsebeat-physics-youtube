@@ -324,7 +324,7 @@
         "code": "QF4",
         "a": "TITAN",
         "b": "VIPER",
-        "winner": null
+        "winner": "TITAN"
       }
     ],
     "sf": [
@@ -337,7 +337,7 @@
       {
         "code": "SF2",
         "a": "KATANA",
-        "b": null,
+        "b": "TITAN",
         "winner": null
       }
     ],

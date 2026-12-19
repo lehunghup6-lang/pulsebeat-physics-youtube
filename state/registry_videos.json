@@ -2018,5 +2018,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-18T18:32:06.838712+00:00"
+  },
+  {
+    "job_id": "20261219_000123_s5_full_50s_weapon_battle_ode_to_joy",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 51.26666666666667,
+    "mode": "weapon_battle",
+    "song_id": "ode_to_joy",
+    "song_title": "Ode to Joy (Symphony No. 9)",
+    "instrument": "woody_marimba",
+    "theme_id": "midnight_gold",
+    "title": "Knockout Weapon Clash: Titan vs Viper (S1) #Shorts",
+    "thumb_text": "WHO SURVIVES KNOCKOUT?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "TITAN",
+    "qc_score": 100,
+    "lufs": -14.3,
+    "youtube_video_id": "wAeEZq88xyo",
+    "youtube_url": "https://youtube.com/shorts/wAeEZq88xyo",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-19T00:02:32.958798+00:00"
   }
 ]
