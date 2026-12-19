@@ -2093,5 +2093,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-19T16:01:19.054296+00:00"
+  },
+  {
+    "job_id": "20261219_183104_s3_full_50s_glass_floors_drop_carmen_habanera",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.5,
+    "mode": "glass_floors_drop",
+    "song_id": "carmen_habanera",
+    "song_title": "Carmen (Habanera)",
+    "instrument": "grand_piano",
+    "theme_id": "solar_inferno",
+    "title": "Every Glass Crash Plays Carmen in 60fps #Shorts",
+    "thumb_text": "CAN 15 FLOORS SAVE SEED?",
+    "playlist": "Neon Pixel Brick Breaker Beats",
+    "playlist_added": false,
+    "winner_name": "2400KG BALL",
+    "qc_score": 100,
+    "lufs": -14.4,
+    "youtube_video_id": "oe7IiwSVFrM",
+    "youtube_url": "https://youtube.com/shorts/oe7IiwSVFrM",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-19T18:32:14.263946+00:00"
   }
 ]
