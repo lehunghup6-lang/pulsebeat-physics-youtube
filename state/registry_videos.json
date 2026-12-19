@@ -2068,5 +2068,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-19T13:02:31.068462+00:00"
+  },
+  {
+    "job_id": "20261219_160101_s2_ultra_5s_flag_sound_scanner_swan_lake",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.450000000000001,
+    "mode": "flag_sound_scanner",
+    "song_id": "swan_lake",
+    "song_title": "Swan Lake Theme",
+    "instrument": "celestial_harp",
+    "theme_id": "arctic_aurora",
+    "title": "How Germany, United Kingdom & Italy Flags Sound #Shorts",
+    "thumb_text": "WAIT FOR THE FINAL FLAG!",
+    "playlist": "Harmonic Pendulum Wave Melodies",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -15.4,
+    "youtube_video_id": "40OOnJ1BOMg",
+    "youtube_url": "https://youtube.com/shorts/40OOnJ1BOMg",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-19T16:01:19.054296+00:00"
   }
 ]
