@@ -1,25 +1,25 @@
 {
-  "brake_active": true,
-  "stage_override": "brake4",
-  "brake_until_utc": "2026-12-19T11:30:39.982307+00:00",
-  "reason": "last3_mature_views=[25, 758, 5] (avg=262.7, <50_cnt=2)",
-  "mature_avg_3": 262.7,
+  "brake_active": false,
+  "stage_override": null,
+  "brake_until_utc": null,
+  "reason": "healthy",
+  "mature_avg_3": 1525.7,
   "mature_sample": [
     {
-      "created_utc": "2026-12-16T03:01:11.769608+00:00",
-      "views": 25,
+      "created_utc": "2026-12-18T00:02:33.515187+00:00",
+      "views": 1563,
+      "mode": "split_100_vs_speed"
+    },
+    {
+      "created_utc": "2026-12-17T18:32:28.200702+00:00",
+      "views": 2119,
       "mode": "flag_sound_scanner"
     },
     {
-      "created_utc": "2026-12-16T00:01:39.791146+00:00",
-      "views": 758,
+      "created_utc": "2026-12-17T16:01:27.513793+00:00",
+      "views": 895,
       "mode": "weapon_battle"
-    },
-    {
-      "created_utc": "2026-12-15T21:01:14.426195+00:00",
-      "views": 5,
-      "mode": "winding_race"
     }
   ],
-  "last_checked_utc": "2026-12-17T11:30:39.982307+00:00"
+  "last_checked_utc": "2026-12-19T11:30:46.839756+00:00"
 }
