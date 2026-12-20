@@ -2168,5 +2168,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-20T00:01:54.036197+00:00"
+  },
+  {
+    "job_id": "20261220_030058_s6_ultra_5s_red_vs_blue_territory_canon_in_d",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.3,
+    "mode": "red_vs_blue_territory",
+    "song_id": "canon_in_d",
+    "song_title": "Canon in D",
+    "instrument": "celestial_harp",
+    "theme_id": "arctic_aurora",
+    "title": "Red vs Blue Beam Takeover: Canon in D #Shorts",
+    "thumb_text": "WHO CLAIMS THE ARENA?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BLUE",
+    "qc_score": 100,
+    "lufs": -13.9,
+    "youtube_video_id": "RVWc0AYG5LY",
+    "youtube_url": "https://youtube.com/shorts/RVWc0AYG5LY",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-20T03:01:15.365845+00:00"
   }
 ]
