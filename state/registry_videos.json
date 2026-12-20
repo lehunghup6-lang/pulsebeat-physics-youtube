@@ -2268,5 +2268,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-20T18:32:13.100342+00:00"
+  },
+  {
+    "job_id": "20261220_210124_s4_ultra_5s_fire_vs_water_paganini_24",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 5.5,
+    "mode": "fire_vs_water",
+    "song_id": "paganini_24",
+    "song_title": "Caprice No. 24",
+    "instrument": "celestial_harp",
+    "theme_id": "solar_inferno",
+    "title": "It Came Down to One Flame: Caprice No. 24 #Shorts",
+    "thumb_text": "FIRE OR WATER — WHO WINS?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "FIRE",
+    "qc_score": 100,
+    "lufs": -15.1,
+    "youtube_video_id": "PJUbX2qWfUE",
+    "youtube_url": "https://youtube.com/shorts/PJUbX2qWfUE",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-20T21:01:38.353604+00:00"
   }
 ]
