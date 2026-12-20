@@ -2143,5 +2143,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-19T21:01:00.266907+00:00"
+  },
+  {
+    "job_id": "20261220_000055_s5_full_50s_piano_survival_can_can",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 47.71666666666667,
+    "mode": "piano_survival",
+    "song_id": "can_can",
+    "song_title": "Can-Can (Galop Infernal)",
+    "instrument": "woody_marimba",
+    "theme_id": "cyber_rainbow",
+    "title": "Which Color Survives Offenbach Last? #Shorts",
+    "thumb_text": "WHO SURVIVES CRACKING PIANO?",
+    "playlist": "Neon Color Ball Races",
+    "playlist_added": false,
+    "winner_name": "GOLD",
+    "qc_score": 100,
+    "lufs": -14.7,
+    "youtube_video_id": "c30YQ8Ex96o",
+    "youtube_url": "https://youtube.com/shorts/c30YQ8Ex96o",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-20T00:01:54.036197+00:00"
   }
 ]
