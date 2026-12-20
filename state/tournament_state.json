@@ -332,7 +332,7 @@
         "code": "SF1",
         "a": "BLADE",
         "b": "BUZZSAW",
-        "winner": null
+        "winner": "BLADE"
       },
       {
         "code": "SF2",
@@ -343,7 +343,7 @@
     ],
     "final": {
       "code": "FINAL",
-      "a": null,
+      "a": "BLADE",
       "b": null,
       "winner": null
     },

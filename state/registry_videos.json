@@ -2193,5 +2193,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-20T03:01:15.365845+00:00"
+  },
+  {
+    "job_id": "20261220_130049_s1_full_50s_weapon_battle_eine_kleine",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 47.650000000000006,
+    "mode": "weapon_battle",
+    "song_id": "eine_kleine",
+    "song_title": "Eine kleine Nachtmusik",
+    "instrument": "crystal_kalimba",
+    "theme_id": "midnight_gold",
+    "title": "S1 SF1: Blade vs Buzzsaw Weapon Arena Cup #Shorts",
+    "thumb_text": "WHO SURVIVES KNOCKOUT?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BLADE",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "HeqzZC2VqaE",
+    "youtube_url": "https://youtube.com/shorts/HeqzZC2VqaE",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-20T13:01:44.898716+00:00"
   }
 ]
