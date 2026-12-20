@@ -2243,5 +2243,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-20T16:01:04.158007+00:00"
+  },
+  {
+    "job_id": "20261220_183056_s3_full_50s_side_stealer_morph_moonlight_3rd",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.800000000000004,
+    "mode": "side_stealer_morph",
+    "song_id": "moonlight_3rd",
+    "song_title": "Moonlight Sonata (3rd Movement)",
+    "instrument": "grand_piano",
+    "theme_id": "synthwave_violet",
+    "title": "Pastel Pink Geometry Thief on Piano #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "SsC6kYBMu00",
+    "youtube_url": "https://youtube.com/shorts/SsC6kYBMu00",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-20T18:32:13.100342+00:00"
   }
 ]
