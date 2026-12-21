@@ -2368,5 +2368,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-21T13:02:38.633281+00:00"
+  },
+  {
+    "job_id": "20261221_160101_s2_ultra_5s_weapon_battle_symphony_5",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.633333333333334,
+    "mode": "weapon_battle",
+    "song_id": "symphony_5",
+    "song_title": "Symphony No. 5 (Fate Motif)",
+    "instrument": "woody_marimba",
+    "theme_id": "solar_inferno",
+    "title": "Last Fighter Standing Wins Symphony No. 5 #Shorts",
+    "thumb_text": "WHO WINS IN 6 SECONDS?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "HAMMER",
+    "qc_score": 100,
+    "lufs": -15.1,
+    "youtube_video_id": "Eo0EdyhZdB4",
+    "youtube_url": "https://youtube.com/shorts/Eo0EdyhZdB4",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-21T16:01:18.763994+00:00"
   }
 ]
