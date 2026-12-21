@@ -2343,5 +2343,30 @@
     "likes": 3,
     "comments": 0,
     "created_utc": "2026-12-21T03:01:26.395866+00:00"
+  },
+  {
+    "job_id": "20261221_130102_s1_full_50s_split_100_vs_speed_william_tell",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.13333333333333,
+    "mode": "split_100_vs_speed",
+    "song_id": "william_tell",
+    "song_title": "William Tell Overture (Finale)",
+    "instrument": "neon_synth",
+    "theme_id": "midnight_gold",
+    "title": "Numbers vs Velocity Physics Race: William Tell Overture #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "2X SPEED",
+    "qc_score": 100,
+    "lufs": -14.0,
+    "youtube_video_id": "CfSehZoo1_Y",
+    "youtube_url": "https://youtube.com/shorts/CfSehZoo1_Y",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-21T13:02:38.633281+00:00"
   }
 ]
