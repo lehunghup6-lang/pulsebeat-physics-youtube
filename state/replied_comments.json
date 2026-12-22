@@ -183,6 +183,30 @@
       "comment_text": "ㅇㄴ 근데 ㅅㅂ 한국 국기가 이상하잖아",
       "reply_text": "그거 국기 비율이랑 문양 위치 맞추느라 코드 좀 꼬였네, 다음엔 더 깔끔하게 다듬어서 가져올게",
       "replied_utc": "2026-12-21T11:30:47.169103+00:00"
+    },
+    {
+      "thread_id": "UgzpIR3O7IdEO_1jdP94AaABAg",
+      "video_id": "CfSehZoo1_Y",
+      "author": "@crownygd",
+      "comment_text": "fym 2x speed it was the swarm",
+      "reply_text": "good catch, that swarm pixel density definitely hides the leading edge frame-by-frame, i'll refine the hit detection for the next round.",
+      "replied_utc": "2026-12-22T11:30:48.022765+00:00"
+    },
+    {
+      "thread_id": "UgynsbVrGF-qCzv1DAF4AaABAg",
+      "video_id": "6YyomL0xT2Q",
+      "author": "@Mostiman03",
+      "comment_text": "what song is this?",
+      "reply_text": "that is Carol of the Bells, a classic holiday melody I mapped to the kalimba synth for this physics simulation.",
+      "replied_utc": "2026-12-22T11:30:48.022765+00:00"
+    },
+    {
+      "thread_id": "UgxNgNPhRhD6SsLDxp54AaABAg",
+      "video_id": "7GPCkXaOROQ",
+      "author": "@Jakesfunadventures",
+      "comment_text": "What were you expecting",
+      "reply_text": "honestly, i was betting on the fire to hold the center, but that water splash logic just overwhelmed the frame.",
+      "replied_utc": "2026-12-22T11:30:48.022765+00:00"
     }
   ]
 }
