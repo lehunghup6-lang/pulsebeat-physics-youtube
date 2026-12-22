@@ -29,16 +29,16 @@ jobs:
       - name: Sync live YouTube stats & 5s vs 50s A/B leaderboard
         env:
           YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # [DISABLED] TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # [DISABLED] TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m scripts.analytics_ab_sync
       - name: Priority 1 Reply Yesterday Comments -> Priority 2 Backfill Playlists
         env:
           YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
           YT_ENGAGEMENT_OAUTH_B64: ${{ secrets.YT_ENGAGEMENT_OAUTH_B64 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # [DISABLED] TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # [DISABLED] TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m scripts.engage_and_playlists
       - name: Commit insights & engagement state [skip ci]
         run: |

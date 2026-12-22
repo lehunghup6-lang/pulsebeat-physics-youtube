@@ -68,8 +68,8 @@ jobs:
         id: run_pipe
         env:
           YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # [DISABLED] TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # [DISABLED] TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PULSE_WARMUP_STAGE: ${{ vars.PULSE_WARMUP_STAGE || 'full' }}
           PULSE_UPLOAD_SRT: ${{ vars.PULSE_UPLOAD_SRT || '0' }}
         run: |
