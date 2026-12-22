@@ -2543,5 +2543,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-22T16:16:09.685143+00:00"
+  },
+  {
+    "job_id": "20261222_183053_s3_full_50s_glass_floors_drop_eine_kleine",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.5,
+    "mode": "glass_floors_drop",
+    "song_id": "eine_kleine",
+    "song_title": "Eine kleine Nachtmusik",
+    "instrument": "crystal_kalimba",
+    "theme_id": "arctic_aurora",
+    "title": "Heavier Drops Smash Mozart on Kalimba #Shorts",
+    "thumb_text": "CAN 15 FLOORS SAVE SEED?",
+    "playlist": "Neon Pixel Brick Breaker Beats",
+    "playlist_added": false,
+    "winner_name": "2400KG BALL",
+    "qc_score": 100,
+    "lufs": -14.4,
+    "youtube_video_id": "8aE43wr_POI",
+    "youtube_url": "https://youtube.com/shorts/8aE43wr_POI",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-22T18:31:44.104850+00:00"
   }
 ]
