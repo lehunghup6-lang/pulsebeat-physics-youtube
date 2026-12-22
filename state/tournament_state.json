@@ -149,7 +149,7 @@
         "code": "SF1",
         "a": "VIETNAM GT",
         "b": "JAPAN F1",
-        "winner": null
+        "winner": "JAPAN F1"
       },
       {
         "code": "SF2",
@@ -160,7 +160,7 @@
     ],
     "final": {
       "code": "FINAL",
-      "a": null,
+      "a": "JAPAN F1",
       "b": null,
       "winner": null
     },

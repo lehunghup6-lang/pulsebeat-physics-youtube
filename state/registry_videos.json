@@ -2493,5 +2493,30 @@
     "likes": 4,
     "comments": 0,
     "created_utc": "2026-12-22T03:01:14.735805+00:00"
+  },
+  {
+    "job_id": "20261222_130109_s1_full_50s_winding_race_can_can",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.03333333333334,
+    "mode": "winding_race",
+    "song_id": "can_can",
+    "song_title": "Can-Can (Galop Infernal)",
+    "instrument": "woody_marimba",
+    "theme_id": "midnight_gold",
+    "title": "Vietnam GT vs Japan F1 — Season 1 Semifinal 1 Race #Shorts",
+    "thumb_text": "WHO MAKES THE FINAL?",
+    "playlist": "Pinball & Plinko 1v1 Drop Races",
+    "playlist_added": false,
+    "winner_name": "JAPAN F1",
+    "qc_score": 100,
+    "lufs": -14.3,
+    "youtube_video_id": "bw-LpSxjWzk",
+    "youtube_url": "https://youtube.com/shorts/bw-LpSxjWzk",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-22T13:02:45.240875+00:00"
   }
 ]
