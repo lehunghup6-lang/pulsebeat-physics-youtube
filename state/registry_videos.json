@@ -2593,5 +2593,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-22T21:01:15.513094+00:00"
+  },
+  {
+    "job_id": "20261223_000138_s5_full_50s_piano_survival_ode_to_joy",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.16666666666667,
+    "mode": "piano_survival",
+    "song_id": "ode_to_joy",
+    "song_title": "Ode to Joy (Symphony No. 9)",
+    "instrument": "woody_marimba",
+    "theme_id": "cyber_rainbow",
+    "title": "Cracking Marimba Keys Elimination: Ode to Joy #Shorts",
+    "thumb_text": "WHO SURVIVES CRACKING PIANO?",
+    "playlist": "Neon Color Ball Races",
+    "playlist_added": false,
+    "winner_name": "GOLD",
+    "qc_score": 100,
+    "lufs": -15.2,
+    "youtube_video_id": "nZLGfga4JM8",
+    "youtube_url": "https://youtube.com/shorts/nZLGfga4JM8",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-23T00:02:44.319000+00:00"
   }
 ]
