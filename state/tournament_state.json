@@ -155,13 +155,13 @@
         "code": "SF2",
         "a": "KOREA GT",
         "b": "FRANCE GT",
-        "winner": null
+        "winner": "KOREA GT"
       }
     ],
     "final": {
       "code": "FINAL",
       "a": "JAPAN F1",
-      "b": null,
+      "b": "KOREA GT",
       "winner": null
     },
     "champions_history": []
