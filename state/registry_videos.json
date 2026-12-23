@@ -2693,5 +2693,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-23T16:01:23.649051+00:00"
+  },
+  {
+    "job_id": "20261223_183101_s3_full_50s_side_stealer_morph_badinerie",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.800000000000004,
+    "mode": "side_stealer_morph",
+    "song_id": "badinerie",
+    "song_title": "Badinerie (Suite No. 2)",
+    "instrument": "crystal_kalimba",
+    "theme_id": "cyber_rainbow",
+    "title": "Satisfying Side-Stealer Physics: Badinerie #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.3,
+    "youtube_video_id": "vVezLwxZoM4",
+    "youtube_url": "https://youtube.com/shorts/vVezLwxZoM4",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-23T18:32:12.803886+00:00"
   }
 ]
