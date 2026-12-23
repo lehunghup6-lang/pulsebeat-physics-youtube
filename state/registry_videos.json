@@ -2618,5 +2618,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-23T00:02:44.319000+00:00"
+  },
+  {
+    "job_id": "20261223_030052_s6_ultra_5s_flag_sound_scanner_turkish_march",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.450000000000001,
+    "mode": "flag_sound_scanner",
+    "song_id": "turkish_march",
+    "song_title": "Turkish March (Rondo Alla Turca)",
+    "instrument": "crystal_kalimba",
+    "theme_id": "arctic_aurora",
+    "title": "Laser Scanner Plays 3 National Folk Tunes #Shorts",
+    "thumb_text": "WAIT FOR THE FINAL FLAG!",
+    "playlist": "Harmonic Pendulum Wave Melodies",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -15.0,
+    "youtube_video_id": "SU93smmlbU4",
+    "youtube_url": "https://youtube.com/shorts/SU93smmlbU4",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-23T03:01:07.433572+00:00"
   }
 ]
