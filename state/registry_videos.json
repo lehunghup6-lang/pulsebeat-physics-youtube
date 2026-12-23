@@ -2718,5 +2718,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-23T18:32:12.803886+00:00"
+  },
+  {
+    "job_id": "20261223_210106_s4_ultra_5s_red_vs_blue_territory_moonlight_3rd",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.3,
+    "mode": "red_vs_blue_territory",
+    "song_id": "moonlight_3rd",
+    "song_title": "Moonlight Sonata (3rd Movement)",
+    "instrument": "grand_piano",
+    "theme_id": "midnight_gold",
+    "title": "Sealing the Neon Arena to Moonlight Sonata #Shorts",
+    "thumb_text": "WHO CLAIMS THE ARENA?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BLUE",
+    "qc_score": 100,
+    "lufs": -14.4,
+    "youtube_video_id": "7xezQARwWRY",
+    "youtube_url": "https://youtube.com/shorts/7xezQARwWRY",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-23T21:01:22.667142+00:00"
   }
 ]
