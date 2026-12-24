@@ -2843,5 +2843,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-24T16:01:57.317352+00:00"
+  },
+  {
+    "job_id": "20261224_183058_s3_full_50s_emotional_xylophone_can_can",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.7,
+    "mode": "emotional_xylophone",
+    "song_id": "can_can",
+    "song_title": "Can-Can (Galop Infernal)",
+    "instrument": "woody_marimba",
+    "theme_id": "cyber_rainbow",
+    "title": "The Cracked Xylophone Bar Nobody Plays: Can-Can #Shorts",
+    "thumb_text": "WAIT FOR BROKEN BAR #7!",
+    "playlist": "Glass Xylophone Marble Runs",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.6,
+    "youtube_video_id": "gxVtnEOdHQQ",
+    "youtube_url": "https://youtube.com/shorts/gxVtnEOdHQQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-24T18:31:49.803194+00:00"
   }
 ]
