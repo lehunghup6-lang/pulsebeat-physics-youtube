@@ -338,13 +338,13 @@
         "code": "SF2",
         "a": "KATANA",
         "b": "TITAN",
-        "winner": null
+        "winner": "TITAN"
       }
     ],
     "final": {
       "code": "FINAL",
       "a": "BLADE",
-      "b": null,
+      "b": "TITAN",
       "winner": null
     },
     "champions_history": []
