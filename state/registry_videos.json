@@ -2893,5 +2893,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-24T21:01:03.765165+00:00"
+  },
+  {
+    "job_id": "20261225_000050_s5_full_50s_piano_survival_bella_ciao",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.06666666666667,
+    "mode": "piano_survival",
+    "song_id": "bella_ciao",
+    "song_title": "Bella Ciao (Italian Folk)",
+    "instrument": "crystal_kalimba",
+    "theme_id": "solar_inferno",
+    "title": "Last Survivor on Shattering Piano: Bella Ciao #Shorts",
+    "thumb_text": "WHO SURVIVES CRACKING PIANO?",
+    "playlist": "Neon Color Ball Races",
+    "playlist_added": false,
+    "winner_name": "CYAN",
+    "qc_score": 100,
+    "lufs": -14.9,
+    "youtube_video_id": "9VXImNtS4j8",
+    "youtube_url": "https://youtube.com/shorts/9VXImNtS4j8",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-25T00:01:43.013114+00:00"
   }
 ]
