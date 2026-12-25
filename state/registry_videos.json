@@ -2918,5 +2918,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-25T00:01:43.013114+00:00"
+  },
+  {
+    "job_id": "20261225_030058_s6_ultra_5s_side_stealer_morph_korobeiniki",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.75,
+    "mode": "side_stealer_morph",
+    "song_id": "korobeiniki",
+    "song_title": "Korobeiniki (1861 Folk Melody)",
+    "instrument": "neon_synth",
+    "theme_id": "cyber_rainbow",
+    "title": "Satisfying Side-Stealer Physics: Korobeiniki #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -13.5,
+    "youtube_video_id": "vQxJPYQfV9M",
+    "youtube_url": "https://youtube.com/shorts/vQxJPYQfV9M",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-25T03:01:12.341882+00:00"
   }
 ]
