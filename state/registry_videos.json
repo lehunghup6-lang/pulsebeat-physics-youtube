@@ -2993,5 +2993,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-25T16:01:01.620440+00:00"
+  },
+  {
+    "job_id": "20261225_183059_s3_full_50s_glass_floors_drop_ode_to_joy",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.5,
+    "mode": "glass_floors_drop",
+    "song_id": "ode_to_joy",
+    "song_title": "Ode to Joy (Symphony No. 9)",
+    "instrument": "woody_marimba",
+    "theme_id": "arctic_aurora",
+    "title": "Can 15 Glass Floors Save Seed? (Ode to Joy) #Shorts",
+    "thumb_text": "CAN 15 FLOORS SAVE SEED?",
+    "playlist": "Neon Pixel Brick Breaker Beats",
+    "playlist_added": false,
+    "winner_name": "2400KG BALL",
+    "qc_score": 95,
+    "lufs": -14.4,
+    "youtube_video_id": "CtgL4eAEaWM",
+    "youtube_url": "https://youtube.com/shorts/CtgL4eAEaWM",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-25T18:32:23.098965+00:00"
   }
 ]
