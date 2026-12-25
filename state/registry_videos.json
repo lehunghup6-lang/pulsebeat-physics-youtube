@@ -2943,5 +2943,30 @@
     "likes": 1,
     "comments": 1,
     "created_utc": "2026-12-25T03:01:12.341882+00:00"
+  },
+  {
+    "job_id": "20261225_130054_s1_full_50s_split_100_vs_speed_la_campanella",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.18333333333334,
+    "mode": "split_100_vs_speed",
+    "song_id": "la_campanella",
+    "song_title": "La Campanella",
+    "instrument": "celestial_harp",
+    "theme_id": "midnight_gold",
+    "title": "Swarm vs Turbo Speed on Harp (La Campanella) #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "SWARM",
+    "qc_score": 100,
+    "lufs": -13.9,
+    "youtube_video_id": "PNkV4_3WgqQ",
+    "youtube_url": "https://youtube.com/shorts/PNkV4_3WgqQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-25T13:01:49.524436+00:00"
   }
 ]
