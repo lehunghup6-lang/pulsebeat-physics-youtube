@@ -2968,5 +2968,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-25T13:01:49.524436+00:00"
+  },
+  {
+    "job_id": "20261225_160050_s2_ultra_5s_weapon_battle_william_tell",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.45,
+    "mode": "weapon_battle",
+    "song_id": "william_tell",
+    "song_title": "William Tell Overture (Finale)",
+    "instrument": "grand_piano",
+    "theme_id": "solar_inferno",
+    "title": "Spinning Blades & Hammers Duel to William Tell Overture #Shorts",
+    "thumb_text": "WHO WINS IN 6 SECONDS?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "LANCE",
+    "qc_score": 100,
+    "lufs": -14.0,
+    "youtube_video_id": "g4w4HPTrwcM",
+    "youtube_url": "https://youtube.com/shorts/g4w4HPTrwcM",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-25T16:01:01.620440+00:00"
   }
 ]
