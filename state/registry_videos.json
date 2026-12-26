@@ -3093,5 +3093,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-26T03:01:20.598193+00:00"
+  },
+  {
+    "job_id": "20261226_130101_s1_full_50s_split_100_vs_speed_vivaldi_spring",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.083333333333336,
+    "mode": "split_100_vs_speed",
+    "song_id": "vivaldi_spring",
+    "song_title": "Four Seasons: Spring",
+    "instrument": "celestial_harp",
+    "theme_id": "midnight_gold",
+    "title": "Numbers vs Velocity Physics Race: Four Seasons: Spring #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "SWARM",
+    "qc_score": 100,
+    "lufs": -14.3,
+    "youtube_video_id": "Q9NS4I2gUCU",
+    "youtube_url": "https://youtube.com/shorts/Q9NS4I2gUCU",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-26T13:02:28.627402+00:00"
   }
 ]
