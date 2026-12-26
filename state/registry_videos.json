@@ -3118,5 +3118,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-26T13:02:28.627402+00:00"
+  },
+  {
+    "job_id": "20261226_160107_s2_ultra_5s_plinko_race_moonlight_3rd",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 7.2,
+    "mode": "plinko_race",
+    "song_id": "moonlight_3rd",
+    "song_title": "Moonlight Sonata (3rd Movement)",
+    "instrument": "grand_piano",
+    "theme_id": "synthwave_violet",
+    "title": "Who Wins This Piano Pinball Race? (Moonlight Sonata) #Shorts",
+    "thumb_text": "90% PICK THE WRONG DROP!",
+    "playlist": "Pinball & Plinko 1v1 Drop Races",
+    "playlist_added": false,
+    "winner_name": "FROST",
+    "qc_score": 100,
+    "lufs": -13.8,
+    "youtube_video_id": "1MyDI1nWUFQ",
+    "youtube_url": "https://youtube.com/shorts/1MyDI1nWUFQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-26T16:01:26.394288+00:00"
   }
 ]
