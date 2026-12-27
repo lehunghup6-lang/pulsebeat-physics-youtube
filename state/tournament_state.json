@@ -169,25 +169,9 @@
   "weapon_arena_cup": {
     "cup_id": "weapon_arena_cup",
     "cup_title": "WEAPON ARENA CUP",
-    "season": 1,
+    "season": 2,
     "use_cars": false,
     "teams": [
-      {
-        "id": "blade",
-        "name": "BLADE",
-        "weapon": "blade",
-        "skin": "cyber",
-        "col": [
-          34,
-          211,
-          238
-        ],
-        "accent": [
-          180,
-          248,
-          255
-        ]
-      },
       {
         "id": "hammer",
         "name": "HAMMER",
@@ -299,54 +283,75 @@
           255,
           185
         ]
+      },
+      {
+        "id": "blade",
+        "name": "BLADE",
+        "weapon": "blade",
+        "skin": "cyber",
+        "col": [
+          34,
+          211,
+          238
+        ],
+        "accent": [
+          180,
+          248,
+          255
+        ]
       }
     ],
     "qf": [
       {
         "code": "QF1",
-        "a": "BLADE",
-        "b": "HAMMER",
-        "winner": "BLADE"
+        "a": "HAMMER",
+        "b": "BUZZSAW",
+        "winner": null
       },
       {
         "code": "QF2",
-        "a": "BUZZSAW",
-        "b": "LANCE",
-        "winner": "BUZZSAW"
+        "a": "LANCE",
+        "b": "AEGIS",
+        "winner": null
       },
       {
         "code": "QF3",
-        "a": "AEGIS",
-        "b": "KATANA",
-        "winner": "KATANA"
+        "a": "KATANA",
+        "b": "TITAN",
+        "winner": null
       },
       {
         "code": "QF4",
-        "a": "TITAN",
-        "b": "VIPER",
-        "winner": "TITAN"
+        "a": "VIPER",
+        "b": "BLADE",
+        "winner": null
       }
     ],
     "sf": [
       {
         "code": "SF1",
-        "a": "BLADE",
-        "b": "BUZZSAW",
-        "winner": "BLADE"
+        "a": null,
+        "b": null,
+        "winner": null
       },
       {
         "code": "SF2",
-        "a": "KATANA",
-        "b": "TITAN",
-        "winner": "TITAN"
+        "a": null,
+        "b": null,
+        "winner": null
       }
     ],
     "final": {
       "code": "FINAL",
-      "a": "BLADE",
-      "b": "TITAN",
+      "a": null,
+      "b": null,
       "winner": null
     },
-    "champions_history": []
+    "champions_history": [
+      {
+        "season": 1,
+        "champion": "BLADE"
+      }
+    ]
   }
 }

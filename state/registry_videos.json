@@ -3193,5 +3193,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-26T21:01:01.606224+00:00"
+  },
+  {
+    "job_id": "20261227_000056_s5_full_50s_weapon_battle_carol_of_the_bells",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 53.2,
+    "mode": "weapon_battle",
+    "song_id": "carol_of_the_bells",
+    "song_title": "Carol of the Bells (Shchedryk)",
+    "instrument": "grand_piano",
+    "theme_id": "arctic_aurora",
+    "title": "Blade vs Titan — Season 1 Grand Final Duel #Shorts",
+    "thumb_text": "WHO WINS THE CUP?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BLADE",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "bZQIANXQ5IQ",
+    "youtube_url": "https://youtube.com/shorts/bZQIANXQ5IQ",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-27T00:02:10.784585+00:00"
   }
 ]
