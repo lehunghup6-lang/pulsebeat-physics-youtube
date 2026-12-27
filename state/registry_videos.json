@@ -3293,5 +3293,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-27T16:01:31.104710+00:00"
+  },
+  {
+    "job_id": "20261227_183106_s3_full_50s_emotional_xylophone_paganini_24",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.7,
+    "mode": "emotional_xylophone",
+    "song_id": "paganini_24",
+    "song_title": "Caprice No. 24",
+    "instrument": "crystal_kalimba",
+    "theme_id": "synthwave_violet",
+    "title": "Cute Xylophone Story on Kalimba: Caprice No. 24 #Shorts",
+    "thumb_text": "WAIT FOR BROKEN BAR #7!",
+    "playlist": "Glass Xylophone Marble Runs",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.6,
+    "youtube_video_id": "9uEJNqPtMRg",
+    "youtube_url": "https://youtube.com/shorts/9uEJNqPtMRg",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-27T18:32:09.433127+00:00"
   }
 ]
