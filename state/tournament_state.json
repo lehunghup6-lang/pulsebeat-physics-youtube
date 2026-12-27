@@ -1,31 +1,17 @@
 {
   "world_grand_prix": {
     "cup_id": "world_grand_prix",
-    "cup_title": "WORLD CAR GRAND PRIX",
-    "season": 1,
-    "use_cars": true,
+    "cup_title": "WORLD FLAG GRAND PRIX",
+    "season": 2,
+    "use_cars": false,
     "teams": [
       {
-        "name": "VIETNAM GT",
-        "skin": "car",
+        "name": "BRAZIL",
+        "skin": "flag_bra",
         "col": [
-          238,
-          42,
-          52
-        ],
-        "accent": [
-          255,
-          224,
-          38
-        ]
-      },
-      {
-        "name": "BRAZIL F1",
-        "skin": "car",
-        "col": [
-          36,
-          206,
-          102
+          46,
+          214,
+          118
         ],
         "accent": [
           255,
@@ -34,11 +20,11 @@
         ]
       },
       {
-        "name": "USA GT",
-        "skin": "car",
+        "name": "USA",
+        "skin": "flag_usa",
         "col": [
-          58,
-          132,
+          66,
+          145,
           255
         ],
         "accent": [
@@ -48,26 +34,26 @@
         ]
       },
       {
-        "name": "JAPAN F1",
-        "skin": "car",
+        "name": "JAPAN",
+        "skin": "flag_jpn",
         "col": [
+          255,
+          78,
+          98
+        ],
+        "accent": [
           246,
           248,
           255
-        ],
-        "accent": [
-          235,
-          38,
-          62
         ]
       },
       {
-        "name": "KOREA GT",
-        "skin": "car",
+        "name": "KOREA",
+        "skin": "flag_kor",
         "col": [
           255,
-          92,
-          138
+          96,
+          128
         ],
         "accent": [
           72,
@@ -76,11 +62,11 @@
         ]
       },
       {
-        "name": "GERMANY F1",
-        "skin": "car",
+        "name": "GERMANY",
+        "skin": "flag_ger",
         "col": [
-          252,
-          198,
+          250,
+          204,
           28
         ],
         "accent": [
@@ -90,11 +76,11 @@
         ]
       },
       {
-        "name": "FRANCE GT",
-        "skin": "car",
+        "name": "FRANCE",
+        "skin": "flag_fra",
         "col": [
-          72,
-          118,
+          82,
+          138,
           255
         ],
         "accent": [
@@ -104,67 +90,86 @@
         ]
       },
       {
-        "name": "UK F1",
-        "skin": "car",
+        "name": "UK",
+        "skin": "flag_uk",
         "col": [
-          196,
+          255,
           78,
+          108
+        ],
+        "accent": [
+          72,
+          132,
           255
+        ]
+      },
+      {
+        "name": "VIETNAM",
+        "skin": "flag_vnm",
+        "col": [
+          245,
+          58,
+          62
         ],
         "accent": [
           255,
-          86,
-          112
+          224,
+          38
         ]
       }
     ],
     "qf": [
       {
         "code": "QF1",
-        "a": "VIETNAM GT",
-        "b": "BRAZIL F1",
-        "winner": "VIETNAM GT"
+        "a": "BRAZIL",
+        "b": "USA",
+        "winner": null
       },
       {
         "code": "QF2",
-        "a": "USA GT",
-        "b": "JAPAN F1",
-        "winner": "JAPAN F1"
+        "a": "JAPAN",
+        "b": "KOREA",
+        "winner": null
       },
       {
         "code": "QF3",
-        "a": "KOREA GT",
-        "b": "GERMANY F1",
-        "winner": "KOREA GT"
+        "a": "GERMANY",
+        "b": "FRANCE",
+        "winner": null
       },
       {
         "code": "QF4",
-        "a": "FRANCE GT",
-        "b": "UK F1",
-        "winner": "FRANCE GT"
+        "a": "UK",
+        "b": "VIETNAM",
+        "winner": null
       }
     ],
     "sf": [
       {
         "code": "SF1",
-        "a": "VIETNAM GT",
-        "b": "JAPAN F1",
-        "winner": "JAPAN F1"
+        "a": null,
+        "b": null,
+        "winner": null
       },
       {
         "code": "SF2",
-        "a": "KOREA GT",
-        "b": "FRANCE GT",
-        "winner": "KOREA GT"
+        "a": null,
+        "b": null,
+        "winner": null
       }
     ],
     "final": {
       "code": "FINAL",
-      "a": "JAPAN F1",
-      "b": "KOREA GT",
+      "a": null,
+      "b": null,
       "winner": null
     },
-    "champions_history": []
+    "champions_history": [
+      {
+        "season": 1,
+        "champion": "KOREA GT"
+      }
+    ]
   },
   "weapon_arena_cup": {
     "cup_id": "weapon_arena_cup",
