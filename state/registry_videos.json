@@ -3368,5 +3368,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-28T00:02:11.412036+00:00"
+  },
+  {
+    "job_id": "20261228_030101_s6_ultra_5s_side_stealer_morph_bella_ciao",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.75,
+    "mode": "side_stealer_morph",
+    "song_id": "bella_ciao",
+    "song_title": "Bella Ciao (Italian Folk)",
+    "instrument": "celestial_harp",
+    "theme_id": "solar_inferno",
+    "title": "Every Hit Steals 1 Side Until Swap: Bella Ciao #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 95,
+    "lufs": -13.6,
+    "youtube_video_id": "K2OdkoMtGCI",
+    "youtube_url": "https://youtube.com/shorts/K2OdkoMtGCI",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-28T03:01:15.930909+00:00"
   }
 ]
