@@ -3468,5 +3468,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-28T18:32:11.885139+00:00"
+  },
+  {
+    "job_id": "20261228_210103_s4_ultra_5s_winding_race_william_tell",
+    "slot": 4,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.4,
+    "mode": "winding_race",
+    "song_id": "william_tell",
+    "song_title": "William Tell Overture (Finale)",
+    "instrument": "neon_synth",
+    "theme_id": "midnight_gold",
+    "title": "Wild Obstacle Course Finish Playing William Tell Overture #Shorts",
+    "thumb_text": "WHO CROSSES FIRST?",
+    "playlist": "Pinball & Plinko 1v1 Drop Races",
+    "playlist_added": false,
+    "winner_name": "TITAN",
+    "qc_score": 100,
+    "lufs": -14.0,
+    "youtube_video_id": "clP7xEWS4rM",
+    "youtube_url": "https://youtube.com/shorts/clP7xEWS4rM",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-28T21:01:21.735631+00:00"
   }
 ]
