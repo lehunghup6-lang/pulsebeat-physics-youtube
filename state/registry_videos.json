@@ -3393,5 +3393,30 @@
     "likes": 1,
     "comments": 0,
     "created_utc": "2026-12-28T03:01:15.930909+00:00"
+  },
+  {
+    "job_id": "20261228_130100_s1_full_50s_piano_survival_the_entertainer",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.516666666666666,
+    "mode": "piano_survival",
+    "song_id": "the_entertainer",
+    "song_title": "The Entertainer (Ragtime)",
+    "instrument": "neon_synth",
+    "theme_id": "midnight_gold",
+    "title": "Cracking Pluck Keys Elimination: The Entertainer #Shorts",
+    "thumb_text": "WHO SURVIVES CRACKING PIANO?",
+    "playlist": "Neon Color Ball Races",
+    "playlist_added": false,
+    "winner_name": "MINT",
+    "qc_score": 100,
+    "lufs": -15.1,
+    "youtube_video_id": "oKLFVgh06rg",
+    "youtube_url": "https://youtube.com/shorts/oKLFVgh06rg",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-28T13:02:26.632911+00:00"
   }
 ]
