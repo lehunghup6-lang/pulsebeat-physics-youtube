@@ -3493,5 +3493,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-28T21:01:21.735631+00:00"
+  },
+  {
+    "job_id": "20261229_000103_s5_full_50s_flag_sound_scanner_vivaldi_winter",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 47.800000000000004,
+    "mode": "flag_sound_scanner",
+    "song_id": "vivaldi_winter",
+    "song_title": "Four Seasons: Winter (Allegro)",
+    "instrument": "grand_piano",
+    "theme_id": "arctic_aurora",
+    "title": "Laser Scanner Plays 6 National Folk Tunes #Shorts",
+    "thumb_text": "WAIT FOR THE FINAL FLAG!",
+    "playlist": "Harmonic Pendulum Wave Melodies",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -15.1,
+    "youtube_video_id": "hUPOtuooQ5E",
+    "youtube_url": "https://youtube.com/shorts/hUPOtuooQ5E",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-29T00:02:20.182334+00:00"
   }
 ]
