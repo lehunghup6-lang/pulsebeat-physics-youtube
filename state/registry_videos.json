@@ -3568,5 +3568,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-29T13:02:32.577123+00:00"
+  },
+  {
+    "job_id": "20261229_183056_s3_full_50s_emotional_xylophone_symphony_5",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.7,
+    "mode": "emotional_xylophone",
+    "song_id": "symphony_5",
+    "song_title": "Symphony No. 5 (Fate Motif)",
+    "instrument": "grand_piano",
+    "theme_id": "solar_inferno",
+    "title": "7 Expressive Bars Playing Symphony No. 5 in 60fps #Shorts",
+    "thumb_text": "WAIT FOR BROKEN BAR #7!",
+    "playlist": "Glass Xylophone Marble Runs",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.7,
+    "youtube_video_id": "Aw-e4RT8OCk",
+    "youtube_url": "https://youtube.com/shorts/Aw-e4RT8OCk",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-29T18:31:40.253963+00:00"
   }
 ]
