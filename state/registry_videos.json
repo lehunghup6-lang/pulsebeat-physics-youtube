@@ -3618,5 +3618,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-29T21:01:17.105711+00:00"
+  },
+  {
+    "job_id": "20261230_000049_s5_full_50s_weapon_battle_swan_lake",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.43333333333334,
+    "mode": "weapon_battle",
+    "song_id": "swan_lake",
+    "song_title": "Swan Lake Theme",
+    "instrument": "neon_synth",
+    "theme_id": "midnight_gold",
+    "title": "Knockout Weapon Clash: Hammer vs Buzzsaw (S2) #Shorts",
+    "thumb_text": "WHO SURVIVES KNOCKOUT?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "BUZZSAW",
+    "qc_score": 100,
+    "lufs": -14.6,
+    "youtube_video_id": "NKKWjmVt0Fo",
+    "youtube_url": "https://youtube.com/shorts/NKKWjmVt0Fo",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-30T00:01:41.984153+00:00"
   }
 ]
