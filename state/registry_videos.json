@@ -3743,5 +3743,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-30T18:32:09.755576+00:00"
+  },
+  {
+    "job_id": "20261231_000101_s5_full_50s_piano_survival_mountain_king",
+    "slot": 5,
+    "duration_tier": "full_50s",
+    "duration_sec": 48.1,
+    "mode": "piano_survival",
+    "song_id": "mountain_king",
+    "song_title": "In the Hall of the Mountain King",
+    "instrument": "grand_piano",
+    "theme_id": "solar_inferno",
+    "title": "4 Colors Hop Over Breaking Keys (In the Hall of the Mountain #Shorts",
+    "thumb_text": "WHO SURVIVES CRACKING PIANO?",
+    "playlist": "Neon Color Ball Races",
+    "playlist_added": false,
+    "winner_name": "CORAL",
+    "qc_score": 100,
+    "lufs": -15.0,
+    "youtube_video_id": "2JRvYtbzby0",
+    "youtube_url": "https://youtube.com/shorts/2JRvYtbzby0",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-31T00:02:27.100148+00:00"
   }
 ]
