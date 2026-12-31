@@ -3793,5 +3793,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2026-12-31T13:02:18.460174+00:00"
+  },
+  {
+    "job_id": "20261231_160046_s2_ultra_5s_weapon_battle_korobeiniki",
+    "slot": 2,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.9,
+    "mode": "weapon_battle",
+    "song_id": "korobeiniki",
+    "song_title": "Korobeiniki (1861 Folk Melody)",
+    "instrument": "neon_synth",
+    "theme_id": "cyber_rainbow",
+    "title": "RPG Health Bar Battle on Pluck: Korobeiniki #Shorts",
+    "thumb_text": "WHO WINS IN 6 SECONDS?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "AEGIS",
+    "qc_score": 100,
+    "lufs": -15.0,
+    "youtube_video_id": "bh-nFtaE0Q0",
+    "youtube_url": "https://youtube.com/shorts/bh-nFtaE0Q0",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-31T16:00:57.565576+00:00"
   }
 ]
