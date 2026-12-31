@@ -3768,5 +3768,30 @@
     "likes": 8,
     "comments": 1,
     "created_utc": "2026-12-31T00:02:27.100148+00:00"
+  },
+  {
+    "job_id": "20261231_130053_s1_full_50s_split_100_vs_speed_can_can",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.15,
+    "mode": "split_100_vs_speed",
+    "song_id": "can_can",
+    "song_title": "Can-Can (Galop Infernal)",
+    "instrument": "woody_marimba",
+    "theme_id": "midnight_gold",
+    "title": "Numbers vs Velocity Physics Race: Can-Can #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "SWARM",
+    "qc_score": 100,
+    "lufs": -14.2,
+    "youtube_video_id": "5xfVlxWYKEk",
+    "youtube_url": "https://youtube.com/shorts/5xfVlxWYKEk",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2026-12-31T13:02:18.460174+00:00"
   }
 ]
