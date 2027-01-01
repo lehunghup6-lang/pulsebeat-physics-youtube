@@ -3918,5 +3918,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2027-01-01T16:01:10.391694+00:00"
+  },
+  {
+    "job_id": "20270101_183058_s3_full_50s_side_stealer_morph_turkish_march",
+    "slot": 3,
+    "duration_tier": "full_50s",
+    "duration_sec": 49.800000000000004,
+    "mode": "side_stealer_morph",
+    "song_id": "turkish_march",
+    "song_title": "Turkish March (Rondo Alla Turca)",
+    "instrument": "woody_marimba",
+    "theme_id": "synthwave_violet",
+    "title": "Pastel Pink Geometry Thief on Marimba #Shorts",
+    "thumb_text": "EVERY HIT STEALS 1 SIDE!",
+    "playlist": "Sacred Laser Geometry Polygons",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -14.5,
+    "youtube_video_id": "K3Xa893-9ek",
+    "youtube_url": "https://youtube.com/shorts/K3Xa893-9ek",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2027-01-01T18:32:00.182869+00:00"
   }
 ]
