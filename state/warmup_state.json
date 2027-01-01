@@ -1,25 +1,25 @@
 {
-  "brake_active": true,
-  "stage_override": "brake4",
-  "brake_until_utc": "2027-01-01T11:30:44.741255+00:00",
-  "reason": "last3_mature_views=[1, 1, 205] (avg=69.0, <50_cnt=2)",
-  "mature_avg_3": 69.0,
+  "brake_active": false,
+  "stage_override": null,
+  "brake_until_utc": null,
+  "reason": "healthy",
+  "mature_avg_3": 998.0,
   "mature_sample": [
     {
-      "created_utc": "2026-12-29T03:17:40.599288+00:00",
-      "views": 1,
+      "created_utc": "2026-12-31T00:02:27.100148+00:00",
+      "views": 1042,
+      "mode": "piano_survival"
+    },
+    {
+      "created_utc": "2026-12-30T18:32:09.755576+00:00",
+      "views": 999,
       "mode": "side_stealer_morph"
     },
     {
-      "created_utc": "2026-12-29T00:02:20.182334+00:00",
-      "views": 1,
-      "mode": "flag_sound_scanner"
-    },
-    {
-      "created_utc": "2026-12-28T21:01:21.735631+00:00",
-      "views": 205,
-      "mode": "winding_race"
+      "created_utc": "2026-12-30T16:01:16.724059+00:00",
+      "views": 953,
+      "mode": "plinko_race"
     }
   ],
-  "last_checked_utc": "2026-12-30T11:30:44.741255+00:00"
+  "last_checked_utc": "2027-01-01T11:31:05.384146+00:00"
 }

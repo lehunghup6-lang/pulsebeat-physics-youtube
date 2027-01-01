@@ -295,6 +295,14 @@
       "comment_text": "The red and the blue be like:",
       "reply_text": "red and blue really tried to carry, but that coral physics engine just refused to lose the rhythm.",
       "replied_utc": "2026-12-31T11:30:49.848636+00:00"
+    },
+    {
+      "thread_id": "UgzILEwOCnUtX2li15J4AaABAg",
+      "video_id": "LWJYRlXKc68",
+      "author": "@Numberblocks7cat",
+      "comment_text": "Some mistakes on the flags : USA have 12 dots it's 50 stars Brazil supposed to have stars mexico eagle is a dot. And South Korea red and blue are a semi circles",
+      "reply_text": "good eye, the scanner resolution is still pretty low so the geometry gets a bit abstract, maybe i should bump up the grid density?",
+      "replied_utc": "2027-01-01T11:31:05.838077+00:00"
     }
   ]
 }
