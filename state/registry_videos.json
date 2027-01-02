@@ -4018,5 +4018,30 @@
     "likes": 8,
     "comments": 1,
     "created_utc": "2027-01-02T03:01:23.220495+00:00"
+  },
+  {
+    "job_id": "20270102_130053_s1_full_50s_split_100_vs_speed_carol_of_the_bells",
+    "slot": 1,
+    "duration_tier": "full_50s",
+    "duration_sec": 44.1,
+    "mode": "split_100_vs_speed",
+    "song_id": "carol_of_the_bells",
+    "song_title": "Carol of the Bells (Shchedryk)",
+    "instrument": "grand_piano",
+    "theme_id": "arctic_aurora",
+    "title": "+100 Swarm Balls vs 2x Speed: Carol of the Bells #Shorts",
+    "thumb_text": "WHO BREAKS FLOOR #12?",
+    "playlist": "Weapon Ball Musical Battles",
+    "playlist_added": false,
+    "winner_name": "SWARM",
+    "qc_score": 100,
+    "lufs": -14.1,
+    "youtube_video_id": "qSQU6Zn76Z4",
+    "youtube_url": "https://youtube.com/shorts/qSQU6Zn76Z4",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2027-01-02T13:02:02.720325+00:00"
   }
 ]
