@@ -3993,5 +3993,30 @@
     "likes": 0,
     "comments": 0,
     "created_utc": "2027-01-02T00:02:27.133580+00:00"
+  },
+  {
+    "job_id": "20270102_030108_s6_ultra_5s_flag_sound_scanner_eine_kleine",
+    "slot": 6,
+    "duration_tier": "ultra_5s",
+    "duration_sec": 6.450000000000001,
+    "mode": "flag_sound_scanner",
+    "song_id": "eine_kleine",
+    "song_title": "Eine kleine Nachtmusik",
+    "instrument": "crystal_kalimba",
+    "theme_id": "synthwave_violet",
+    "title": "How South Korea, France & Germany Flags Sound #Shorts",
+    "thumb_text": "WAIT FOR THE FINAL FLAG!",
+    "playlist": "Harmonic Pendulum Wave Melodies",
+    "playlist_added": false,
+    "winner_name": "",
+    "qc_score": 100,
+    "lufs": -13.9,
+    "youtube_video_id": "i2-A6iZayiU",
+    "youtube_url": "https://youtube.com/shorts/i2-A6iZayiU",
+    "status": "uploaded",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "created_utc": "2027-01-02T03:01:23.220495+00:00"
   }
 ]
