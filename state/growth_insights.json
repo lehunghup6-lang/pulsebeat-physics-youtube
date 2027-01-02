@@ -1,58 +1,58 @@
 {
-  "updated_utc": "2027-01-01T11:31:04.586926+00:00",
+  "updated_utc": "2027-01-02T11:30:40.123956+00:00",
   "channel_snapshot": {
     "title": "PulseBeat Physics",
-    "subscribers": 73,
-    "total_views": 195859,
-    "video_count": 159
+    "subscribers": 74,
+    "total_views": 198608,
+    "video_count": 165
   },
   "ab_duration_5s_vs_50s": [
     {
       "id": "ultra_5s",
-      "videos": 75,
-      "total_views": 114560,
-      "avg_views": 1527.5,
-      "likes": 290,
-      "comments": 46,
-      "composite_score": 1660.9
+      "videos": 78,
+      "total_views": 118100,
+      "avg_views": 1514.1,
+      "likes": 300,
+      "comments": 48,
+      "composite_score": 1647.2
     },
     {
       "id": "full_50s",
-      "videos": 84,
-      "total_views": 83042,
-      "avg_views": 988.6,
-      "likes": 760,
-      "comments": 74,
-      "composite_score": 1267.6
+      "videos": 87,
+      "total_views": 83670,
+      "avg_views": 961.7,
+      "likes": 767,
+      "comments": 75,
+      "composite_score": 1233.9
     }
   ],
   "top_modes": [
     {
       "id": "flag_sound_scanner",
-      "videos": 19,
-      "total_views": 41891,
-      "avg_views": 2204.8,
-      "likes": 236,
-      "comments": 30,
-      "composite_score": 2610.1
+      "videos": 20,
+      "total_views": 43989,
+      "avg_views": 2199.4,
+      "likes": 246,
+      "comments": 32,
+      "composite_score": 2602.9
     },
     {
       "id": "side_stealer_morph",
-      "videos": 17,
-      "total_views": 37755,
-      "avg_views": 2220.9,
-      "likes": 112,
+      "videos": 18,
+      "total_views": 37768,
+      "avg_views": 2098.2,
+      "likes": 114,
       "comments": 19,
-      "composite_score": 2452.6
+      "composite_score": 2319.9
     },
     {
       "id": "emotional_xylophone",
       "videos": 8,
-      "total_views": 12668,
-      "avg_views": 1583.5,
+      "total_views": 12671,
+      "avg_views": 1583.9,
       "likes": 145,
       "comments": 9,
-      "composite_score": 2104.1
+      "composite_score": 2104.5
     },
     {
       "id": "brick_breaker",
@@ -66,11 +66,11 @@
     {
       "id": "exponential_rays",
       "videos": 2,
-      "total_views": 2797,
-      "avg_views": 1398.5,
+      "total_views": 2798,
+      "avg_views": 1399.0,
       "likes": 25,
       "comments": 1,
-      "composite_score": 1741.0
+      "composite_score": 1741.5
     },
     {
       "id": "shatter_rings",
@@ -84,11 +84,11 @@
     {
       "id": "piano_survival",
       "videos": 9,
-      "total_views": 11727,
-      "avg_views": 1303.0,
+      "total_views": 11732,
+      "avg_views": 1303.6,
       "likes": 91,
       "comments": 13,
-      "composite_score": 1642.4
+      "composite_score": 1643.0
     },
     {
       "id": "growing_ball",
@@ -118,76 +118,76 @@
       "composite_score": 1353.0
     },
     {
-      "id": "fire_vs_water",
-      "videos": 16,
-      "total_views": 17511,
-      "avg_views": 1094.4,
-      "likes": 90,
-      "comments": 8,
-      "composite_score": 1265.1
-    },
-    {
       "id": "sierpinski_fractal",
       "videos": 2,
-      "total_views": 2097,
-      "avg_views": 1048.5,
+      "total_views": 2101,
+      "avg_views": 1050.5,
       "likes": 12,
       "comments": 1,
-      "composite_score": 1228.5
+      "composite_score": 1230.5
+    },
+    {
+      "id": "fire_vs_water",
+      "videos": 17,
+      "total_views": 17818,
+      "avg_views": 1048.1,
+      "likes": 90,
+      "comments": 8,
+      "composite_score": 1208.7
     },
     {
       "id": "red_vs_blue_territory",
-      "videos": 10,
-      "total_views": 10774,
-      "avg_views": 1077.4,
+      "videos": 11,
+      "total_views": 11699,
+      "avg_views": 1063.5,
       "likes": 21,
-      "comments": 10,
-      "composite_score": 1189.9
+      "comments": 11,
+      "composite_score": 1171.3
     },
     {
       "id": "split_100_vs_speed",
       "videos": 9,
-      "total_views": 7675,
-      "avg_views": 852.8,
-      "likes": 66,
+      "total_views": 7672,
+      "avg_views": 852.4,
+      "likes": 67,
       "comments": 8,
-      "composite_score": 1089.4
+      "composite_score": 1091.9
     },
     {
       "id": "polygon_spiro",
       "videos": 1,
-      "total_views": 1023,
-      "avg_views": 1023.0,
+      "total_views": 1026,
+      "avg_views": 1026.0,
       "likes": 2,
       "comments": 0,
-      "composite_score": 1073.0
+      "composite_score": 1076.0
     },
     {
       "id": "plinko_race",
       "videos": 10,
-      "total_views": 9661,
-      "avg_views": 966.1,
+      "total_views": 9655,
+      "avg_views": 965.5,
       "likes": 23,
       "comments": 0,
-      "composite_score": 1023.6
+      "composite_score": 1023.0
     },
     {
       "id": "glass_floors_drop",
       "videos": 8,
-      "total_views": 6651,
-      "avg_views": 831.4,
+      "total_views": 6653,
+      "avg_views": 831.6,
       "likes": 53,
       "comments": 2,
-      "composite_score": 1012.0
+      "composite_score": 1012.2
     },
     {
       "id": "weapon_battle",
-      "videos": 18,
-      "total_views": 13298,
-      "avg_views": 738.8,
-      "likes": 60,
+      "videos": 19,
+      "total_views": 13637,
+      "avg_views": 717.7,
+      "likes": 63,
       "comments": 6,
-      "composite_score": 842.1
+      "composite_score": 819.6
     },
     {
       "id": "pendulum_wave",
@@ -200,41 +200,41 @@
     },
     {
       "id": "winding_race",
-      "videos": 18,
-      "total_views": 7374,
-      "avg_views": 409.7,
-      "likes": 24,
+      "videos": 19,
+      "total_views": 7851,
+      "avg_views": 413.2,
+      "likes": 25,
       "comments": 5,
-      "composite_score": 459.7
+      "composite_score": 461.9
     }
   ],
   "top_songs": [
     {
       "id": "vivaldi_spring",
       "videos": 5,
-      "total_views": 14254,
-      "avg_views": 2850.8,
+      "total_views": 14259,
+      "avg_views": 2851.8,
       "likes": 35,
       "comments": 4,
-      "composite_score": 3073.8
+      "composite_score": 3074.8
     },
     {
       "id": "ode_to_joy",
       "videos": 11,
-      "total_views": 26691,
-      "avg_views": 2426.5,
+      "total_views": 26685,
+      "avg_views": 2425.9,
       "likes": 95,
       "comments": 19,
-      "composite_score": 2746.0
+      "composite_score": 2745.5
     },
     {
       "id": "the_entertainer",
       "videos": 9,
-      "total_views": 12953,
-      "avg_views": 1439.2,
+      "total_views": 12952,
+      "avg_views": 1439.1,
       "likes": 93,
       "comments": 12,
-      "composite_score": 1777.6
+      "composite_score": 1777.4
     },
     {
       "id": "carol_of_the_bells",
@@ -248,20 +248,20 @@
     {
       "id": "can_can",
       "videos": 10,
-      "total_views": 15180,
-      "avg_views": 1518.0,
-      "likes": 66,
+      "total_views": 15179,
+      "avg_views": 1517.9,
+      "likes": 67,
       "comments": 3,
-      "composite_score": 1701.0
+      "composite_score": 1703.4
     },
     {
       "id": "korobeiniki",
       "videos": 7,
-      "total_views": 8886,
-      "avg_views": 1269.4,
-      "likes": 71,
+      "total_views": 9096,
+      "avg_views": 1299.4,
+      "likes": 72,
       "comments": 9,
-      "composite_score": 1600.1
+      "composite_score": 1633.7
     },
     {
       "id": "fur_elise",
@@ -275,110 +275,92 @@
     {
       "id": "carmen_habanera",
       "videos": 9,
-      "total_views": 12117,
-      "avg_views": 1346.3,
+      "total_views": 12123,
+      "avg_views": 1347.0,
       "likes": 74,
       "comments": 6,
-      "composite_score": 1591.9
+      "composite_score": 1592.6
     },
     {
       "id": "canon_in_d",
-      "videos": 6,
-      "total_views": 8049,
-      "avg_views": 1341.5,
-      "likes": 35,
+      "videos": 7,
+      "total_views": 8526,
+      "avg_views": 1218.0,
+      "likes": 36,
       "comments": 3,
-      "composite_score": 1517.3
+      "composite_score": 1372.3
     },
     {
       "id": "mountain_king",
       "videos": 7,
-      "total_views": 7361,
-      "avg_views": 1051.6,
+      "total_views": 7368,
+      "avg_views": 1052.6,
       "likes": 67,
       "comments": 4,
-      "composite_score": 1325.1
+      "composite_score": 1326.1
     },
     {
       "id": "toccata_dm",
       "videos": 6,
-      "total_views": 6210,
-      "avg_views": 1035.0,
+      "total_views": 6209,
+      "avg_views": 1034.8,
       "likes": 49,
       "comments": 1,
-      "composite_score": 1249.2
+      "composite_score": 1249.0
+    },
+    {
+      "id": "eine_kleine",
+      "videos": 7,
+      "total_views": 7584,
+      "avg_views": 1083.4,
+      "likes": 40,
+      "comments": 1,
+      "composite_score": 1234.9
     },
     {
       "id": "badinerie",
       "videos": 6,
-      "total_views": 5896,
-      "avg_views": 982.7,
+      "total_views": 5899,
+      "avg_views": 983.2,
       "likes": 34,
       "comments": 10,
-      "composite_score": 1224.3
-    },
-    {
-      "id": "la_campanella",
-      "videos": 4,
-      "total_views": 4094,
-      "avg_views": 1023.5,
-      "likes": 22,
-      "comments": 0,
-      "composite_score": 1161.0
-    },
-    {
-      "id": "william_tell",
-      "videos": 4,
-      "total_views": 3936,
-      "avg_views": 984.0,
-      "likes": 17,
-      "comments": 4,
-      "composite_score": 1150.2
+      "composite_score": 1224.8
     },
     {
       "id": "moonlight_3rd",
       "videos": 8,
-      "total_views": 8216,
-      "avg_views": 1027.0,
+      "total_views": 8215,
+      "avg_views": 1026.9,
       "likes": 34,
       "comments": 0,
-      "composite_score": 1133.2
-    },
-    {
-      "id": "bella_ciao",
-      "videos": 4,
-      "total_views": 4004,
-      "avg_views": 1001.0,
-      "likes": 15,
-      "comments": 2,
-      "composite_score": 1124.8
+      "composite_score": 1133.1
     },
     {
       "id": "paganini_24",
       "videos": 6,
-      "total_views": 5744,
-      "avg_views": 957.3,
-      "likes": 35,
+      "total_views": 5748,
+      "avg_views": 958.0,
+      "likes": 37,
       "comments": 2,
-      "composite_score": 1123.2
+      "composite_score": 1132.2
     },
     {
-      "id": "eine_kleine",
-      "videos": 6,
-      "total_views": 5662,
-      "avg_views": 943.7,
-      "likes": 32,
-      "comments": 0,
-      "composite_score": 1077.0
+      "id": "bella_ciao",
+      "videos": 5,
+      "total_views": 4932,
+      "avg_views": 986.4,
+      "likes": 15,
+      "comments": 3,
+      "composite_score": 1097.4
     },
     {
       "id": "symphony_5",
       "videos": 5,
-      "total_views": 4447,
-      "avg_views": 889.4,
+      "total_views": 4449,
+      "avg_views": 889.8,
       "likes": 28,
       "comments": 0,
-      "composite_score": 1029.4
+      "composite_score": 1029.8
     },
     {
       "id": "vivaldi_winter",
@@ -390,87 +372,105 @@
       "composite_score": 1011.3
     },
     {
-      "id": "swan_lake",
-      "videos": 8,
-      "total_views": 6644,
-      "avg_views": 830.5,
-      "likes": 39,
+      "id": "hungarian_dance_5",
+      "videos": 6,
+      "total_views": 5030,
+      "avg_views": 838.3,
+      "likes": 22,
+      "comments": 7,
+      "composite_score": 1000.0
+    },
+    {
+      "id": "william_tell",
+      "videos": 5,
+      "total_views": 4247,
+      "avg_views": 849.4,
+      "likes": 17,
       "comments": 4,
       "composite_score": 982.4
     },
     {
-      "id": "hungarian_dance_5",
-      "videos": 6,
-      "total_views": 4865,
-      "avg_views": 810.8,
-      "likes": 20,
-      "comments": 6,
-      "composite_score": 954.2
+      "id": "swan_lake",
+      "videos": 8,
+      "total_views": 6640,
+      "avg_views": 830.0,
+      "likes": 39,
+      "comments": 4,
+      "composite_score": 981.9
+    },
+    {
+      "id": "la_campanella",
+      "videos": 5,
+      "total_views": 4231,
+      "avg_views": 846.2,
+      "likes": 24,
+      "comments": 0,
+      "composite_score": 966.2
     },
     {
       "id": "sugar_plum",
       "videos": 6,
-      "total_views": 4190,
-      "avg_views": 698.3,
+      "total_views": 4191,
+      "avg_views": 698.5,
       "likes": 31,
       "comments": 8,
-      "composite_score": 907.5
+      "composite_score": 907.7
     },
     {
       "id": "turkish_march",
-      "videos": 7,
-      "total_views": 5301,
-      "avg_views": 757.3,
+      "videos": 8,
+      "total_views": 5305,
+      "avg_views": 663.1,
       "likes": 18,
       "comments": 1,
-      "composite_score": 830.1
+      "composite_score": 726.9
     }
   ],
   "top_instruments": [
     {
       "id": "celestial_harp",
-      "videos": 26,
-      "total_views": 37114,
-      "avg_views": 1427.5,
-      "likes": 147,
+      "videos": 28,
+      "total_views": 37728,
+      "avg_views": 1347.4,
+      "likes": 150,
       "comments": 11,
-      "composite_score": 1594.2
+      "composite_score": 1504.9
     },
     {
       "id": "woody_marimba",
-      "videos": 30,
-      "total_views": 41144,
-      "avg_views": 1371.5,
-      "likes": 144,
-      "comments": 23,
-      "composite_score": 1537.5
+      "videos": 31,
+      "total_views": 41299,
+      "avg_views": 1332.2,
+      "likes": 147,
+      "comments": 24,
+      "composite_score": 1497.2
     },
     {
       "id": "neon_synth",
-      "videos": 31,
-      "total_views": 37299,
-      "avg_views": 1203.2,
-      "likes": 266,
+      "videos": 32,
+      "total_views": 37832,
+      "avg_views": 1182.2,
+      "likes": 269,
       "comments": 27,
-      "composite_score": 1470.0
+      "composite_score": 1443.0
     },
     {
       "id": "grand_piano",
-      "videos": 42,
-      "total_views": 52193,
-      "avg_views": 1242.7,
+      "videos": 43,
+      "total_views": 53132,
+      "avg_views": 1235.6,
       "likes": 292,
-      "comments": 24,
-      "composite_score": 1450.8
+      "comments": 25,
+      "composite_score": 1440.3
     },
     {
       "id": "crystal_kalimba",
-      "videos": 30,
-      "total_views": 29852,
-      "avg_views": 995.1,
-      "likes": 201,
-      "comments": 35,
-      "composite_score": 1232.6
+      "videos": 31,
+      "total_views": 31779,
+      "avg_views": 1025.1,
+      "likes": 209,
+      "comments": 36,
+      "composite_score": 1263.4
     }
   ],
   "top_videos": [
@@ -491,7 +491,7 @@
       "youtube_video_id": "Qys049u8aSQ",
       "youtube_url": "https://youtube.com/shorts/Qys049u8aSQ",
       "status": "uploaded",
-      "views": 17343,
+      "views": 17344,
       "likes": 24,
       "comments": 13,
       "created_utc": "2026-12-08T21:01:16.016598+00:00"
@@ -516,7 +516,7 @@
       "youtube_video_id": "twWUET8L5hU",
       "youtube_url": "https://youtube.com/shorts/twWUET8L5hU",
       "status": "uploaded",
-      "views": 12907,
+      "views": 12912,
       "likes": 30,
       "comments": 2,
       "created_utc": "2026-12-24T03:01:18.219639+00:00"
@@ -538,7 +538,7 @@
       "youtube_video_id": "brZCkimbjZ4",
       "youtube_url": "https://youtube.com/shorts/brZCkimbjZ4",
       "status": "uploaded",
-      "views": 9087,
+      "views": 9089,
       "likes": 30,
       "comments": 3,
       "created_utc": "2026-12-08T03:01:10.205649+00:00"
@@ -560,7 +560,7 @@
       "youtube_video_id": "9FgBirKpT-A",
       "youtube_url": "https://youtube.com/shorts/9FgBirKpT-A",
       "status": "uploaded",
-      "views": 3142,
+      "views": 3143,
       "likes": 36,
       "comments": 2,
       "created_utc": "2026-12-10T00:02:24.658357+00:00"
@@ -585,7 +585,7 @@
       "youtube_video_id": "vQxJPYQfV9M",
       "youtube_url": "https://youtube.com/shorts/vQxJPYQfV9M",
       "status": "uploaded",
-      "views": 3049,
+      "views": 3055,
       "likes": 3,
       "comments": 2,
       "created_utc": "2026-12-25T03:01:12.341882+00:00"
@@ -632,7 +632,7 @@
       "youtube_video_id": "x6Zz310QNmU",
       "youtube_url": "https://youtube.com/shorts/x6Zz310QNmU",
       "status": "uploaded",
-      "views": 2982,
+      "views": 2984,
       "likes": 7,
       "comments": 0,
       "created_utc": "2026-12-12T03:00:57.218560+00:00"
@@ -657,7 +657,7 @@
       "youtube_video_id": "QYz_dv4vc3w",
       "youtube_url": "https://youtube.com/shorts/QYz_dv4vc3w",
       "status": "uploaded",
-      "views": 2963,
+      "views": 2962,
       "likes": 52,
       "comments": 5,
       "created_utc": "2026-12-17T18:32:28.200702+00:00"
@@ -682,7 +682,7 @@
       "youtube_video_id": "6YyomL0xT2Q",
       "youtube_url": "https://youtube.com/shorts/6YyomL0xT2Q",
       "status": "uploaded",
-      "views": 2534,
+      "views": 2533,
       "likes": 35,
       "comments": 4,
       "created_utc": "2026-12-21T18:31:30.109296+00:00"
@@ -707,7 +707,7 @@
       "youtube_video_id": "DLmlid4BJYQ",
       "youtube_url": "https://youtube.com/shorts/DLmlid4BJYQ",
       "status": "uploaded",
-      "views": 2061,
+      "views": 2060,
       "likes": 4,
       "comments": 0,
       "created_utc": "2026-12-22T03:01:14.735805+00:00"

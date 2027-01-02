@@ -303,6 +303,22 @@
       "comment_text": "Some mistakes on the flags : USA have 12 dots it's 50 stars Brazil supposed to have stars mexico eagle is a dot. And South Korea red and blue are a semi circles",
       "reply_text": "good eye, the scanner resolution is still pretty low so the geometry gets a bit abstract, maybe i should bump up the grid density?",
       "replied_utc": "2027-01-01T11:31:05.838077+00:00"
+    },
+    {
+      "thread_id": "UgzzMcTv0KtL0FrpKKF4AaABAg",
+      "video_id": "m-s0QNOVbXQ",
+      "author": "@laetitiahmaied",
+      "comment_text": "Wut? Can someone explain more the rule",
+      "reply_text": "each bounce claims a grid cell for the winner, so the piano triggers whenever a block expands into new territory.",
+      "replied_utc": "2027-01-02T11:30:41.645773+00:00"
+    },
+    {
+      "thread_id": "UgwkkZt7n9sBsRIw4Yx4AaABAg",
+      "video_id": "i2-A6iZayiU",
+      "author": "@sherwinperalta1389",
+      "comment_text": "That aint south korea thats japan with a little bit of blue",
+      "reply_text": "fair point, my scanner really struggled with that thin red and blue line on the white background, maybe i should sharpen the geometry?",
+      "replied_utc": "2027-01-02T11:30:41.645773+00:00"
     }
   ]
 }
